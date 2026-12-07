@@ -28,7 +28,7 @@ function detectCommercialIntent(message) {
 function detectReason(message, aiResponse = null) {
   const explicit = detectExplicitReason(message) || detectCommercialIntent(message);
   if (explicit) return explicit;
-  if (aiResponse && !aiResponse.sources?.length && !aiResponse.toolsUsed && /\?/.test(message) && !aiResponse.socialOnly) return 'limite_ia';
+  if (aiResponse && !aiResponse.sources?.length && !aiResponse.toolsUsed && !aiResponse.toolsAvailable && /\?/.test(message) && !aiResponse.socialOnly) return 'limite_ia';
   return null;
 }
 

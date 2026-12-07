@@ -1274,6 +1274,7 @@
     "allowedRolesHint": "Identity-token roles allowed to talk to it. Empty: everyone, anonymous included.",
     "permissions": "Permissions",
     "permDataRead": "Can read data sources",
+    "permCharts": "Can draw charts and analyse data",
     "permApiActions": "Can call API actions",
     "restrictions": "Data access restrictions",
     "restrictResources": "Tables accessible in \"{name}\"",

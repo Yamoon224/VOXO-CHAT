@@ -7,6 +7,7 @@ import { chatAPI, tenantAPI } from '@/lib/api'
 import { useToast } from '@/hooks/use-toast'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
+import { ChartView } from './ChartView'
 import { SurfaceCard } from '@/components/shared/SurfaceCard'
 
 const newSessionId = () => `dash-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
@@ -47,7 +48,7 @@ export function ChatPlayground() {
     try {
       const res = await chatAPI.sendMessage({ message: text, sessionId, ...(agent ? { agent } : {}) })
       const data = res.data?.data || res.data
-      setMessages(list => [...list, { role: 'assistant', content: data.response, sources: data.sources }])
+      setMessages(list => [...list, { role: 'assistant', content: data.response, sources: data.sources, charts: data.charts || [] }])
     } catch (error) {
       toast.error(error.message || t('sendFailed'))
     } finally {
@@ -88,8 +89,9 @@ export function ChatPlayground() {
         {messages.map((m, i) => (
           <div key={i} className={`flex gap-2 ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
             {m.role === 'assistant' && <Bot className="mt-1 h-5 w-5 shrink-0 text-muted-foreground" />}
-            <div className={`max-w-[75%] whitespace-pre-wrap rounded-lg px-3 py-2 text-sm ${m.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+            <div className={`max-w-[80%] whitespace-pre-wrap rounded-lg px-3 py-2 text-sm ${m.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
               {m.content}
+              {m.charts?.map((chart, index) => <ChartView key={index} chart={chart} />)}
             </div>
             {m.role === 'user' && <User className="mt-1 h-5 w-5 shrink-0 text-muted-foreground" />}
           </div>

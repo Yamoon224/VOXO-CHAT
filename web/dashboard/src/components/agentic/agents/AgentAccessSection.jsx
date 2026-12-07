@@ -35,7 +35,7 @@ export function AgentAccessSection({ draft, setDraft, connectors, readOnly }) {
 
     <div className="space-y-2">
       <p className="text-sm font-medium">{t('permissions')}</p>
-      {[['dataRead', 'permDataRead'], ['apiActions', 'permApiActions']].map(([key, label]) => (
+      {[['dataRead', 'permDataRead'], ['charts', 'permCharts'], ['apiActions', 'permApiActions']].map(([key, label]) => (
         <label key={key} className="flex items-center justify-between gap-3 text-sm">{t(label)}
           <Switch checked={draft.permissions[key]} disabled={readOnly} onCheckedChange={value => setDraft({ ...draft, permissions: { ...draft.permissions, [key]: value } })} aria-label={t(label)} />
         </label>

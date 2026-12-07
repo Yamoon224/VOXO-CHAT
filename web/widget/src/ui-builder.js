@@ -2,6 +2,7 @@ import { icon } from './icons.js';
 import { renderMessageContent } from './markdown.js';
 import { ACCEPT as ATTACHMENT_ACCEPT } from './attachments.js';
 import { createAttachmentList } from './attachment-ui.js';
+import { createChart } from './chart.js';
 import { createAvatar, createBrandAvatar, renderLauncherIcon } from './branding-ui.js';
 import { translate } from './i18n.js';
 
@@ -230,6 +231,8 @@ export class UIBuilder {
       renderedContent.appendChild(renderMessageContent(message.text, useMarkdown));
       bubble.appendChild(renderedContent);
     }
+
+    for (const chart of message.metadata?.charts || []) bubble.appendChild(createChart(chart));
 
     if (message.metadata?.retryable) {
       const retry = actionButton('vx-retry', this.t('retry'), 'retry', 14);

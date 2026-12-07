@@ -8,7 +8,7 @@ export function draftFromAgent(agent) {
     connectorIds: agent.connectorIds, actionIds: agent.actionIds,
     role: agent.role || '',
     allowedRolesText: (agent.allowedRoles || []).join(', '),
-    permissions: { dataRead: agent.permissions?.dataRead !== false, apiActions: agent.permissions?.apiActions !== false },
+    permissions: { dataRead: agent.permissions?.dataRead !== false, apiActions: agent.permissions?.apiActions !== false, charts: agent.permissions?.charts !== false },
     resources: restrictions.resources || {},
     hiddenColumnsText: (restrictions.hiddenColumns || []).join(', '),
     maxRows: restrictions.maxRows ? String(restrictions.maxRows) : '',

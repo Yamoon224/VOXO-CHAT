@@ -16,7 +16,7 @@ npm run build:copy
 
 `widget/src/` est l’unique source du widget. `dist/widget.js` et `backend/public/widget.js` sont des artefacts générés : ils ne doivent jamais être édités manuellement. Le serveur backend privilégie le fichier présent dans `backend/public`, donc utilisez toujours `npm run build:copy` avant une vérification via `http://localhost:3000/widget.js`.
 
-Le budget de production est de 84 Ko minifiés et 26 Ko gzip au maximum. Il est
+Le budget de production est de 84 Ko minifiés et 28 Ko gzip au maximum (graphiques SVG inclus). Il est
 vérifié à chaque `npm run build:copy` : `copy-to-backend.js` sort en erreur et
 ne copie rien si le bundle dépasse. Toute révision du budget doit être reportée
 dans `copy-to-backend.js`, ce fichier et `WIDGET.md`.

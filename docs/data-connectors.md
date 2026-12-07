@@ -99,6 +99,15 @@ Un tenant peut déclarer plusieurs **agents** (dashboard → Agentic → Agents)
 - des **restrictions** sur les données : tables accessibles par source, colonnes toujours masquées (ni lues ni filtrables) et nombre de lignes max par requête. Elles ne font que **réduire** la politique d'accès de la source, jamais l'élargir ;
 - un état actif/inactif. Un agent est **par défaut** (le premier créé) ; il est toujours actif et ne peut être ni désactivé ni supprimé tant qu'il l'est.
 
+### Analyses et graphiques
+
+Un agent qui peut lire des données dispose aussi de deux outils, soumis aux **mêmes droits** (rôle, colonnes masquées, tables autorisées, filtre de ligne) :
+
+- `data_aggregate` : totaux, moyennes, minimum, maximum et comptages, regroupés par une ou deux colonnes (une date peut être regroupée par jour, mois ou année). Sur Postgres et MySQL le calcul est fait par la base (exact, sans limite de 50 lignes). Sur MongoDB, Sheets, Airtable et Notion il porte sur un extrait borné (1000 lignes ; 100 pour Airtable et Notion) et le résultat est alors marqué `truncated`, ce que l'agent doit signaler ;
+- `render_chart` : l'agent décrit un graphique (barres, courbes ou secteurs) à partir de données déjà lues. Le serveur valide la forme (30 points, 4 séries, valeurs numériques, 3 graphiques par réponse) ; le widget et la page Chat du dashboard le dessinent en SVG. La réponse de l'API contient `charts`. Les SDK mobiles ne l'affichent pas encore.
+
+La permission « Peut tracer des graphiques et analyser les données » se règle par agent (désactivée, `render_chart` disparaît). Un tour d'agent peut enchaîner plusieurs outils : le budget par défaut est de 22 000 jetons et 3 itérations (`AGENT_ACTION_MAX_TOKENS_PER_TURN`, `AGENT_ACTION_MAX_ITERATIONS`).
+
 Choix de l'agent pour un message : `agent` (slug) dans la requête → sinon l'agent déjà utilisé dans la conversation (s'il est encore actif) → sinon l'agent par défaut. Un slug inconnu ou désactivé renvoie `404 AGENT_NOT_FOUND`. Les canaux entrants (WhatsApp, Telegram…) utilisent l'agent par défaut. Sans aucun agent, le comportement historique est conservé (un assistant, toutes les sources).
 
 Le rôle RBAC de l'utilisateur continue de s'appliquer **en plus** : l'agent limite *quelles sources existent* pour lui, la politique d'accès limite *ce que chaque rôle y lit*.

@@ -88,6 +88,7 @@ async function replayResponse(tenant, conversation, sessionId, clientMessageId, 
   return {
     sessionId,
     response: assistant.content,
+    ...(assistant.metadata?.charts?.length && { charts: assistant.metadata.charts }),
     userMessageId: clientMessageId,
     assistantMessageId: assistant.id,
     sources: assistant.metadata?.sources || [],
@@ -143,6 +144,7 @@ function createAssistantMessage(aiResponse, suggestions, userMessage, hasAttachm
       tokensUsed: aiResponse.tokensUsed,
       provider: 'chatgpt-nano',
       suggestions,
+      ...(aiResponse.charts?.length && { charts: aiResponse.charts }),
       inReplyTo: userMessage.id,
       ...(hasAttachments && { usedVision: Boolean(aiResponse.usedVision) }),
     },
@@ -332,6 +334,7 @@ async function processMessage({ tenant, payload, requestMetadata = {} }) {
   return {
     sessionId,
     response: aiResponse.response,
+    ...(aiResponse.charts?.length && { charts: aiResponse.charts }),
     userMessageId: userMessage.id,
     assistantMessageId: assistantMessage.id,
     sources: aiResponse.sources,

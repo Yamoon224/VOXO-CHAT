@@ -13,7 +13,7 @@ describe('agent action budget configuration', () => {
     jest.resetModules();
     const config = require('./config');
     expect(config.agentAction).toMatchObject({
-      maxTokensPerTurn: 12000,
+      maxTokensPerTurn: 22000,
       reservedFinalTokens: 512,
       reservedCorrectionTokens: 256,
     });

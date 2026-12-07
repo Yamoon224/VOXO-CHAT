@@ -103,6 +103,62 @@ function buildQuery(connector, identity, request = {}) {
   return { resource, select, filters, orderBy, limit };
 }
 
+const METRIC_FUNCTIONS = ['count', 'sum', 'avg', 'min', 'max'];
+const BUCKETS = ['day', 'month', 'year'];
+const ALIAS = /^[a-z][a-z0-9_]{0,30}$/;
+const SQL_TYPES = new Set(['postgres', 'mysql']);
+const SQL_NUMERIC = /^(smallint|integer|int|int2|int4|int8|bigint|tinyint|mediumint|decimal|numeric|real|double|double precision|float|float4|float8|money)$/i;
+const MAX_GROUPS = 50;
+
+/**
+ * Agrégation demandée par le LLM (regroupement + métriques). Mêmes garde-fous que
+ * buildQuery : colonnes issues des droits du rôle (donc agent/restrictions inclus),
+ * filtres forcés (rowFilter) ajoutés, refus par défaut. Le LLM ne fournit jamais de SQL.
+ */
+function buildAggregate(connector, identity, request = {}) {
+  const resource = String(request.resource || '');
+  const access = resolveAccess(connector.accessPolicy, connector.schemaCache, resource, identity);
+  if (!access) throw new AccessError('not_available');
+  const allowed = new Set(access.columns);
+  const typeOf = name => (connector.schemaCache?.resources?.[resource]?.columns || []).find(column => column.name === name)?.type;
+
+  const rawGroups = Array.isArray(request.group_by) ? request.group_by : (request.group_by ? [request.group_by] : []);
+  if (rawGroups.length > 2) throw new AccessError('too_many_groups');
+  const groupBy = rawGroups.map(item => {
+    const column = typeof item === 'string' ? item : item?.column;
+    const bucket = typeof item === 'object' ? item?.bucket : undefined;
+    if (!allowed.has(column)) throw new AccessError('column_not_available');
+    if (bucket !== undefined && !BUCKETS.includes(bucket)) throw new AccessError('invalid_bucket');
+    return { column, bucket: bucket || null };
+  });
+
+  const rawMetrics = Array.isArray(request.metrics) && request.metrics.length ? request.metrics : [{ fn: 'count' }];
+  if (rawMetrics.length > 5) throw new AccessError('too_many_metrics');
+  const aliases = new Set(groupBy.map(group => group.column));
+  const metrics = rawMetrics.map(metric => {
+    if (!metric || !METRIC_FUNCTIONS.includes(metric.fn)) throw new AccessError('invalid_metric');
+    const column = metric.column === undefined || metric.column === null || metric.column === '' ? null : String(metric.column);
+    if (metric.fn !== 'count' && !column) throw new AccessError('invalid_metric');
+    if (column && !allowed.has(column)) throw new AccessError('column_not_available');
+    if ((metric.fn === 'sum' || metric.fn === 'avg') && column && SQL_TYPES.has(connector.type) && !SQL_NUMERIC.test(String(typeOf(column) || ''))) {
+      throw new AccessError('metric_not_numeric');
+    }
+    const alias = metric.as ? String(metric.as) : [metric.fn, column].filter(Boolean).join('_').toLowerCase().replace(/[^a-z0-9_]/g, '_').slice(0, 31);
+    if (!ALIAS.test(alias) || aliases.has(alias)) throw new AccessError('invalid_metric');
+    aliases.add(alias);
+    return { fn: metric.fn, column, alias };
+  });
+
+  const { filters } = buildQuery(connector, identity, { resource, select: [[...allowed][0]], filters: request.filters, limit: 1 });
+  let orderBy = null;
+  if (request.order_by?.column) {
+    if (!aliases.has(request.order_by.column)) throw new AccessError('column_not_available');
+    orderBy = { key: request.order_by.column, direction: request.order_by.direction === 'asc' ? 'asc' : 'desc' };
+  }
+  const limit = Math.min(Math.max(parseInt(request.limit, 10) || DEFAULT_LIMIT, 1), MAX_GROUPS);
+  return { resource, filters, groupBy, metrics, orderBy, limit };
+}
+
 /** Validation d'une politique saisie par le propriétaire (dashboard/API). */
 function validatePolicy(policy, schema) {
   if (!policy || typeof policy !== 'object' || typeof policy.resources !== 'object') throw new AccessError('invalid_policy');
@@ -146,4 +202,4 @@ function restrictConnector(connector, restrictions = {}) {
   return Object.create(connector, { accessPolicy: { value: { ...connector.accessPolicy, resources }, enumerable: true } });
 }
 
-module.exports = { AccessError, restrictConnector, OPERATORS, MAX_LIMIT, resolveAccess, accessibleCatalog, buildQuery, validatePolicy };
+module.exports = { AccessError, restrictConnector, buildAggregate, MAX_GROUPS, METRIC_FUNCTIONS, BUCKETS, OPERATORS, MAX_LIMIT, resolveAccess, accessibleCatalog, buildQuery, validatePolicy };

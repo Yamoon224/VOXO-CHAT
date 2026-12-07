@@ -54,4 +54,4 @@ async function query(connector, credentials, request) {
   return (response.data.records || []).map(record => Object.fromEntries(request.select.map(c => [c, record.fields?.[c] ?? null])));
 }
 
-module.exports = { describe, query, formula };
+module.exports = { describe, query, formula, SCAN_CAP: 100 };

@@ -1274,6 +1274,7 @@
     "allowedRolesHint": "Rôles du jeton d'identité autorisés à lui parler. Vide : tout le monde, anonymes compris.",
     "permissions": "Permissions",
     "permDataRead": "Peut lire les sources de données",
+    "permCharts": "Peut tracer des graphiques et analyser les données",
     "permApiActions": "Peut appeler les actions API",
     "restrictions": "Restrictions d'accès aux données",
     "restrictResources": "Tables accessibles dans « {name} »",

@@ -284,7 +284,8 @@ export class ChatBotWidget {
         if (response.data.response && !existingAssistant) {
           this.addMessage('bot', response.data.response, response.data.suggestions, {
             id: response.data.assistantMessageId || generateUUID(),
-            serverId: response.data.assistantMessageId || null
+            serverId: response.data.assistantMessageId || null,
+            charts: Array.isArray(response.data.charts) ? response.data.charts : []
           });
         }
         this.setConnectivity('available');

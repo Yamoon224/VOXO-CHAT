@@ -35,9 +35,31 @@ describe('agentToolLoopService', () => {
     const noData = await loadTools('t', settings, undefined, { ...agent, permissions: { dataRead: false, apiActions: true } });
     expect(noData.tools.map(t => t.function.name)).toEqual(['check_order_status']);
     const noActions = await loadTools('t', settings, undefined, { ...agent, permissions: { dataRead: true, apiActions: false } });
-    expect(noActions.tools.map(t => t.function.name)).toEqual(['data_query']);
+    expect(noActions.tools.map(t => t.function.name)).toEqual(['data_query', 'render_chart']);
     expect(dataToolService.buildTools).toHaveBeenLastCalledWith('t', expect.anything(), ['c1'], { maxRows: 5 });
     expect(noActions.actionsByName.get('data_query').restrictions).toEqual({ maxRows: 5 });
+  });
+
+  test('charts need data to plot and can be switched off per agent', async () => {
+    const settings = { chatbot: { options: { features: { agentActions: true } } } };
+    agentActionService.listActiveByTenant.mockResolvedValue([]);
+    const dataTool = [{ type: 'function', function: { name: 'data_query' } }];
+    dataToolService.buildTools.mockResolvedValueOnce(dataTool);
+    const off = await loadTools('t', settings, undefined, { connectorIds: ['c1'], actionIds: [], permissions: { charts: false } });
+    expect(off.tools.map(t => t.function.name)).toEqual(['data_query']);
+    dataToolService.buildTools.mockResolvedValueOnce(null);
+    expect((await loadTools('t', settings, undefined, { connectorIds: [], actionIds: [] })).tools).toBeUndefined();
+  });
+
+  test('render_chart validates the spec, collects it out of band and caps charts per turn', async () => {
+    const actionsByName = new Map([['render_chart', { kind: 'chart', name: 'render_chart' }]]);
+    const call = (id, args) => ({ id, function: { name: 'render_chart', arguments: JSON.stringify(args) } });
+    const good = { type: 'bar', title: 'T', labels: ['a', 'b'], series: [{ name: 's', values: [1, 2] }] };
+    const charts = [];
+    const { messages } = await resolveToolCalls([call('1', good), call('2', { ...good, type: 'radar' }), call('3', good), call('4', good), call('5', good)], actionsByName, 10, 't', undefined, charts);
+    expect(charts).toHaveLength(3);
+    expect(messages.map(m => JSON.parse(m.content).error)).toEqual([undefined, 'invalid_chart_type', undefined, undefined, 'chart_limit_reached']);
+    expect(agentToolExecutorService.execute).not.toHaveBeenCalled();
   });
 
   test('does not load tools when the tenant has not enabled the feature', async () => {
@@ -55,7 +77,7 @@ describe('agentToolLoopService', () => {
     dataToolService.buildTools.mockResolvedValueOnce([{ type: 'function', function: { name: 'data_query' } }]);
     const result = await loadTools('t', settings, undefined, { actionIds: ['a1'], connectorIds: ['c1'] });
     expect(dataToolService.buildTools).toHaveBeenCalledWith('t', expect.anything(), ['c1'], undefined);
-    expect(result.tools.map(t => t.function.name)).toEqual(['data_query', 'check_order_status']);
+    expect(result.tools.map(t => t.function.name)).toEqual(['data_query', 'render_chart', 'check_order_status']);
     expect(result.actionsByName.get('data_query').connectorIds).toEqual(['c1']);
     expect(result.actionsByName.has('refund')).toBe(false);
   });

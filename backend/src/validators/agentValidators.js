@@ -10,7 +10,7 @@ const base = {
   role: Joi.string().trim().max(80).allow(''),
   // Rôles visiteurs (jeton d'identité) autorisés à parler à cet agent ; vide = tous, y compris anonymes.
   allowedRoles: Joi.array().items(Joi.string().pattern(/^[a-z][a-z0-9_-]{0,31}$/)).max(20),
-  permissions: Joi.object({ dataRead: Joi.boolean(), apiActions: Joi.boolean() }),
+  permissions: Joi.object({ dataRead: Joi.boolean(), apiActions: Joi.boolean(), charts: Joi.boolean() }),
   restrictions: Joi.object({
     // { <connectorId>: ['table', ...] } : limite l'agent à ces ressources pour cette source.
     resources: Joi.object().pattern(Joi.string().uuid(), Joi.array().items(Joi.string().max(128)).max(100)),

@@ -11,7 +11,7 @@ const __dirname = path.dirname(__filename);
 
 // Budget bloquant : jusqu'ici la taille n'était qu'affichée, donc jamais tenue.
 const MAX_MINIFIED_BYTES = 84 * 1024;
-const MAX_GZIP_BYTES = 26 * 1024;
+const MAX_GZIP_BYTES = 28 * 1024;
 const kb = (bytes) => `${(bytes / 1024).toFixed(1)} Ko`;
 
 // Chemins

@@ -74,4 +74,4 @@ async function query(connector, credentials, request) {
   return (data.results || []).map(page => Object.fromEntries(request.select.map(c => [c, plain(page.properties?.[c])])));
 }
 
-module.exports = { describe, query, compileFilter, slug };
+module.exports = { describe, query, compileFilter, slug, SCAN_CAP: 100 };

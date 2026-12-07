@@ -30,5 +30,7 @@ describe('detectReason with tool-backed answers', () => {
   test('an answer built from tools is not a "limite_ia"', () => {
     expect(detectReason('Quel est le solde de mon compte ?', { sources: [], toolsUsed: true })).toBeNull();
     expect(detectReason('Quel est le solde de mon compte ?', { sources: [], toolsUsed: false })).toBe('limite_ia');
+    // Outils (données, actions) disponibles : la question générale n'est pas une limite de l'IA.
+    expect(detectReason('Que peux-tu faire pour moi ?', { sources: [], toolsUsed: false, toolsAvailable: true })).toBeNull();
   });
 });

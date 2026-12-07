@@ -5,10 +5,13 @@
 const config = require('../config/config');
 const dataConnectorService = require('./dataConnectorService');
 const adapters = require('./dataAccess');
+const { aggregateRows } = require('./dataAccess/memoryQuery');
 const accessPolicy = require('./dataAccess/accessPolicy');
 
 const TOOL_LIST = 'data_list_sources';
 const TOOL_QUERY = 'data_query';
+const TOOL_AGGREGATE = 'data_aggregate';
+const SCAN_CAP = 1000;
 const CATALOG_CHARS = 1500;
 
 function visibleConnectors(connectors, identity) {
@@ -69,7 +72,60 @@ async function buildTools(tenantId, identity, connectorIds, restrictions) {
         required: ['source', 'resource'],
       },
     } },
+    { type: 'function', function: {
+      name: TOOL_AGGREGATE,
+      description: "Calcule des totaux, moyennes, minima, maxima ou comptages, éventuellement regroupés par colonne (ou par jour/mois/année pour une date). "
+        + "À utiliser pour toute analyse chiffrée ou avant un graphique : le calcul est exact, contrairement à une somme faite à partir de lignes lues. "
+        + `Mêmes sources que data_query. Si le résultat indique truncated=true, dis à l'utilisateur que le calcul porte sur un extrait.`,
+      parameters: {
+        type: 'object',
+        properties: {
+          source: { type: 'string', description: 'Nom de la source' },
+          resource: { type: 'string', description: 'Table / feuille / base' },
+          group_by: {
+            type: 'array', maxItems: 2,
+            description: 'Colonnes de regroupement ; un objet {column, bucket: day|month|year} regroupe une date par période',
+            items: { anyOf: [{ type: 'string' }, { type: 'object', properties: { column: { type: 'string' }, bucket: { type: 'string', enum: accessPolicy.BUCKETS } }, required: ['column'] }] },
+          },
+          metrics: {
+            type: 'array', maxItems: 5,
+            description: 'Calculs (count par défaut)',
+            items: { type: 'object', properties: {
+              fn: { type: 'string', enum: accessPolicy.METRIC_FUNCTIONS },
+              column: { type: 'string', description: 'Colonne (facultative pour count)' },
+              as: { type: 'string', description: 'Nom du résultat (a-z, 0-9, _)' },
+            }, required: ['fn'] },
+          },
+          filters: { type: 'array', description: 'Conditions combinées par ET', items: { type: 'object', properties: { column: { type: 'string' }, op: { type: 'string', enum: accessPolicy.OPERATORS }, value: {} }, required: ['column', 'op', 'value'] } },
+          order_by: { type: 'object', description: 'Tri sur une colonne de regroupement ou un nom de métrique', properties: { column: { type: 'string' }, direction: { type: 'string', enum: ['asc', 'desc'] } }, required: ['column'] },
+          limit: { type: 'integer', description: `Nombre de groupes (défaut 20, max ${accessPolicy.MAX_GROUPS})` },
+        },
+        required: ['source', 'resource'],
+      },
+    } },
   ];
+}
+
+async function runAggregate(connector, identity, args, restrictions) {
+  const query = accessPolicy.buildAggregate(connector, identity, args);
+  if (restrictions?.maxRows) query.limit = Math.min(query.limit, restrictions.maxRows);
+  const adapter = adapters.get(connector.type);
+  const credentials = dataConnectorService.decryptCredentials(connector);
+  let rows;
+  let truncated = false;
+  if (typeof adapter.aggregate === 'function') {
+    rows = (await adapter.aggregate(connector, credentials, query)).map(row => Object.fromEntries(Object.entries(row).map(([key, value]) => [key, query.metrics.some(m => m.alias === key) && value !== null && Number.isFinite(Number(value)) ? Number(value) : value])));
+  } else {
+    // Sources sans moteur d'agrégation : calcul sur un extrait borné, signalé comme tel.
+    const cap = Math.min(adapter.SCAN_CAP || SCAN_CAP, SCAN_CAP);
+    const columns = [...new Set([...query.groupBy.map(g => g.column), ...query.metrics.map(m => m.column).filter(Boolean)])];
+    const select = columns.length ? columns : [connector.schemaCache.resources[query.resource].columns[0].name]; // count(*) sans colonne
+    const scanned = await adapter.query(connector, credentials, { resource: query.resource, select, filters: query.filters, orderBy: null, limit: cap });
+    truncated = scanned.length >= cap;
+    rows = aggregateRows(scanned, query);
+  }
+  console.info('data_tool_aggregate', { tenantId: connector.tenantId, role: identity.role, source: connector.name, resource: query.resource, groups: rows.length, metrics: query.metrics.map(m => m.fn), truncated });
+  return { success: true, ...fit(rows), ...(truncated ? { truncated: true } : {}) };
 }
 
 function fit(rows) {
@@ -94,6 +150,7 @@ async function execute({ tenantId, identity, name, args = {}, connectorIds, rest
   try {
     // Source inconnue et source interdite : même réponse.
     if (!connector) throw new accessPolicy.AccessError('not_available');
+    if (name === TOOL_AGGREGATE) return await runAggregate(connector, identity, args, restrictions);
     const query = accessPolicy.buildQuery(connector, identity, args);
     if (restrictions?.maxRows) query.limit = Math.min(query.limit, restrictions.maxRows);
     const rows = await adapters.get(connector.type).query(connector, dataConnectorService.decryptCredentials(connector), query);
@@ -112,4 +169,4 @@ async function execute({ tenantId, identity, name, args = {}, connectorIds, rest
   }
 }
 
-module.exports = { TOOL_LIST, TOOL_QUERY, isDataTool: name => name === TOOL_LIST || name === TOOL_QUERY, buildTools, execute };
+module.exports = { TOOL_LIST, TOOL_QUERY, TOOL_AGGREGATE, isDataTool: name => name === TOOL_LIST || name === TOOL_QUERY || name === TOOL_AGGREGATE, buildTools, execute };

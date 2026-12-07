@@ -16,7 +16,7 @@ const boundedNumber = (value, fallback, min, max) => {
   return Number.isFinite(parsed) ? Math.min(max, Math.max(min, parsed)) : fallback;
 };
 
-const agentMaxTokensPerTurn = Math.max(1024, parseInt(process.env.AGENT_ACTION_MAX_TOKENS_PER_TURN, 10) || 12000);
+const agentMaxTokensPerTurn = Math.max(1024, parseInt(process.env.AGENT_ACTION_MAX_TOKENS_PER_TURN, 10) || 22000);
 const agentReservedFinalTokens = Math.min(
   Math.max(128, parseInt(process.env.AGENT_ACTION_RESERVED_FINAL_TOKENS, 10) || 512),
   Math.floor(agentMaxTokensPerTurn / 2),
@@ -107,7 +107,7 @@ module.exports = {
   agentAction: {
     // Clé hexadécimale 32 octets (64 caractères) - générer avec `openssl rand -hex 32`.
     encryptionKey: process.env.AGENT_ACTION_ENCRYPTION_KEY,
-    maxToolIterations: Math.max(1, parseInt(process.env.AGENT_ACTION_MAX_ITERATIONS, 10) || 2),
+    maxToolIterations: Math.max(1, parseInt(process.env.AGENT_ACTION_MAX_ITERATIONS, 10) || 3),
     maxTokensPerTurn: agentMaxTokensPerTurn,
     reservedFinalTokens: agentReservedFinalTokens,
     reservedCorrectionTokens: agentReservedCorrectionTokens,

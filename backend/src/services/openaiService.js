@@ -295,6 +295,8 @@ class OpenAIService {
         sources,
         // Réponse appuyée sur des outils (données, API) : sans source documentaire, mais pas un « je ne sais pas ».
         toolsUsed: Number(agentResult?.toolCalls) > 0,
+        toolsAvailable: Boolean(tools),
+        charts: agentResult?.charts || [],
         model: selectedModel,
         tokensUsed,
         usedVision: visionResult.visionUsed,
@@ -324,7 +326,8 @@ class OpenAIService {
 
       // Réponse de fallback en cas d'erreur
       return {
-        response: `Désolé, une erreur est survenue lors de la communication avec l'IA. (${error.message})`,
+        // Le détail (quota, clé, fournisseur) reste dans les logs et `error` : il n'a rien à faire dans la bulle du visiteur.
+        response: "Désolé, une erreur est survenue lors de la communication avec l'IA. Veuillez réessayer dans un instant.",
         sources: [],
         model: 'fallback',
         error: error.message,

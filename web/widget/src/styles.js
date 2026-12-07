@@ -191,6 +191,11 @@ button { color: inherit; }
 .vx-date-separator { display: flex; align-items: center; gap: 8px; margin: 18px 0 10px; color: var(--vx-text-muted); font-size: 10px; text-align: center; }
 .vx-date-separator::before, .vx-date-separator::after { content: ""; height: 1px; flex: 1; background: var(--vx-border); }
 
+.vx-chart { margin: 8px 0 0; padding: 8px; width: 100%; min-width: 240px; box-sizing: border-box; border: 1px solid rgba(127,127,127,.25); border-radius: 10px; background: rgba(127,127,127,.06); color: inherit; }
+.vx-chart figcaption { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+.vx-chart svg { display: block; width: 100%; height: auto; }
+.vx-chart-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; font-size: 11px; }
+.vx-chart-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; }
 .vx-md p { margin: 0 0 8px; }
 .vx-md p:last-child { margin-bottom: 0; }
 .vx-md ul, .vx-md ol { margin: 5px 0; padding-left: 20px; }

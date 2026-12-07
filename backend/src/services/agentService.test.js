@@ -46,8 +46,8 @@ describe('agentService.update role, permissions and restrictions', () => {
   test('defaults are permissive and permissions are coerced to booleans', async () => {
     const row = stored();
     await agentService.update('t', 'id', { permissions: { dataRead: false } });
-    expect(row.permissions).toEqual({ dataRead: false, apiActions: true });
-    expect(agentService.toPublic({ ...row, permissions: undefined }).permissions).toEqual({ dataRead: true, apiActions: true });
+    expect(row.permissions).toEqual({ dataRead: false, apiActions: true, charts: true });
+    expect(agentService.toPublic({ ...row, permissions: undefined }).permissions).toEqual({ dataRead: true, apiActions: true, charts: true });
   });
 
   test('restrictions on a source the agent does not use are dropped', async () => {

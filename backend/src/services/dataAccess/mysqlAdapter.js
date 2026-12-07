@@ -34,10 +34,8 @@ async function describe(connector, credentials) {
   } finally { await connection.end().catch(() => {}); }
 }
 
-function compile(connector, query) {
-  const values = [];
-  const bind = value => { values.push(value); return '?'; };
-  const where = query.filters.map(({ column, op, value }) => {
+function compileWhere(filters, bind) {
+  return filters.map(({ column, op, value }) => {
     const col = quote(column);
     switch (op) {
       case 'eq': return `${col} = ${bind(value)}`;
@@ -51,6 +49,12 @@ function compile(connector, query) {
       default: throw new Error('invalid_operator');
     }
   });
+}
+
+function compile(connector, query) {
+  const values = [];
+  const bind = value => { values.push(value); return '?'; };
+  const where = compileWhere(query.filters, bind);
   const sql = [
     `SELECT ${query.select.map(quote).join(', ')} FROM ${quote(connector.config.database)}.${quote(query.resource)}`,
     where.length ? `WHERE ${where.join(' AND ')}` : '',
@@ -58,6 +62,39 @@ function compile(connector, query) {
     `LIMIT ${Number(query.limit)}`,
   ].filter(Boolean).join(' ');
   return { sql, values };
+}
+
+const BUCKET_FORMAT = { day: '%Y-%m-%d', month: '%Y-%m', year: '%Y' };
+
+function compileAggregate(connector, query) {
+  const values = [];
+  const bind = value => { values.push(value); return '?'; };
+  const where = compileWhere(query.filters, bind);
+  const groups = query.groupBy.map(({ column, bucket }) => (bucket ? `DATE_FORMAT(${quote(column)}, '${BUCKET_FORMAT[bucket]}')` : quote(column)));
+  const metrics = query.metrics.map(({ fn, column, alias }) => `${fn.toUpperCase()}(${column ? quote(column) : '*'}) AS ${quote(alias)}`);
+  const order = query.orderBy
+    ? `ORDER BY ${quote(query.orderBy.key)} ${query.orderBy.direction === 'desc' ? 'DESC' : 'ASC'}`
+    : (groups.length ? 'ORDER BY 1 ASC' : '');
+  const select = [...groups.map((expression, index) => `${expression} AS ${quote(query.groupBy[index].column)}`), ...metrics];
+  const sql = [
+    `SELECT ${select.join(', ')} FROM ${quote(connector.config.database)}.${quote(query.resource)}`,
+    where.length ? `WHERE ${where.join(' AND ')}` : '',
+    groups.length ? `GROUP BY ${groups.map((_, index) => index + 1).join(', ')}` : '',
+    order,
+    `LIMIT ${Number(query.limit)}`,
+  ].filter(Boolean).join(' ');
+  return { sql, values };
+}
+
+async function aggregate(connector, credentials, request) {
+  const { sql, values } = compileAggregate(connector, request);
+  const connection = await connect(connector, credentials);
+  try {
+    await connection.query('SET SESSION TRANSACTION READ ONLY');
+    await connection.query(`SET SESSION MAX_EXECUTION_TIME = ${TIMEOUT_MS}`).catch(() => {});
+    const [rows] = await connection.execute({ sql, timeout: TIMEOUT_MS + 1000 }, values);
+    return rows.map(row => ({ ...row }));
+  } finally { await connection.end().catch(() => {}); }
 }
 
 async function query(connector, credentials, request) {
@@ -72,4 +109,4 @@ async function query(connector, credentials, request) {
   } finally { await connection.end().catch(() => {}); }
 }
 
-module.exports = { describe, query, compile };
+module.exports = { describe, query, compile, aggregate, compileAggregate };
