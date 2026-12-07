@@ -17,6 +17,7 @@
 export const NAV_ITEMS = [
   { labelKey: 'overview', href: '/dashboard', icon: 'BarChart3', resource: 'analytics' },
   { labelKey: 'conversations', href: '/dashboard/conversations', icon: 'MessageSquare', resource: 'conversations' },
+  { labelKey: 'chat', href: '/dashboard/chat', icon: 'MessagesSquare', resource: 'conversations' },
   { labelKey: 'knowledge', href: '/dashboard/knowledge', icon: 'Brain', resource: 'knowledge' },
   { labelKey: 'channels', href: '/dashboard/channels', icon: 'Share2', resource: 'company' },
   { labelKey: 'agentic', href: '/dashboard/agentic', icon: 'Bot', resource: 'agentic' },

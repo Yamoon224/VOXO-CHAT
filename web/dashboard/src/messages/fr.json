@@ -22,6 +22,7 @@
     "conversations": "Conversations",
     "knowledge": "Base de connaissances",
     "channels": "Canaux",
+    "chat": "Chat",
     "agentic": "Agentic",
     "integration": "Documentation et intégration",
     "team": "Équipe",
@@ -1248,6 +1249,19 @@
     "toastNoBackendUrl": "L’URL du backend n’est pas configurée : impossible de générer le code.",
     "toastCodeCopied": "Code copié dans le presse-papiers.",
     "toastCopyError": "Impossible de copier le code : {message}"
+  },
+  "ChatPage": {
+    "title": "Chat",
+    "description": "Discutez avec votre chatbot depuis le dashboard, comme le ferait un visiteur. Les messages comptent dans votre quota.",
+    "agent": "Agent",
+    "defaultAgent": "Agent par défaut",
+    "noAgents": "Aucun agent déclaré : le chatbot standard répond.",
+    "newConversation": "Nouvelle conversation",
+    "empty": "Posez une question pour démarrer la conversation.",
+    "thinking": "Réflexion en cours…",
+    "placeholder": "Écrivez votre message (Entrée pour envoyer)",
+    "send": "Envoyer",
+    "sendFailed": "Impossible d’envoyer le message."
   },
   "Agents": {
     "title": "Agents",

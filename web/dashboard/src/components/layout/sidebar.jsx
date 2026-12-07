@@ -16,7 +16,7 @@ import {
   Users,
   LifeBuoy
 } from 'lucide-react'
-import { Bot } from 'lucide-react'
+import { Bot, MessagesSquare } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
 import { NAV_ITEMS, canAccessNavItem } from '@/lib/navigation.mjs'
@@ -24,7 +24,7 @@ import { useAuth } from '@/hooks/use-auth'
 import { usePermissions } from '@/hooks/use-permissions'
 import { useTenantQuota } from '@/hooks/use-tenant-quota'
 
-const ICONS = { BarChart3, MessageSquare, Brain, Settings, Share2, BookOpen, Users, CreditCard, LifeBuoy, Bot }
+const ICONS = { BarChart3, MessageSquare, Brain, Settings, Share2, BookOpen, Users, CreditCard, LifeBuoy, Bot, MessagesSquare }
 
 export function Sidebar({ tenant, sidebarOpen, setSidebarOpen }) {
   const pathname = usePathname()
