@@ -72,6 +72,13 @@ class VoxoOptions {
 /// l'onglet Intégration du dashboard VOXO. Le `tenantId` n'est pas un secret :
 /// il est déjà public dans le `<script>` du widget web. Aucun autre secret ne
 /// doit transiter par une application cliente.
+/// Fournit le jeton d'identité (RBAC) de l'utilisateur connecté : un JWT signé
+/// par le **backend** de l'application hôte avec le secret d'identité de
+/// l'entreprise (jamais embarqué dans l'app). Appelé avant chaque message, pour
+/// suivre connexion et déconnexion ; `null` = visiteur anonyme. Le rôle est lu
+/// par le serveur dans ce jeton : aucun rôle n'est accepté en clair.
+typedef VoxoIdentityTokenProvider = Future<String?> Function();
+
 class VoxoConfig {
   VoxoConfig({
     required String apiUrl,
@@ -80,6 +87,7 @@ class VoxoConfig {
     this.options = const VoxoOptions(),
     String? locale,
     String? appId,
+    this.identityTokenProvider,
   }) : locale = _normalizeLocale(locale),
        appId = _normalizeAppId(appId),
        apiUrl = _normalizeApiUrl(apiUrl, _normalizeLocale(locale)) {
@@ -108,6 +116,9 @@ class VoxoConfig {
   /// l'application hôte le fournit, par exemple via `package_info_plus`
   /// (`PackageInfo.fromPlatform().packageName`). Déclaratif, pas un secret.
   final String? appId;
+
+  /// Voir [VoxoIdentityTokenProvider].
+  final VoxoIdentityTokenProvider? identityTokenProvider;
 
   static String? _normalizeAppId(String? value) {
     final trimmed = value?.trim();

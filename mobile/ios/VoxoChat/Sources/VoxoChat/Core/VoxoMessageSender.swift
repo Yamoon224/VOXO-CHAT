@@ -67,7 +67,8 @@ final class VoxoMessageSender {
                 userName: config.user?.name,
                 userEmail: config.user?.email,
                 attachmentIds: attachmentIds,
-                metadata: ["platform": "mobile", "sdk": "ios"]
+                metadata: ["platform": "mobile", "sdk": "ios"],
+                identityToken: await resolveIdentityToken()
             )
             await applyResponse(data, sent: message)
             return true
@@ -77,6 +78,13 @@ final class VoxoMessageSender {
             onError((error as? VoxoException)?.message ?? VoxoI18n.text(config.locale, "genericError"))
             return false
         }
+    }
+
+    /// Un fournisseur en échec vaut « anonyme » : le moindre privilège, jamais un envoi bloqué.
+    private func resolveIdentityToken() async -> String? {
+        guard let provider = config.identityTokenProvider else { return nil }
+        guard let token = try? await provider() else { return nil }
+        return token.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : token
     }
 
     private func appendUserMessage(_ text: String, _ attachments: [VoxoPendingAttachment], _ attachmentIds: [String]) -> VoxoMessage {

@@ -1,7 +1,7 @@
 import type { VoxoAdapters } from '../../src/adapters/types'
 import { createMemoryStorage } from '../../src/adapters/types'
 import { VoxoClient } from '../../src/core/client'
-import type { VoxoOptions } from '../../src/core/config'
+import type { VoxoConfigInput, VoxoOptions } from '../../src/core/config'
 import type { FetchLike } from '../../src/core/apiClient'
 import type { FakeBackend, FakeSocket, RecordedRequest } from './fakeBackend'
 
@@ -37,6 +37,7 @@ export interface HarnessOptions {
   socket: FakeSocket
   options?: VoxoOptions
   adapters?: Partial<VoxoAdapters>
+  getIdentityToken?: VoxoConfigInput['getIdentityToken']
 }
 
 /**
@@ -51,11 +52,13 @@ export function buildClient({
   options,
   adapters,
   fetchImpl,
+  getIdentityToken,
 }: HarnessOptions): VoxoClient {
   return new VoxoClient({
     apiUrl,
     tenantId,
     user: { name: 'Awa', email: 'awa@example.com' },
+    getIdentityToken,
     options: { enableInactivityMonitor: false, ...options },
     adapters: testAdapters(adapters),
     fetchImpl: fetchImpl ?? backend.fetch,

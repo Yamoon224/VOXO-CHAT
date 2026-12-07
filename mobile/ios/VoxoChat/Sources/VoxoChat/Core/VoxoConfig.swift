@@ -47,6 +47,12 @@ public struct VoxoOptions {
     }
 }
 
+/// Fournit le jeton d'identité (RBAC) de l'utilisateur connecté : un JWT signé par le BACKEND de
+/// l'application hôte avec le secret d'identité de l'entreprise (jamais embarqué dans l'app).
+/// Appelé avant chaque message, pour suivre connexion et déconnexion ; `nil` = visiteur anonyme.
+/// Le rôle est lu par le serveur dans ce jeton : aucun rôle n'est accepté en clair.
+public typealias VoxoIdentityTokenProvider = @Sendable () async throws -> String?
+
 /// Configuration d'initialisation. `apiUrl` et `tenantId` sont fournis par l'intégrateur ;
 /// le `tenantId` n'est pas un secret, et aucun autre secret ne doit transiter par une
 /// application cliente.
@@ -63,6 +69,8 @@ public final class VoxoConfig {
     /// applications autorisées. `VoxoController` le renseigne avec le *bundle identifier* s'il est absent.
     /// Déclaratif : ce n'est pas une authentification (voir CONTRACT.md).
     public var appId: String?
+    /// Voir `VoxoIdentityTokenProvider`.
+    public let identityTokenProvider: VoxoIdentityTokenProvider?
 
     /// Lève une `VoxoException` (`INVALID_CONFIG`, message en français) si l'URL ou le tenant sont invalides.
     public init(
@@ -71,7 +79,8 @@ public final class VoxoConfig {
         user: VoxoUser? = nil,
         options: VoxoOptions = VoxoOptions(),
         locale: String? = nil,
-        appId: String? = nil
+        appId: String? = nil,
+        identityTokenProvider: VoxoIdentityTokenProvider? = nil
     ) throws {
         let normalizedLocale = VoxoI18n.normalize(locale)
         self.apiUrl = try Self.normalizeApiUrl(apiUrl, normalizedLocale)
@@ -81,6 +90,7 @@ public final class VoxoConfig {
         self.tenantId = tenantId
         self.user = user
         self.options = options
+        self.identityTokenProvider = identityTokenProvider
         self.locale = normalizedLocale
         let trimmedAppId = appId?.trimmingCharacters(in: .whitespacesAndNewlines)
         self.appId = trimmedAppId?.isEmpty == false ? trimmedAppId : nil

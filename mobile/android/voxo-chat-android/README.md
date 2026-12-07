@@ -151,6 +151,18 @@ Les pièces jointes passent par `voxo.attachments.addAll(listOf(cheminLocal))` (
 chemins de fichiers, pas des `content://` : l'UI fournie les copie dans le cache avant
 de les confier à la file) et `voxo.attachments.remove(localId)`.
 
+## Rôles utilisateur (RBAC)
+
+Si le chatbot lit des données avec des droits par rôle (dashboard → Agentic → Sources de données), fournissez un jeton d'identité signé par **votre backend** (jamais le secret dans l'app). Le SDK le relit avant chaque message ; sans jeton, le visiteur est `anonymous`. Voir `CONTRACT.md` (« Identité et rôle »).
+
+```kotlin
+VoxoConfig(
+    apiUrl = "https://api.exemple.com/api",
+    tenantId = "…",
+    identityTokenProvider = { myBackend.fetchChatToken() }, // suspend ; null = anonyme
+)
+```
+
 ## Thème
 
 Par défaut, le thème vient de la configuration du tenant : couleur d'accent, nom,

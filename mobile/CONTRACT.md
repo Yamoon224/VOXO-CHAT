@@ -45,12 +45,28 @@ Requête :
   "clientMessageId": "<uuid v4>",  // idempotence ; UUID v4 strict ou 400
   "userId": "user-<uuid>",
   "userName": "…", "userEmail": "…",
+  "identityToken": "<jwt>",        // optionnel ; rôle RBAC, voir « Identité et rôle » ci-dessous
   "attachmentIds": ["<uuid v4>"],  // ≤ 3
   "metadata": { }                  // libre ; enrichi côté serveur
 }
 ```
 Réponse `data` : `sessionId`, `response`, `userMessageId`, `assistantMessageId`, `sources`,
 `suggestions`, `conversationId`, `quota`, `metadata`.
+
+#### Identité et rôle (RBAC)
+`identityToken` est un JWT **HS256 signé par le backend de l'application hôte** avec le secret d'identité
+de l'entreprise (dashboard → Agentic → Sources de données). Charge utile : `sub` (identifiant stable),
+`role` (`^[a-z][a-z0-9_-]{0,31}$`), `claims` (≤ 10 valeurs texte/nombre), `exp` (≤ 24 h). Le secret ne
+doit **jamais** être embarqué dans l'application : seul le jeton transite.
+
+- Le SDK relit le jeton **avant chaque message** (fournisseur `identityTokenProvider` / `getIdentityToken`)
+  pour suivre connexion et déconnexion. Absent, vide ou fournisseur en échec : visiteur `anonymous`
+  (moindre privilège), l'envoi n'est jamais bloqué.
+- Jeton invalide ou expiré : `401` `IDENTITY_TOKEN_INVALID`. Le message reste en échec, relançable.
+- Le rôle est **figé au début de la conversation**. Si la personne change (autre `sub`, connexion,
+  déconnexion), le serveur ouvre une nouvelle conversation : le SDK la traite comme tout `sessionId`
+  différent (voir ci-dessous).
+- Le rôle n'est jamais lu dans `metadata` ni ailleurs en clair.
 
 > `sessionId` renvoyé peut **différer** de celui envoyé (le serveur a ouvert une nouvelle
 > conversation). Le SDK doit alors archiver l'ancienne session et adopter la nouvelle — y compris

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:voxo_chat/voxo_chat.dart';
@@ -75,6 +77,56 @@ void main() {
   });
 
   group('envoi', () {
+    group('jeton d’identité (RBAC)', () {
+      Map<String, dynamic> lastBody() =>
+          jsonDecode(backend.sentMessages.last.body) as Map<String, dynamic>;
+
+      test('est relu et envoyé à chaque message', () async {
+        var calls = 0;
+        controller = buildController(
+          backend: backend,
+          channel: channel,
+          identityTokenProvider: () async => 'jwt-${++calls}',
+        );
+        await controller.init();
+        await controller.sendMessage('un');
+        expect(lastBody()['identityToken'], 'jwt-1');
+        await controller.sendMessage('deux');
+        expect(lastBody()['identityToken'], 'jwt-2');
+      });
+
+      test('sans fournisseur ou avec un jeton vide : aucun champ envoyé',
+          () async {
+        controller = build();
+        await controller.init();
+        await controller.sendMessage('un');
+        expect(lastBody().containsKey('identityToken'), isFalse);
+        controller.dispose();
+
+        controller = buildController(
+          backend: backend,
+          channel: FakeWebSocketChannel(),
+          identityTokenProvider: () async => '  ',
+        );
+        await controller.init();
+        await controller.sendMessage('deux');
+        expect(lastBody().containsKey('identityToken'), isFalse);
+      });
+
+      test('un fournisseur en échec vaut anonyme et ne bloque pas l’envoi',
+          () async {
+        controller = buildController(
+          backend: backend,
+          channel: channel,
+          identityTokenProvider: () async => throw StateError('expirée'),
+        );
+        await controller.init();
+        await controller.sendMessage('un');
+        expect(backend.sentMessages, hasLength(1));
+        expect(lastBody().containsKey('identityToken'), isFalse);
+      });
+    });
+
     test('envoie un clientMessageId en UUID v4, comme l’exige le backend',
         () async {
       controller = build();

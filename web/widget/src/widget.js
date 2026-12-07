@@ -251,6 +251,7 @@ export class ChatBotWidget {
         userName: this.userInfo?.name,
         userEmail: this.userInfo?.email,
         attachmentIds,
+        identityToken: await this.resolveIdentityToken(),
         metadata: this.getMetadata()
       });
       this.removeTyping();
@@ -1156,6 +1157,17 @@ export class ChatBotWidget {
       setLocalStorage('user-id', id);
     }
     return id;
+  }
+
+  // Jeton d'identité (RBAC) signé par le backend du site hôte. Jamais stocké :
+  // relu à chaque message via `identityToken` (chaîne) ou `getIdentityToken()`
+  // (fonction, éventuellement asynchrone) pour suivre connexion/déconnexion.
+  async resolveIdentityToken() {
+    const { identityToken, getIdentityToken } = this.config;
+    try {
+      const token = typeof getIdentityToken === 'function' ? await getIdentityToken() : identityToken;
+      return typeof token === 'string' && token ? token : undefined;
+    } catch { return undefined; }
   }
 
   getMetadata() {

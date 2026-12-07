@@ -44,6 +44,7 @@ internal class VoxoApiClient(
         userEmail: String? = null,
         attachmentIds: List<String> = emptyList(),
         metadata: Map<String, String> = emptyMap(),
+        identityToken: String? = null,
     ): JsonObject = send(
         post(
             config.restUrl("/widget/message"),
@@ -54,6 +55,7 @@ internal class VoxoApiClient(
                 put("userId", JsonPrimitive(userId))
                 userName?.let { put("userName", JsonPrimitive(it)) }
                 userEmail?.let { put("userEmail", JsonPrimitive(it)) }
+                identityToken?.let { put("identityToken", JsonPrimitive(it)) }
                 if (attachmentIds.isNotEmpty()) {
                     put("attachmentIds", JsonArray(attachmentIds.map(::JsonPrimitive)))
                 }

@@ -18,6 +18,8 @@ export interface SendMessageInput {
   userName?: string
   userEmail?: string
   attachmentIds?: string[]
+  /** JWT d'identité signé par le backend de l'app hôte (voir `VoxoConfigInput.getIdentityToken`). */
+  identityToken?: string
 }
 
 export interface EndConversationInput {
@@ -86,6 +88,7 @@ export class VoxoApiClient {
         userId: input.userId,
         ...(input.userName ? { userName: input.userName } : {}),
         ...(input.userEmail ? { userEmail: input.userEmail } : {}),
+        ...(input.identityToken ? { identityToken: input.identityToken } : {}),
         ...(input.attachmentIds?.length ? { attachmentIds: input.attachmentIds } : {}),
         metadata: { platform: 'mobile', sdk: 'react-native', locale: this.config.locale },
       }),

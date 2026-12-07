@@ -22,7 +22,8 @@ final class VoxoApiClient {
         userName: String? = nil,
         userEmail: String? = nil,
         attachmentIds: [String] = [],
-        metadata: [String: String] = [:]
+        metadata: [String: String] = [:],
+        identityToken: String? = nil
     ) async throws -> JSONObject {
         var body: JSONObject = [
             "message": message,
@@ -33,6 +34,7 @@ final class VoxoApiClient {
         ]
         if let userName { body["userName"] = userName }
         if let userEmail { body["userEmail"] = userEmail }
+        if let identityToken { body["identityToken"] = identityToken }
         if !attachmentIds.isEmpty { body["attachmentIds"] = attachmentIds }
         return try await send(try post("/widget/message", body))
     }

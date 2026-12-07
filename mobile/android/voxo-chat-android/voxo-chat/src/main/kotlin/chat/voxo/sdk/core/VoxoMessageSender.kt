@@ -57,6 +57,7 @@ internal class VoxoMessageSender(
                 userEmail = config.user?.email,
                 attachmentIds = attachmentIds,
                 metadata = mapOf("platform" to "mobile", "sdk" to "android"),
+                identityToken = resolveIdentityToken(),
             )
             applyResponse(data, message)
             true
@@ -66,6 +67,15 @@ internal class VoxoMessageSender(
             onError(error.message)
             false
         }
+    }
+
+    /** Un fournisseur en échec vaut « anonyme » : le moindre privilège, jamais un envoi bloqué. */
+    private suspend fun resolveIdentityToken(): String? = try {
+        config.identityTokenProvider?.invoke()?.takeIf { it.isNotBlank() }
+    } catch (error: kotlinx.coroutines.CancellationException) {
+        throw error
+    } catch (error: Exception) {
+        null
     }
 
     private fun appendUserMessage(

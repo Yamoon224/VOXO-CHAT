@@ -94,6 +94,37 @@ class ApiAndSenderTest {
         assertFalse(body.contains("attachmentIds"))
     }
 
+    private fun senderWith(provider: chat.voxo.sdk.core.VoxoIdentityTokenProvider?): VoxoMessageSender {
+        val cfg = VoxoConfig(server.url("/api").toString(), tenant, identityTokenProvider = provider)
+        return VoxoMessageSender(VoxoApiClient(cfg), cfg, VoxoConversationState("s"), VoxoRateLimiter(), {}, {}, {}, { "user-1" })
+    }
+
+    @Test fun `identity token is sent on every message when a provider is set`() = runBlocking {
+        var calls = 0
+        val sender = senderWith { "jwt-${++calls}" }
+        server.enqueue(ok("""{"sessionId":"s","userMessageId":"u1"}"""))
+        server.enqueue(ok("""{"sessionId":"s","userMessageId":"u2"}"""))
+        assertTrue(sender.send("un"))
+        assertTrue(sender.send("deux"))
+        assertTrue(server.takeRequest().body.readUtf8().contains("\"identityToken\":\"jwt-1\""))
+        assertTrue(server.takeRequest().body.readUtf8().contains("\"identityToken\":\"jwt-2\""))
+    }
+
+    @Test fun `no provider or blank token sends no identity field`() = runBlocking {
+        server.enqueue(ok("""{"sessionId":"s","userMessageId":"u1"}"""))
+        server.enqueue(ok("""{"sessionId":"s","userMessageId":"u2"}"""))
+        assertTrue(senderWith(null).send("un"))
+        assertTrue(senderWith { "  " }.send("deux"))
+        assertFalse(server.takeRequest().body.readUtf8().contains("identityToken"))
+        assertFalse(server.takeRequest().body.readUtf8().contains("identityToken"))
+    }
+
+    @Test fun `a failing provider degrades to anonymous instead of blocking the message`() = runBlocking {
+        server.enqueue(ok("""{"sessionId":"s","userMessageId":"u1"}"""))
+        assertTrue(senderWith { error("session expirée") }.send("un"))
+        assertFalse(server.takeRequest().body.readUtf8().contains("identityToken"))
+    }
+
     @Test fun `failed send keeps the message for retry with the same client id`() = runBlocking {
         val state = VoxoConversationState("s")
         val errors = mutableListOf<String>()

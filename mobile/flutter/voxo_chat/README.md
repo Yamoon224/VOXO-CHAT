@@ -206,6 +206,18 @@ await voxo.startNewSession();
 Les pièces jointes passent par `voxo.attachments` et
 `VoxoChatActions.pickFiles(voxo)`.
 
+## Rôles utilisateur (RBAC)
+
+Si le chatbot lit des données avec des droits par rôle (dashboard → Agentic → Sources de données), fournissez un jeton d'identité signé par **votre backend** (jamais le secret dans l'app). Le SDK le relit avant chaque message ; sans jeton, le visiteur est `anonymous`. Voir `CONTRACT.md` (« Identité et rôle »).
+
+```dart
+VoxoConfig(
+  apiUrl: 'https://api.exemple.com/api',
+  tenantId: '…',
+  identityTokenProvider: () => myBackend.fetchChatToken(), // null = anonyme
+)
+```
+
 ## Thème
 
 Par défaut, le thème vient de la configuration du tenant : couleur d'accent, nom,

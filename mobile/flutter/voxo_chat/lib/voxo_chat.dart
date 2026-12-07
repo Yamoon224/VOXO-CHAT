@@ -18,7 +18,8 @@
 /// vit sous `src/` sans être listé est interne et peut changer.
 library;
 
-export 'src/core/voxo_config.dart' show VoxoConfig, VoxoOptions, VoxoUser;
+export 'src/core/voxo_config.dart'
+    show VoxoConfig, VoxoIdentityTokenProvider, VoxoOptions, VoxoUser;
 export 'src/core/voxo_archived_view.dart' show VoxoArchivedView;
 export 'src/core/voxo_controller.dart' show VoxoController;
 export 'src/core/voxo_conversation_state.dart' show VoxoConnectivity;

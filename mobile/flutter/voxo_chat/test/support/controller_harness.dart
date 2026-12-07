@@ -29,12 +29,14 @@ VoxoController buildController({
   required FakeWebSocketChannel channel,
   VoxoOptions? options,
   http.Client? httpClient,
+  VoxoIdentityTokenProvider? identityTokenProvider,
 }) {
   final config = VoxoConfig(
     apiUrl: apiUrl,
     tenantId: tenantId,
     user: const VoxoUser(name: 'Awa', email: 'awa@example.com'),
     options: options ?? const VoxoOptions(enableInactivityMonitor: false),
+    identityTokenProvider: identityTokenProvider,
   );
   return VoxoController(
     config: config,

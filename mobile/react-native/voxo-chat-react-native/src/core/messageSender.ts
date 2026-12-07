@@ -75,6 +75,7 @@ export class VoxoMessageSender {
         userName: config.user?.name,
         userEmail: config.user?.email,
         attachmentIds,
+        identityToken: await this.resolveIdentityToken(),
       })
 
       // Le serveur peut avoir basculé la conversation sur une nouvelle session.
@@ -114,6 +115,16 @@ export class VoxoMessageSender {
       onChanged()
       onError(error instanceof VoxoError ? error.message : voxoText(config.locale, 'sendFailed'))
       return false
+    }
+  }
+
+  /** Un fournisseur en échec vaut « anonyme » : le moindre privilège, jamais un envoi bloqué. */
+  private async resolveIdentityToken(): Promise<string | undefined> {
+    try {
+      const token = await this.options.config.getIdentityToken?.()
+      return token && token.trim() ? token : undefined
+    } catch {
+      return undefined
     }
   }
 

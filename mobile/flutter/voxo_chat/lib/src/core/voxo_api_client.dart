@@ -50,6 +50,7 @@ class VoxoApiClient {
     String? userEmail,
     List<String> attachmentIds = const [],
     Map<String, dynamic> metadata = const {},
+    String? identityToken,
   }) => _send(
     () => _http.post(
       _uri('/widget/message'),
@@ -61,6 +62,7 @@ class VoxoApiClient {
         'userId': userId,
         'userName': ?userName,
         'userEmail': ?userEmail,
+        'identityToken': ?identityToken,
         if (attachmentIds.isNotEmpty) 'attachmentIds': attachmentIds,
         'metadata': {...metadata, 'locale': _config.locale},
       }),

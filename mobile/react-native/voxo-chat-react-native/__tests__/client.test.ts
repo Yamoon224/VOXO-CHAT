@@ -104,6 +104,53 @@ describe('VoxoClient', () => {
   })
 
   describe('envoi', () => {
+    describe('jeton d’identité (RBAC)', () => {
+      const lastBody = (): Record<string, unknown> =>
+        JSON.parse(backend.sentMessages[backend.sentMessages.length - 1]!.body) as Record<string, unknown>
+
+      it('est relu et envoyé à chaque message', async () => {
+        let calls = 0
+        client = buildClient({ backend, socket, getIdentityToken: async () => `jwt-${++calls}` })
+        await client.init()
+        await client.sendMessage('un')
+        expect(lastBody().identityToken).toBe('jwt-1')
+        await client.sendMessage('deux')
+        expect(lastBody().identityToken).toBe('jwt-2')
+      })
+
+      it('accepte un fournisseur synchrone', async () => {
+        client = buildClient({ backend, socket, getIdentityToken: () => 'jwt-sync' })
+        await client.init()
+        await client.sendMessage('un')
+        expect(lastBody().identityToken).toBe('jwt-sync')
+      })
+
+      it('sans fournisseur ou avec un jeton vide : aucun champ envoyé', async () => {
+        client = build()
+        await client.init()
+        await client.sendMessage('un')
+        expect('identityToken' in lastBody()).toBe(false)
+        client.dispose()
+
+        client = buildClient({ backend, socket: new FakeSocket(), getIdentityToken: () => '  ' })
+        await client.init()
+        await client.sendMessage('deux')
+        expect('identityToken' in lastBody()).toBe(false)
+      })
+
+      it('un fournisseur en échec vaut anonyme et ne bloque pas l’envoi', async () => {
+        client = buildClient({
+          backend,
+          socket,
+          getIdentityToken: () => Promise.reject(new Error('session expirée')),
+        })
+        await client.init()
+        await client.sendMessage('un')
+        expect(backend.sentMessages).toHaveLength(1)
+        expect('identityToken' in lastBody()).toBe(false)
+      })
+    })
+
     it('envoie un clientMessageId en UUID v4, comme l’exige le backend', async () => {
       client = build()
       await client.init()

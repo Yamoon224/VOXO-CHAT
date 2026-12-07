@@ -124,6 +124,51 @@ final class ApiAndSenderTests: XCTestCase {
         XCTAssertFalse(body.contains("attachmentIds"))
     }
 
+    // MARK: - Jeton d'identité (RBAC)
+
+    private func makeIdentitySender(_ provider: VoxoIdentityTokenProvider?) throws -> VoxoMessageSender {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [StubURLProtocol.self]
+        let identityConfig = try VoxoConfig(
+            apiUrl: "https://api.test/api", tenantId: tenant, identityTokenProvider: provider)
+        let identityApi = VoxoApiClient(config: identityConfig, session: URLSession(configuration: configuration))
+        return VoxoMessageSender(
+            api: identityApi, config: identityConfig, state: VoxoConversationState(sessionId: "s"),
+            rateLimiter: VoxoRateLimiter(), onChanged: {}, onError: { _ in },
+            onSessionReplaced: { _ in }, userId: { "user-1" })
+    }
+
+    private func lastBody() -> String { String(data: StubURLProtocol.bodies.last ?? Data(), encoding: .utf8) ?? "" }
+
+    final class CallCounter { var value = 0 }
+
+    func testTheIdentityTokenIsReadAndSentOnEveryMessage() async throws {
+        StubURLProtocol.handler = { _ in stubOK(#"{"sessionId":"s","userMessageId":"u"}"#) }
+        let counter = CallCounter()
+        let sender = try makeIdentitySender { counter.value += 1; return "jwt-\(counter.value)" }
+        _ = await sender.send(text: "un")
+        XCTAssertTrue(lastBody().contains("\"identityToken\":\"jwt-1\""))
+        _ = await sender.send(text: "deux")
+        XCTAssertTrue(lastBody().contains("\"identityToken\":\"jwt-2\""))
+    }
+
+    func testNoProviderOrABlankTokenSendsNoIdentityField() async throws {
+        StubURLProtocol.handler = { _ in stubOK(#"{"sessionId":"s","userMessageId":"u"}"#) }
+        _ = await (try makeIdentitySender(nil)).send(text: "un")
+        XCTAssertFalse(lastBody().contains("identityToken"))
+        _ = await (try makeIdentitySender { "  " }).send(text: "deux")
+        XCTAssertFalse(lastBody().contains("identityToken"))
+    }
+
+    func testAFailingProviderDegradesToAnonymousInsteadOfBlockingTheMessage() async throws {
+        struct Expired: Error {}
+        StubURLProtocol.handler = { _ in stubOK(#"{"sessionId":"s","userMessageId":"u"}"#) }
+        let sent = await (try makeIdentitySender { throw Expired() }).send(text: "un")
+        XCTAssertTrue(sent)
+        XCTAssertEqual(StubURLProtocol.requests.count, 1)
+        XCTAssertFalse(lastBody().contains("identityToken"))
+    }
+
     func testAFailedSendKeepsTheMessageForRetryWithTheSameClientId() async {
         let state = VoxoConversationState(sessionId: "s")
         let errors = ErrorBox()

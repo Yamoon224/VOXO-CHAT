@@ -74,6 +74,14 @@ export interface VoxoConfigInput {
    * côté application hôte). Espaces retirés ; vide = non envoyé.
    */
   appId?: string
+  /**
+   * Fournit le jeton d'identité (RBAC) de l'utilisateur connecté : un JWT signé
+   * par le BACKEND de votre application avec le secret d'identité de
+   * l'entreprise (jamais embarqué dans l'app). Appelé avant chaque message, pour
+   * suivre connexion et déconnexion ; `null`/vide = visiteur anonyme. Le rôle est
+   * lu par le serveur dans ce jeton : aucun rôle n'est accepté en clair.
+   */
+  getIdentityToken?: () => string | null | undefined | Promise<string | null | undefined>
   user?: VoxoUser
   options?: VoxoOptions
   /**
@@ -105,6 +113,7 @@ export interface VoxoConfig {
   locale: 'fr' | 'en'
   /** Identifiant d'application normalisé ; `undefined` s'il n'est pas renseigné. */
   readonly appId?: string
+  readonly getIdentityToken?: VoxoConfigInput['getIdentityToken']
   readonly user?: VoxoUser
   readonly options: Required<VoxoOptions>
   readonly adapters: Partial<VoxoAdapters>
@@ -136,6 +145,7 @@ export function createConfig(input: VoxoConfigInput): VoxoConfig {
     tenantId: input.tenantId,
     locale,
     appId,
+    getIdentityToken: input.getIdentityToken,
     user: input.user,
     options: { ...DEFAULT_OPTIONS, ...input.options },
     adapters: input.adapters ?? {},

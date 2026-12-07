@@ -33,6 +33,14 @@ data class VoxoOptions(
 )
 
 /**
+ * Fournit le jeton d'identité (RBAC) de l'utilisateur connecté : un JWT signé par le BACKEND de
+ * l'application hôte avec le secret d'identité de l'entreprise (jamais embarqué dans l'app).
+ * Appelé avant chaque message, pour suivre connexion et déconnexion ; `null` = visiteur anonyme.
+ * Le rôle est lu par le serveur dans ce jeton : aucun rôle n'est accepté en clair.
+ */
+typealias VoxoIdentityTokenProvider = suspend () -> String?
+
+/**
  * Configuration d'initialisation. [apiUrl] et [tenantId] sont fournis par
  * l'intégrateur ; le `tenantId` n'est pas un secret, et aucun autre secret ne
  * doit transiter par une application cliente.
@@ -44,6 +52,7 @@ class VoxoConfig(
     val options: VoxoOptions = VoxoOptions(),
     locale: String? = null,
     appId: String? = null,
+    val identityTokenProvider: VoxoIdentityTokenProvider? = null,
 ) {
     /** `fr` ou `en` uniquement ; `fr` par défaut (pas de détection de la langue de l'appareil). */
     @Volatile

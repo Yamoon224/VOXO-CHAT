@@ -82,6 +82,7 @@ class VoxoMessageSender {
         userEmail: _config.user?.email,
         attachmentIds: attachmentIds,
         metadata: const {'platform': 'mobile', 'sdk': 'flutter'},
+        identityToken: await _resolveIdentityToken(),
       );
 
       await _applyResponse(data, message);
@@ -156,5 +157,16 @@ class VoxoMessageSender {
     }
 
     onChanged();
+  }
+
+  /// Un fournisseur en échec vaut « anonyme » : le moindre privilège, jamais un
+  /// envoi bloqué.
+  Future<String?> _resolveIdentityToken() async {
+    try {
+      final token = await _config.identityTokenProvider?.call();
+      return token == null || token.trim().isEmpty ? null : token;
+    } catch (_) {
+      return null;
+    }
   }
 }
