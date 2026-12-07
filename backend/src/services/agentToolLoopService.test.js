@@ -4,11 +4,17 @@ jest.mock('../config/config', () => ({ agentAction: {
 } }));
 jest.mock('./agentActionService', () => ({ listActiveByTenant: jest.fn() }));
 jest.mock('./agentToolExecutorService', () => ({ execute: jest.fn() }));
+jest.mock('./dataToolService', () => ({
+  isDataTool: name => name === 'data_query' || name === 'data_list_sources',
+  buildTools: jest.fn(async () => null), execute: jest.fn(),
+}));
+jest.mock('./identityService', () => ({ ANONYMOUS: { role: 'anonymous', sub: null, claims: {}, verified: false } }));
 
 const config = require('../config/config');
 const agentActionService = require('./agentActionService');
 const agentToolExecutorService = require('./agentToolExecutorService');
-const { BUDGET_FALLBACK, loadTools, runWithTools } = require('./agentToolLoopService');
+const dataToolService = require('./dataToolService');
+const { BUDGET_FALLBACK, loadTools, runWithTools, resolveToolCalls } = require('./agentToolLoopService');
 
 const tool = { type: 'function', function: { name: 'check_order_status' } };
 const action = { name: 'check_order_status' };
@@ -66,5 +72,34 @@ describe('agentToolLoopService', () => {
     const result = await runWithTools({ messages: [{ role: 'user', content: 'x'.repeat(5000) }], tools: [tool], actionsByName: new Map(), callCompletion });
     expect(result).toMatchObject({ content: BUDGET_FALLBACK, stopReason: 'fallback_no_budget', llmCalls: 0 });
     expect(callCompletion).not.toHaveBeenCalled();
+  });
+
+  describe('RBAC', () => {
+    const settings = { chatbot: { options: { features: { agentActions: true } } } };
+    const adminOnly = { name: 'refund_order', description: 'd', parametersSchema: {}, allowedRoles: ['admin'] };
+
+    test('une action restreinte est masquée aux autres rôles et visible du rôle autorisé', async () => {
+      agentActionService.listActiveByTenant.mockResolvedValue([action, adminOnly]);
+      const anon = await loadTools('t1', settings);
+      expect([...anon.actionsByName.keys()]).toEqual(['check_order_status']);
+      const admin = await loadTools('t1', settings, { role: 'admin', sub: 'a', claims: {}, verified: true });
+      expect([...admin.actionsByName.keys()].sort()).toEqual(['check_order_status', 'refund_order']);
+    });
+
+    test('un tool call vers une action masquée est refusé même si le LLM la nomme', async () => {
+      agentActionService.listActiveByTenant.mockResolvedValue([action, adminOnly]);
+      const { actionsByName } = await loadTools('t1', settings);
+      const { messages } = await resolveToolCalls([{ id: 'c1', function: { name: 'refund_order', arguments: '{}' } }], actionsByName, 4, 't1');
+      expect(JSON.parse(messages[0].content)).toEqual({ success: false, error: 'unknown_tool' });
+      expect(agentToolExecutorService.execute).not.toHaveBeenCalled();
+    });
+
+    test("les outils de données reçoivent l'identité vérifiée, pas celle des arguments", async () => {
+      const identity = { role: 'customer', sub: 'c1', claims: {}, verified: true };
+      dataToolService.execute.mockResolvedValue({ success: true, rows: [] });
+      const actionsByName = new Map([['data_query', { kind: 'data', name: 'data_query' }]]);
+      await resolveToolCalls([{ id: 'c1', function: { name: 'data_query', arguments: JSON.stringify({ source: 's', role: 'admin', identity: { role: 'admin' } }) } }], actionsByName, 4, 't1', identity);
+      expect(dataToolService.execute).toHaveBeenCalledWith(expect.objectContaining({ tenantId: 't1', identity, name: 'data_query' }));
+    });
   });
 });

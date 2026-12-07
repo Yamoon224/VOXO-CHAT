@@ -167,7 +167,7 @@ class OpenAIService {
         ? []
         : await chatPromptBuilder.getAvailableTopics(tenantId);
 
-      const { tools, actionsByName } = await agentToolLoopService.loadTools(tenantId, tenantSettings);
+      const { tools, actionsByName } = await agentToolLoopService.loadTools(tenantId, tenantSettings, options.identity);
 
       const messages = chatPromptBuilder.buildMessages({
         userMessage,
@@ -209,7 +209,7 @@ class OpenAIService {
       if (tools) {
         agentBudget = agentTurnBudgetService.create();
         const result = await agentToolLoopService.runWithTools({
-          messages, tools, actionsByName, callCompletion, tenantId, budget: agentBudget, maxOutputTokens: this.maxTokens,
+          messages, tools, actionsByName, callCompletion, tenantId, identity: options.identity, budget: agentBudget, maxOutputTokens: this.maxTokens,
         });
         response = result.content;
         tokensUsed = result.tokensUsed;

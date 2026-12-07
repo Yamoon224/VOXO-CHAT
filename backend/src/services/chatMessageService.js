@@ -1,3 +1,4 @@
+const identityService = require('./identityService');
 const { Conversation, User, sequelize } = require('../models');
 const { AppError } = require('../middleware/errorMiddleware');
 const openaiService = require('./openaiService');
@@ -17,6 +18,11 @@ const DECLINE_PATTERN = /^(non|pas besoin|no)$/i;
 const OFFER_MESSAGE = 'Je ne peux pas vous répondre avec certitude. Souhaitez-vous parler à un conseiller ?';
 
 async function findOrCreateConversation(tenant, payload, requestMetadata) {
+  // Le jeton est vérifié à chaque message (erreur 401 s'il est faux), mais le
+  // rôle d'une conversation est figé à sa création : un changement de personne
+  // connectée (sub différent, déconnexion, connexion) ouvre une NOUVELLE
+  // conversation plutôt que de réutiliser des droits ou un historique.
+  const tokenIdentity = await identityService.verifyToken(tenant.id, payload.identityToken);
   let sessionId = payload.sessionId || uuidv4();
   let conversation = await Conversation.findOne({
     where: { tenantId: tenant.id, sessionId },
@@ -24,6 +30,13 @@ async function findOrCreateConversation(tenant, payload, requestMetadata) {
   if (conversation?.status === 'ended') {
     conversation = null;
     sessionId = uuidv4();
+  }
+  if (conversation) {
+    const pinned = conversation.metadata?.verifiedIdentity || null;
+    if ((pinned?.sub || null) !== (tokenIdentity.sub || null)) {
+      conversation = null;
+      sessionId = uuidv4();
+    }
   }
   if (!conversation) {
     conversation = await Conversation.create({
@@ -33,10 +46,15 @@ async function findOrCreateConversation(tenant, payload, requestMetadata) {
       userName: payload.userName || null,
       userEmail: payload.userEmail || null,
       messages: [],
-      metadata: { aiProvider: 'chatgpt-nano', ...requestMetadata, ...payload.metadata },
+      // verifiedIdentity est posé APRÈS le spread du client : jamais falsifiable.
+      metadata: {
+        aiProvider: 'chatgpt-nano', ...requestMetadata, ...payload.metadata,
+        verifiedIdentity: identityService.toPinned(tokenIdentity),
+      },
     });
   }
-  return { conversation, sessionId };
+  const identity = identityService.fromPinned(conversation.metadata?.verifiedIdentity);
+  return { conversation, sessionId, identity };
 }
 
 function findExistingReply(messages, clientMessageId) {
@@ -158,7 +176,7 @@ async function processMessage({ tenant, payload, requestMetadata = {} }) {
     throw new AppError('Le message ne peut pas dépasser 2000 caractères.', 400, { code: 'MESSAGE_TOO_LONG' });
   }
 
-  const { conversation, sessionId } = await findOrCreateConversation(
+  const { conversation, sessionId, identity } = await findOrCreateConversation(
     tenant,
     payload,
     requestMetadata
@@ -236,7 +254,7 @@ async function processMessage({ tenant, payload, requestMetadata = {} }) {
     ...flowResponse, sources: [], model: 'commercial-workflow', tokensUsed: 0,
   } : await openaiService.generateChatResponse(
     tenant.id, messageText, history, tenant.settings, tenant.name,
-    { attachmentContext, images, tenantFeatures: await computeTenantFeatures(tenant) }
+    { attachmentContext, images, identity, tenantFeatures: await computeTenantFeatures(tenant) }
   );
   // Un conseiller peut prendre la main pendant la génération : ne jamais
   // publier une réponse IA devenue obsolète.
@@ -306,4 +324,4 @@ async function processMessage({ tenant, payload, requestMetadata = {} }) {
   };
 }
 
-module.exports = { processMessage };
+module.exports = { processMessage, findOrCreateConversation };

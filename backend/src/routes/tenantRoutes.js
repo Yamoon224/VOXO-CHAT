@@ -281,5 +281,6 @@ router.get('/chatbot-settings',
 // `app.js` : le routeur tenant apporte déjà `extractTenantFromRequest`.
 router.use('/support', supportRoutes);
 router.use('/agent-actions', require('./agentActionRoutes'));
+router.use('/data-connectors', require('./dataConnectorRoutes'));
 
 module.exports = router;

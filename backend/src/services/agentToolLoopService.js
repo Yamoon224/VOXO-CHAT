@@ -2,6 +2,8 @@ const config = require('../config/config');
 const agentActionService = require('./agentActionService');
 const agentToolExecutorService = require('./agentToolExecutorService');
 const agentTurnBudgetService = require('./agentTurnBudgetService');
+const dataToolService = require('./dataToolService');
+const identityService = require('./identityService');
 
 const BUDGET_FALLBACK = "Désolé, je ne peux pas traiter cette demande de façon fiable pour le moment. Veuillez réessayer plus tard.";
 
@@ -11,16 +13,28 @@ function toOpenAiTools(actions) {
   } }));
 }
 
-async function loadTools(tenantId, tenantSettings) {
+function roleAllowed(action, identity) {
+  const roles = action.allowedRoles;
+  return !Array.isArray(roles) || roles.length === 0 || roles.includes(identity.role);
+}
+
+// `identity` : rôle vérifié de la conversation (anonymous par défaut). Il filtre
+// les actions API (allowedRoles) et les données accessibles.
+async function loadTools(tenantId, tenantSettings, identity = identityService.ANONYMOUS) {
   if (tenantSettings?.chatbot?.options?.features?.agentActions !== true) {
     return { tools: undefined, actionsByName: new Map() };
   }
-  const actions = await agentActionService.listActiveByTenant(tenantId);
-  if (!actions.length) return { tools: undefined, actionsByName: new Map() };
-  return { tools: toOpenAiTools(actions), actionsByName: new Map(actions.map(action => [action.name, action])) };
+  const actions = (await agentActionService.listActiveByTenant(tenantId))
+    .filter(action => !dataToolService.isDataTool(action.name) && roleAllowed(action, identity));
+  const dataTools = await dataToolService.buildTools(tenantId, identity);
+  const tools = [...(dataTools || []), ...toOpenAiTools(actions)];
+  if (!tools.length) return { tools: undefined, actionsByName: new Map() };
+  const actionsByName = new Map(actions.map(action => [action.name, action]));
+  for (const tool of dataTools || []) actionsByName.set(tool.function.name, { kind: 'data', name: tool.function.name });
+  return { tools, actionsByName };
 }
 
-async function resolveToolCalls(toolCalls, actionsByName, remainingCalls, tenantId) {
+async function resolveToolCalls(toolCalls, actionsByName, remainingCalls, tenantId, identity = identityService.ANONYMOUS) {
   const messages = [];
   let executed = 0;
   for (const call of toolCalls) {
@@ -31,7 +45,9 @@ async function resolveToolCalls(toolCalls, actionsByName, remainingCalls, tenant
     if (!action) toolResult = { success: false, error: 'unknown_tool' };
     else if (executed >= remainingCalls) toolResult = { success: false, error: 'tool_call_limit_reached' };
     else {
-      toolResult = await agentToolExecutorService.execute(action, args);
+      toolResult = action.kind === 'data'
+        ? await dataToolService.execute({ tenantId, identity, name: action.name, args })
+        : await agentToolExecutorService.execute(action, args);
       executed += 1;
       console.info('agent_tool_execution', { tenantId, actionName: action.name });
     }
@@ -46,7 +62,7 @@ function finish(content, budget, stopReason, toolCalls, tenantId) {
   return { content, tokensUsed: summary.tokensUsed, stopReason, toolCalls, llmCalls: summary.llmCalls, budget };
 }
 
-async function runWithTools({ messages, tools, actionsByName, callCompletion, tenantId, budget = agentTurnBudgetService.create(), maxOutputTokens = 1000 }) {
+async function runWithTools({ messages, tools, actionsByName, callCompletion, tenantId, identity, budget = agentTurnBudgetService.create(), maxOutputTokens = 1000 }) {
   const conversation = [...messages];
   let toolCalls = 0;
   let stopReason = 'max_iterations';
@@ -66,7 +82,7 @@ async function runWithTools({ messages, tools, actionsByName, callCompletion, te
     if (!choice.tool_calls?.length) return finish(choice.content, budget, 'answered', toolCalls, tenantId);
 
     conversation.push(choice);
-    const resolved = await resolveToolCalls(choice.tool_calls, actionsByName, config.agentAction.maxToolCallsPerTurn - toolCalls, tenantId);
+    const resolved = await resolveToolCalls(choice.tool_calls, actionsByName, config.agentAction.maxToolCallsPerTurn - toolCalls, tenantId, identity);
     toolCalls += resolved.executed;
     conversation.push(...resolved.messages);
     if (toolCalls >= config.agentAction.maxToolCallsPerTurn) {

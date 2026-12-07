@@ -70,6 +70,12 @@ const AgentAction = sequelize.define('AgentAction', {
       max: 30000,
     },
   },
+  // Rôles autorisés à déclencher l'action ; null = tous (comportement historique).
+  allowedRoles: {
+    type: DataTypes.JSONB,
+    allowNull: true,
+    field: 'allowed_roles',
+  },
   isActive: {
     type: DataTypes.BOOLEAN,
     allowNull: false,

@@ -21,6 +21,7 @@ function toPublic(action) {
     hasSecret: Boolean(action.authSecretEncrypted),
     timeoutMs: action.timeoutMs,
     isActive: action.isActive,
+    allowedRoles: action.allowedRoles || null,
     createdAt: action.createdAt,
     updatedAt: action.updatedAt,
   };
@@ -77,6 +78,7 @@ async function create(tenantId, payload) {
       authSecretEncrypted: payload.authSecret ? cryptoUtils.encrypt(payload.authSecret) : null,
       timeoutMs: payload.timeoutMs,
       isActive: payload.isActive,
+      allowedRoles: payload.allowedRoles?.length ? payload.allowedRoles : null,
     });
     return toPublic(action);
   } catch (error) {
@@ -98,6 +100,7 @@ async function update(tenantId, id, payload) {
     ...(payload.headersTemplate !== undefined && { headersTemplate: payload.headersTemplate }),
     ...(payload.timeoutMs !== undefined && { timeoutMs: payload.timeoutMs }),
     ...(payload.isActive !== undefined && { isActive: payload.isActive }),
+    ...(payload.allowedRoles !== undefined && { allowedRoles: payload.allowedRoles?.length ? payload.allowedRoles : null }),
   };
 
   // Chaîne vide = on ne touche pas au secret existant ; une valeur non vide le remplace.

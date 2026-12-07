@@ -25,6 +25,9 @@ const sendMessageSchema = Joi.object({
     .allow('')
     .max(255),
   
+  // Jeton d'identité signé par le backend du client (rôle RBAC) ; vérifié côté serveur.
+  identityToken: Joi.string().max(4096).optional().allow(''),
+
   metadata: Joi.object()
     .optional()
     .default({}),

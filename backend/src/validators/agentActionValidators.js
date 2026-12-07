@@ -51,6 +51,8 @@ const baseFields = {
   authSecret: Joi.string().max(4096).allow(''),
   timeoutMs: Joi.number().integer().min(500).max(30000),
   isActive: Joi.boolean(),
+  // Rôles autorisés (RBAC) ; null ou [] = tous les rôles.
+  allowedRoles: Joi.array().items(Joi.string().pattern(/^[a-z][a-z0-9_-]{0,31}$/)).max(20).allow(null),
 };
 
 const createAgentActionSchema = Joi.object({
