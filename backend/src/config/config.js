@@ -74,7 +74,7 @@ module.exports = {
   // Configuration Claude Anthropic (PRINCIPALE)
   claude: {
     apiKey: process.env.ANTHROPIC_API_KEY,
-    model: process.env.ANTHROPIC_MODEL || 'claude-3-haiku-20240307',
+    model: process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5',
     maxTokens: parseInt(process.env.ANTHROPIC_MAX_TOKENS) || 1000
   },
 
@@ -83,10 +83,18 @@ module.exports = {
     apiKey: process.env.OPENAI_API_KEY,
     directApiKey: process.env.OPENAI_DIRECT_KEY || null,
     organization: process.env.OPENAI_ORGANIZATION,
-    model: process.env.OPENAI_MODEL || 'gpt-3.5-turbo',
-    visionModel: process.env.OPENAI_VISION_MODEL || 'openai/gpt-4o-mini',
-    catalogVisionModel: process.env.OPENAI_CATALOG_VISION_MODEL || 'openai/gpt-4o-mini',
-    catalogVisionFallbackModel: process.env.OPENAI_CATALOG_VISION_FALLBACK_MODEL || 'openai/gpt-4o',
+    // Avec ANTHROPIC_API_KEY, tout le chat passe par Claude (API native).
+    // Sans, on retombe sur OpenRouter avec OPENAI_API_KEY (ancien comportement).
+    model: process.env.ANTHROPIC_API_KEY
+      ? (process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5')
+      : (process.env.OPENAI_MODEL || 'gpt-3.5-turbo'),
+    visionModel: process.env.ANTHROPIC_API_KEY
+      ? (process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5')
+      : (process.env.OPENAI_VISION_MODEL || 'openai/gpt-4o-mini'),
+    catalogVisionModel: process.env.OPENAI_CATALOG_VISION_MODEL
+      || (process.env.ANTHROPIC_API_KEY ? 'claude-haiku-5-5' : 'openai/gpt-4o-mini'),
+    catalogVisionFallbackModel: process.env.OPENAI_CATALOG_VISION_FALLBACK_MODEL
+      || (process.env.ANTHROPIC_API_KEY ? 'claude-sonnet-5-5' : 'openai/gpt-4o'),
     embeddingModel: process.env.OPENAI_EMBEDDING_MODEL || 'text-embedding-3-small',
     transcriptionProvider: process.env.TRANSCRIPTION_PROVIDER || 'openai',
     transcriptionModel: process.env.OPENAI_TRANSCRIPTION_MODEL || 'gpt-4o-transcribe',

@@ -1,5 +1,6 @@
 // src/services/openaiService.js
 const OpenAI = require('openai');
+const { createAnthropicChatClient } = require('./llm/anthropicChatClient');
 const config = require('../config/config');
 const { KnowledgeBase } = require('../models');
 const ragService = require('./ragService');
@@ -21,28 +22,32 @@ class OpenAIService {
     this.maxTokens = 1000;
     this.temperature = 0.7;
 
-    if (!config.openai.apiKey || config.openai.apiKey === 'sk-your-openai-api-key-here') {
-      console.warn('⚠️  OpenAI API key not configured. AI features will be disabled.');
+    const useClaude = Boolean(config.claude?.apiKey);
+    if (!useClaude && (!config.openai.apiKey || config.openai.apiKey === 'sk-your-openai-api-key-here')) {
+      console.warn('⚠️  Aucune clé LLM (ANTHROPIC_API_KEY ou OPENAI_API_KEY). Les fonctions IA sont désactivées.');
       this.client = null;
       this.embeddingClient = null;
       return;
     }
 
-    // Client principal via OpenRouter (pour les chats)
-    this.client = new OpenAI({
-      apiKey: config.openai.apiKey,
-      baseURL: 'https://openrouter.ai/api/v1',
-      defaultHeaders: {
-        "HTTP-Referer": config.app.frontendUrl || "http://localhost:3001",
-        "X-Title": "Voxo Chat",
-      }
-    });
+    if (useClaude) {
+      // Chat via l'API native Anthropic, derrière l'interface chat.completions.
+      this.client = createAnthropicChatClient({ apiKey: config.claude.apiKey });
+      this.provider = 'anthropic';
+    } else {
+      // Repli : OpenRouter (clé OPENAI_API_KEY).
+      this.client = new OpenAI({
+        apiKey: config.openai.apiKey,
+        baseURL: 'https://openrouter.ai/api/v1',
+        defaultHeaders: {
+          "HTTP-Referer": config.app.frontendUrl || "http://localhost:3001",
+          "X-Title": "Voxo Chat",
+        }
+      });
+      this.provider = 'openrouter';
+    }
 
-
-    console.log("🎨 Voxo Chat - Service OpenAI/OpenRouter Initialisé");
-    console.log("🔑 Clé API OpenRouter:", config.openai.apiKey ? "✅ Présente" : "❌ ABSENTE");
-    console.log("🌐 URL OpenRouter:", config.openai.baseURL || "❌ non configurée");
-    console.log("🎯 Modèle par défaut:", config.openai.model || "❌ non configuré");
+    console.log(`🎨 Voxo Chat - Fournisseur LLM : ${this.provider} · modèle ${this.defaultModel}`);
 
     // Client séparé pour les embeddings via OpenAI direct.
     // OpenRouter ne supporte pas l'API embeddings d'OpenAI
