@@ -1264,6 +1264,7 @@
     "sendFailed": "Could not send the message."
   },
   "Agents": {
+    "createSourcesHint": "Tick the sources the new agent can use (editable later). With none ticked, it sees no source.",
     "accessTitle": "Role, permissions and restrictions",
     "roleLabel": "Agent role",
     "rolePlaceholder": "Role (e.g. Sales advisor)",

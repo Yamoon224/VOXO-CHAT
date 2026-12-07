@@ -1264,6 +1264,7 @@
     "sendFailed": "Impossible d’envoyer le message."
   },
   "Agents": {
+    "createSourcesHint": "Cochez les sources que le nouvel agent pourra consulter (modifiable ensuite). Sans source cochée, il n'en voit aucune.",
     "accessTitle": "Rôle, permissions et restrictions",
     "roleLabel": "Rôle de l'agent",
     "rolePlaceholder": "Rôle (ex. Conseiller commercial)",

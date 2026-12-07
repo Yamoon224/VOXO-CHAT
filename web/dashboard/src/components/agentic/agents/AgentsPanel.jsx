@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/input'
 import { SurfaceCard } from '@/components/shared/SurfaceCard'
 import { CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { AgentCard } from './AgentCard'
+import { Checklist } from './Checklist'
 
 const SLUG = /^[a-z][a-z0-9_-]{0,47}$/
 const slugify = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^[^a-z]+/, '').replace(/-+$/, '').slice(0, 48)
@@ -27,6 +28,7 @@ export function AgentsPanel({ readOnly }) {
   const [slug, setSlug] = useState('')
   const [slugTouched, setSlugTouched] = useState(false)
   const [role, setRole] = useState('')
+  const [sourceIds, setSourceIds] = useState([])
   const [createdId, setCreatedId] = useState(null)
 
   const reload = useCallback(async () => {
@@ -46,9 +48,9 @@ export function AgentsPanel({ readOnly }) {
 
   const create = async event => {
     event.preventDefault()
-    const agent = await run(async () => (await tenantAPI.createAgent({ name: name.trim(), slug, ...(role.trim() ? { role: role.trim() } : {}) })).data.agent, t('created'))
+    const agent = await run(async () => (await tenantAPI.createAgent({ name: name.trim(), slug, ...(role.trim() ? { role: role.trim() } : {}), connectorIds: sourceIds })).data.agent, t('created'))
     if (!agent) return
-    setName(''); setSlug(''); setSlugTouched(false); setRole('')
+    setName(''); setSlug(''); setSlugTouched(false); setRole(''); setSourceIds([])
     setCreatedId(agent.id) // la fiche s'ouvre : rôle, permissions et restrictions se règlent tout de suite
     await reload() // le premier agent devient « par défaut » : on resynchronise
   }
@@ -77,6 +79,8 @@ export function AgentsPanel({ readOnly }) {
         <Input required placeholder="slug" aria-label="slug" value={slug} onChange={event => { setSlugTouched(true); setSlug(event.target.value.toLowerCase()) }} />
         <Input maxLength={80} placeholder={t('rolePlaceholder')} aria-label={t('roleLabel')} value={role} onChange={event => setRole(event.target.value)} />
         <Button type="submit" disabled={busy || !name.trim() || !SLUG.test(slug)}><Plus className="mr-2 h-4 w-4" />{t('add')}</Button>
+        {connectors.length > 0 && <div className="md:col-span-4"><Checklist title={t('sources')} hint={t('createSourcesHint')} items={connectors} selected={sourceIds} disabled={busy}
+          onToggle={id => setSourceIds(current => current.includes(id) ? current.filter(value => value !== id) : [...current, id])} /></div>}
       </form>}
     </CardContent>
   </SurfaceCard>
