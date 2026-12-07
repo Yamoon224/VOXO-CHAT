@@ -89,6 +89,14 @@ export const tenantAPI = {
   testAgentAction: (id, args) => apiClient.post(`/tenant/agent-actions/${id}/test`, { arguments: args }),
   getAgentUsage: (params) => apiClient.get('/tenant/agent-actions/usage', { params }),
   updateAgenticSettings: (enabled) => apiClient.put('/tenant/agent-actions/settings', { enabled }),
+  listDataConnectors: () => apiClient.get('/tenant/data-connectors'),
+  createDataConnector: (payload) => apiClient.post('/tenant/data-connectors', payload),
+  updateDataConnector: (id, payload) => apiClient.put(`/tenant/data-connectors/${id}`, payload),
+  refreshDataConnector: (id) => apiClient.post(`/tenant/data-connectors/${id}/refresh`),
+  testDataConnector: (id, payload) => apiClient.post(`/tenant/data-connectors/${id}/test`, payload),
+  deleteDataConnector: (id) => apiClient.delete(`/tenant/data-connectors/${id}`),
+  getIdentityStatus: () => apiClient.get('/tenant/data-connectors/identity'),
+  rotateIdentitySecret: () => apiClient.post('/tenant/data-connectors/identity/rotate'),
 }
 
 export const integrationAPI = {
