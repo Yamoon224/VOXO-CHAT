@@ -83,9 +83,13 @@ function listActiveByTenant(tenantId) {
 async function introspect(connector) {
   try {
     const schema = await adapters.get(connector.type).describe(connector, decryptCredentials(connector));
-    await connector.update({ schemaCache: schema, schemaRefreshedAt: new Date() });
+    // `set`, pas `update` : à la création le connecteur n'est pas encore enregistré, et un update
+    // l'insérerait de façon partielle. L'appelant enregistre.
+    connector.set({ schemaCache: schema, schemaRefreshedAt: new Date() });
   } catch (error) {
     if (error instanceof AppError) throw error;
+    // Cause réelle côté serveur seulement (jamais d'identifiants : le message du pilote n'en contient pas).
+    console.warn('data_connector_introspection_failed', { type: connector.type, message: error.message });
     throw new AppError('Impossible de lire la source de données. Vérifiez la configuration et les identifiants.', 502, { code: 'DATA_CONNECTOR_UNREACHABLE' });
   }
 }
@@ -138,6 +142,7 @@ async function update(tenantId, id, payload) {
 async function refreshSchema(tenantId, id) {
   const connector = await findOwned(tenantId, id);
   await introspect(connector);
+  await connector.save();
   return toPublic(connector);
 }
 
