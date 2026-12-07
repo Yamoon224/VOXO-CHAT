@@ -15,7 +15,7 @@
  * préréglages ci-dessous s'applique rétroactivement sans migration.
  *
  * Module pur : ni Sequelize, ni HTTP, ni AppError. Le frontend en tient un
- * miroir dans frontend/src/lib/permissions.mjs.
+ * miroir dans web/dashboard/src/lib/permissions.mjs.
  */
 
 const RESOURCES = ['conversations', 'knowledge', 'company', 'analytics', 'agentic'];

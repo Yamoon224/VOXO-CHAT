@@ -17,14 +17,14 @@ const nextConfig = {
   env: {
     NEXT_PUBLIC_APP_BASE_PATH: basePath,
   },
-  // shared/ vit à la racine du dépôt, hors du dossier frontend : sans cette
+  // shared/ vit à la racine du dépôt, hors du dossier web/dashboard : sans cette
   // racine de tracing, le build standalone n'embarquerait pas ses fichiers.
-  outputFileTracingRoot: path.join(__dirname, '..'),
+  outputFileTracingRoot: path.join(__dirname, '..', '..'),
   experimental: {
     optimizePackageImports: ['lucide-react']
   },
   webpack: (config) => {
-    config.resolve.alias['@shared'] = path.join(__dirname, '..', 'shared')
+    config.resolve.alias['@shared'] = path.join(__dirname, '..', '..', 'shared')
     return config
   }
 }

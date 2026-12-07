@@ -7,7 +7,7 @@ Les conversations clôturées sont conservées dans l’historique local du navi
 ## Développement et livraison
 
 ```bash
-cd widget
+cd web/widget
 npm install
 npm run dev
 npm test

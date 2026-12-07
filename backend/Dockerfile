@@ -5,10 +5,10 @@ WORKDIR /build/widget
 ARG WIDGET_FRONTEND_URL=http://localhost:3001
 ENV VITE_FRONTEND_URL=${WIDGET_FRONTEND_URL}
 
-COPY widget/package.json widget/package-lock.json ./
+COPY web/widget/package.json web/widget/package-lock.json ./
 RUN npm ci
 
-COPY widget/ ./
+COPY web/widget/ ./
 RUN npm run build
 
 

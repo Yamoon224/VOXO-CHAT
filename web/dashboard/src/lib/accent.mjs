@@ -1,4 +1,4 @@
-// Keep these contrast vectors aligned with widget/src/color.js.
+// Keep these contrast vectors aligned with web/widget/src/color.js.
 const normalizeHex = (value, fallback = '#3b82f6') => {
   const input = String(value || '').trim()
   if (!/^#?([\da-f]{3}|[\da-f]{6})$/i.test(input)) return fallback

@@ -93,7 +93,7 @@ Deux publics, deux documents, et surtout **pas de recopie de l'un dans l'autre**
 les ferait diverger à la première évolution du SDK :
 - **README du package** (`mobile/<plateforme>/.../README.md`) — référence développeur. Versionnée
   avec le code, lue dans l'IDE : API, thème, UI sur mesure, permissions, dépannage, tests.
-- **`/dashboard/integration/<plateforme>`** (`frontend/src/app/dashboard/integration/…/page.js`) —
+- **`/dashboard/integration/<plateforme>`** (`web/dashboard/src/app/dashboard/integration/…/page.js`) —
   destinée au **propriétaire du chatbot**, pas à son développeur : ce que le mobile change pour lui,
   ses identifiants déjà remplis, ce qu'il transmet à son équipe. Elle renvoie au README pour le
   reste. Chaque plateforme livrée obtient sa page sœur sous `/dashboard/integration/` ; les autres

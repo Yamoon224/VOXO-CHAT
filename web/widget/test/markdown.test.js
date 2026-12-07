@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
-import { markdownCases, xssCases } from '../../shared/markdown-corpus.mjs';
+import { markdownCases, xssCases } from '../../../shared/markdown-corpus.mjs';
 
 function withDocument(run) {
   const dom = new JSDOM('<!doctype html><html><body></body></html>');

@@ -12,8 +12,8 @@ backend/src/routes/widgetRoutes.js - Routes publiques pour le widget
 backend/src/app.js - Version mise à jour avec support widget
 backend/src/middleware/corsMiddleware.js - Middleware CORS spécialisé
 
-frontend/src/app/dashboard/settings/page.js - Version mise à jour avec meilleure intégration
-frontend/src/app/widget-test/page.js - Page de test du widget
+web/dashboard/src/app/dashboard/settings/page.js - Version mise à jour avec meilleure intégration
+web/dashboard/src/app/widget-test/page.js - Page de test du widget
 
 -----------------------------------------------------
 
@@ -24,9 +24,9 @@ ce que nous avons deja fait :
 backend/src/services/claudeService.js - Version améliorée avec RAG complet
 backend/src/routes/widgetRoutes.js - Routes publiques améliorées pour le widget
 
-frontend/src/app/dashboard/settings/page.js - Version complète avec intégration widget
-frontend/src/hooks/use-chatbot-settings.js - Hook complet pour les paramètres
+web/dashboard/src/app/dashboard/settings/page.js - Version complète avec intégration widget
+web/dashboard/src/hooks/use-chatbot-settings.js - Hook complet pour les paramètres
 
 widget/src/widget.js - Widget JavaScript production avec API Claude complète (incomplet, code non terminé)
 
-donne moi la suite du code de widget/src/widget.js et continuons le travail
+donne moi la suite du code de web/widget/src/widget.js et continuons le travail

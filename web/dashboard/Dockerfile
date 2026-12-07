@@ -1,17 +1,17 @@
 FROM node:22-bookworm-slim AS dependencies
 
-WORKDIR /workspace/frontend
+WORKDIR /workspace/web/dashboard
 
-COPY frontend/package.json frontend/package-lock.json ./
+COPY web/dashboard/package.json web/dashboard/package-lock.json ./
 RUN npm ci
 
 
 FROM node:22-bookworm-slim AS builder
 
-WORKDIR /workspace/frontend
+WORKDIR /workspace/web/dashboard
 
-COPY --from=dependencies /workspace/frontend/node_modules ./node_modules
-COPY frontend/ ./
+COPY --from=dependencies /workspace/web/dashboard/node_modules ./node_modules
+COPY web/dashboard/ ./
 COPY shared/ /workspace/shared/
 
 ARG NEXT_PUBLIC_API_URL=http://localhost:3000/api
@@ -41,13 +41,13 @@ WORKDIR /app
 RUN groupadd --system --gid 1001 nodejs \
     && useradd --system --uid 1001 --gid nodejs nextjs
 
-COPY --from=builder --chown=nextjs:nodejs /workspace/frontend/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /workspace/frontend/public ./frontend/public
-COPY --from=builder --chown=nextjs:nodejs /workspace/frontend/.next/static ./frontend/.next/static
+COPY --from=builder --chown=nextjs:nodejs /workspace/web/dashboard/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /workspace/web/dashboard/public ./web/dashboard/public
+COPY --from=builder --chown=nextjs:nodejs /workspace/web/dashboard/.next/static ./web/dashboard/.next/static
 
 USER nextjs
 
-WORKDIR /app/frontend
+WORKDIR /app/web/dashboard
 
 EXPOSE 3000
 

@@ -243,8 +243,8 @@ app.get('/widget.js', (req, res) => {
   if (!fs.existsSync(widgetPath)) {
     console.log('❌ Widget.js non trouvé dans:', widgetPath);
 
-    // Essayer de trouver le widget dans le dossier widget/dist (fallback)
-    const fallbackPath = path.join(__dirname, '../../widget/dist/widget.js');
+    // Essayer de trouver le widget dans le dossier web/widget/dist (fallback)
+    const fallbackPath = path.join(__dirname, '../../web/widget/dist/widget.js');
     console.log('🔍 Recherche fallback dans:', fallbackPath);
 
     if (fs.existsSync(fallbackPath)) {

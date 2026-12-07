@@ -17,7 +17,7 @@ const kb = (bytes) => `${(bytes / 1024).toFixed(1)} Ko`;
 // Chemins
 const distSource = path.join(__dirname, 'dist');
 const widgetSource = path.join(distSource, 'widget.js');
-const backendPublic = path.join(__dirname, '..', 'backend', 'public');
+const backendPublic = path.join(__dirname, '..', '..', 'backend', 'public');
 const widgetDestination = path.join(backendPublic, 'widget.js');
 const iconSource = path.join(distSource, 'widget-assets', 'chat-icon.svg');
 
@@ -75,7 +75,7 @@ try {
     console.log(`🌐 Le widget est maintenant disponible à: http://localhost:3000/widget.js`);
     console.log('');
     console.log('🚀 Étapes suivantes:');
-    console.log('   1. Démarrez le backend: cd ../backend && npm run dev');
+    console.log('   1. Démarrez le backend: cd ../../backend && npm run dev');
     console.log('   2. Testez l\'intégration sur: http://localhost:3000/widget.js');
     console.log('   3. Utilisez le widget dans vos sites web !');
     
