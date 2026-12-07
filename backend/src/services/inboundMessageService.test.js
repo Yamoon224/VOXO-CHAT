@@ -18,6 +18,7 @@ jest.mock('../models', () => ({
   MessageAttachment: { update: jest.fn() },
   sequelize: { transaction: jest.fn(async callback => callback({})) },
 }));
+jest.mock('./agentService', () => ({ resolve: jest.fn(async () => null) }));
 jest.mock('./openaiService', () => ({
   generateChatResponse: jest.fn(),
   generateSuggestions: jest.fn(),
@@ -377,7 +378,7 @@ describe('inboundMessageService', () => {
     expect(result).toEqual({ status: 'processed' });
     expect(openaiService.generateChatResponse).toHaveBeenCalledWith(
       'tenant-1', 'Quels sont vos tarifs ?', expect.any(Array), {}, 'Tenant test',
-      { tenantFeatures: {} }
+      { agent: null, tenantFeatures: {} }
     );
     expect(mockConversation.update).toHaveBeenCalledWith(expect.objectContaining({
       messages: expect.arrayContaining([expect.objectContaining({ content: 'Quels sont vos tarifs ?' })]),

@@ -16,7 +16,7 @@ const boundedNumber = (value, fallback, min, max) => {
   return Number.isFinite(parsed) ? Math.min(max, Math.max(min, parsed)) : fallback;
 };
 
-const agentMaxTokensPerTurn = Math.max(1024, parseInt(process.env.AGENT_ACTION_MAX_TOKENS_PER_TURN, 10) || 6000);
+const agentMaxTokensPerTurn = Math.max(1024, parseInt(process.env.AGENT_ACTION_MAX_TOKENS_PER_TURN, 10) || 12000);
 const agentReservedFinalTokens = Math.min(
   Math.max(128, parseInt(process.env.AGENT_ACTION_RESERVED_FINAL_TOKENS, 10) || 512),
   Math.floor(agentMaxTokensPerTurn / 2),

@@ -252,6 +252,8 @@ export class ChatBotWidget {
         userEmail: this.userInfo?.email,
         attachmentIds,
         identityToken: await this.resolveIdentityToken(),
+        // Agent à utiliser (slug défini dans le dashboard) ; sinon agent par défaut.
+        agent: this.config.agent || undefined,
         metadata: this.getMetadata()
       });
       this.removeTyping();

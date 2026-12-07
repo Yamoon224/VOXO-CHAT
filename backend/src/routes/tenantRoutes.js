@@ -282,5 +282,6 @@ router.get('/chatbot-settings',
 router.use('/support', supportRoutes);
 router.use('/agent-actions', require('./agentActionRoutes'));
 router.use('/data-connectors', require('./dataConnectorRoutes'));
+router.use('/agents', require('./agentRoutes'));
 
 module.exports = router;

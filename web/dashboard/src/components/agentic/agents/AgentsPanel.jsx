@@ -1,0 +1,79 @@
+'use client'
+
+import { useCallback, useEffect, useState } from 'react'
+import { Bot, Plus, Star } from 'lucide-react'
+import { useTranslations } from 'next-intl'
+import { tenantAPI } from '@/lib/api'
+import { useToast } from '@/hooks/use-toast'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { SurfaceCard } from '@/components/shared/SurfaceCard'
+import { CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { AgentCard } from './AgentCard'
+
+const SLUG = /^[a-z][a-z0-9_-]{0,47}$/
+const slugify = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^[^a-z]+/, '').replace(/-+$/, '').slice(0, 48)
+
+export function AgentsPanel({ readOnly }) {
+  const t = useTranslations('Agents')
+  const { toast } = useToast()
+  const [agents, setAgents] = useState([])
+  const [connectors, setConnectors] = useState([])
+  const [actions, setActions] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [busy, setBusy] = useState(false)
+  const [name, setName] = useState('')
+  const [slug, setSlug] = useState('')
+  const [slugTouched, setSlugTouched] = useState(false)
+
+  const reload = useCallback(async () => {
+    try {
+      const [a, c, x] = await Promise.all([tenantAPI.listAgents(), tenantAPI.listDataConnectors(), tenantAPI.listAgentActions()])
+      setAgents(a.data.agents || [])
+      setConnectors(c.data.connectors || [])
+      setActions(x.data.actions || x.data.agentActions || [])
+    } catch (error) { toast.error(error.message || t('loadFailed')) } finally { setLoading(false) }
+  }, [toast, t])
+  useEffect(() => { const timer = setTimeout(reload, 0); return () => clearTimeout(timer) }, [reload])
+
+  const run = async (work, success) => {
+    setBusy(true)
+    try { const result = await work(); if (success) toast.success(success); return result } catch (error) { toast.error(error.message); return undefined } finally { setBusy(false) }
+  }
+
+  const create = async event => {
+    event.preventDefault()
+    const agent = await run(async () => (await tenantAPI.createAgent({ name: name.trim(), slug })).data.agent, t('created'))
+    if (!agent) return
+    setName(''); setSlug(''); setSlugTouched(false)
+    await reload() // le premier agent devient « par défaut » : on resynchronise
+  }
+  const save = async (agent, payload) => {
+    const next = await run(async () => (await tenantAPI.updateAgent(agent.id, payload)).data.agent, t('saved'))
+    if (next) setAgents(current => current.map(item => item.id === next.id ? next : item))
+    return Boolean(next)
+  }
+  const makeDefault = async agent => { if (await run(async () => (await tenantAPI.setDefaultAgent(agent.id)).data.agent, t('defaultSet'))) await reload() }
+  const remove = async agent => {
+    if (!window.confirm(t('confirmDelete', { name: agent.name }))) return
+    if (await run(async () => { await tenantAPI.deleteAgent(agent.id); return true }, t('deleted'))) await reload()
+  }
+
+  return <SurfaceCard>
+    <CardHeader><CardTitle className="flex items-center gap-2"><Bot className="h-5 w-5" />{t('title')}</CardTitle><CardDescription>{t('description')}</CardDescription></CardHeader>
+    <CardContent className="space-y-5">
+      {loading ? <div className="space-y-3"><Skeleton className="h-16 w-full" /><Skeleton className="h-16 w-full" /></div>
+        : agents.length === 0
+          ? <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed p-8 text-center"><Star className="h-8 w-8 text-muted-foreground" /><p className="font-medium">{t('emptyTitle')}</p><p className="max-w-md text-sm text-muted-foreground">{t('emptyDescription')}</p></div>
+          : <div className="space-y-3">{agents.map(agent => <AgentCard key={agent.id} agent={agent} connectors={connectors} actions={actions} busy={busy} readOnly={readOnly}
+            onSave={save} onMakeDefault={makeDefault} onRemove={remove} />)}</div>}
+
+      {!readOnly && <form onSubmit={create} className="grid gap-3 border-t pt-4 md:grid-cols-[1fr_1fr_auto]">
+        <Input required maxLength={80} placeholder={t('namePlaceholder')} aria-label={t('name')} value={name} onChange={event => { setName(event.target.value); if (!slugTouched) setSlug(slugify(event.target.value)) }} />
+        <Input required placeholder="slug" aria-label="slug" value={slug} onChange={event => { setSlugTouched(true); setSlug(event.target.value.toLowerCase()) }} />
+        <Button type="submit" disabled={busy || !name.trim() || !SLUG.test(slug)}><Plus className="mr-2 h-4 w-4" />{t('add')}</Button>
+      </form>}
+    </CardContent>
+  </SurfaceCard>
+}

@@ -1,4 +1,5 @@
 const openaiService = require('./openaiService');
+const agentService = require('./agentService');
 const commercialRequestService = require('./commercialRequestService');
 const handoffService = require('./conversationHandoffService');
 const { toProviderHistory } = require('./conversationAiHistoryService');
@@ -123,7 +124,7 @@ async function generateAndPersist({
     ...flowResponse, sources: [], model: 'commercial-workflow', tokensUsed: 0,
   } : await openaiService.generateChatResponse(
     tenant.id, userMessage, buildConversationHistory(conversation),
-    tenant.settings, tenant.name, { ...aiOptions, tenantFeatures: await computeTenantFeatures(tenant) }
+    tenant.settings, tenant.name, { ...aiOptions, agent: await agentService.resolve(tenant.id, null), tenantFeatures: await computeTenantFeatures(tenant) }
   );
   if (requestedReason || commercialReason) {
     await handoffService.requestHandoff({ conversation, tenant, reason: requestedReason || commercialReason, topic: userMessage });

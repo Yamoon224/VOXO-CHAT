@@ -33,6 +33,20 @@ describe('agentToolLoopService', () => {
     expect(agentActionService.listActiveByTenant).not.toHaveBeenCalled();
   });
 
+  test('an agent only gets its own API actions and data sources', async () => {
+    const settings = { chatbot: { options: { features: { agentActions: true } } } };
+    agentActionService.listActiveByTenant.mockResolvedValue([
+      { id: 'a1', name: 'check_order_status', description: '', parametersSchema: {} },
+      { id: 'a2', name: 'refund', description: '', parametersSchema: {} },
+    ]);
+    dataToolService.buildTools.mockResolvedValueOnce([{ type: 'function', function: { name: 'data_query' } }]);
+    const result = await loadTools('t', settings, undefined, { actionIds: ['a1'], connectorIds: ['c1'] });
+    expect(dataToolService.buildTools).toHaveBeenCalledWith('t', expect.anything(), ['c1']);
+    expect(result.tools.map(t => t.function.name)).toEqual(['data_query', 'check_order_status']);
+    expect(result.actionsByName.get('data_query').connectorIds).toEqual(['c1']);
+    expect(result.actionsByName.has('refund')).toBe(false);
+  });
+
   test('returns an answered stop reason without a tool call', async () => {
     const callCompletion = jest.fn().mockResolvedValue(answer('Réponse directe'));
     const result = await runWithTools({ messages: [{ role: 'user', content: 'bonjour' }], tools: [tool], actionsByName: new Map(), callCompletion });

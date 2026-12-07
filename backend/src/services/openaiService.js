@@ -147,7 +147,7 @@ class OpenAIService {
       // 1. Un message purement social ne déclenche aucune recherche : cela évite
       //    d'attacher des sources non pertinentes à un simple « bonjour ».
       if (options.images?.length) {
-        const model = this.selectModel(options.images);
+        const model = this.selectModel(options.images, options.agent?.model);
         const productResult = await productImageSearchService.generateChatResponse({
           client: this.client, model, tenantId, images: options.images,
         });
@@ -163,7 +163,7 @@ class OpenAIService {
       // 2. Construire un contexte commun aux connaissances et aux pièces jointes.
       const knowledgeContext = chatPromptBuilder.buildContext(relevantKnowledge);
       const mediaContext = this.buildMediaContext(options);
-      const selectedModel = this.selectModel(options.images);
+      const selectedModel = this.selectModel(options.images, options.agent?.model);
       const visionResult = await this.prepareVision(userMessage, options.images, selectedModel);
 
       // 3. Construire les messages pour OpenAI. Les sujets servent aussi de rebond
@@ -172,7 +172,7 @@ class OpenAIService {
         ? []
         : await chatPromptBuilder.getAvailableTopics(tenantId);
 
-      const { tools, actionsByName } = await agentToolLoopService.loadTools(tenantId, tenantSettings, options.identity);
+      const { tools, actionsByName } = await agentToolLoopService.loadTools(tenantId, tenantSettings, options.identity, options.agent);
 
       const messages = chatPromptBuilder.buildMessages({
         userMessage,
@@ -187,6 +187,7 @@ class OpenAIService {
         mediaType: options.attachment?.type || null,
         toolsAvailable: Boolean(tools),
         tenantFeatures: options.tenantFeatures || {},
+        agentInstructions: options.agent?.instructions || '',
         locale: options.locale,
       });
 
@@ -292,6 +293,8 @@ class OpenAIService {
       return {
         response,
         sources,
+        // Réponse appuyée sur des outils (données, API) : sans source documentaire, mais pas un « je ne sais pas ».
+        toolsUsed: Number(agentResult?.toolCalls) > 0,
         model: selectedModel,
         tokensUsed,
         usedVision: visionResult.visionUsed,
@@ -357,9 +360,11 @@ class OpenAIService {
     ].join('\n');
   }
 
-  selectModel(images = []) {
-    if (!images?.length) return this.defaultModel;
-    if (visionService.supportsVision(this.defaultModel)) return this.defaultModel;
+  // `preferredModel` : modèle propre à l'agent, prioritaire sur celui du tenant.
+  selectModel(images = [], preferredModel = null) {
+    const base = preferredModel || this.defaultModel;
+    if (!images?.length) return base;
+    if (visionService.supportsVision(base)) return base;
     if (visionService.supportsVision(this.visionModel)) return this.visionModel;
     throw new AppError("L'analyse d'image n'est pas configurée pour le moment.", 503, {
       code: 'VISION_UNAVAILABLE',

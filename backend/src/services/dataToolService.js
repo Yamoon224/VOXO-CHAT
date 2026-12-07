@@ -25,8 +25,14 @@ function describeCatalog(entries) {
 }
 
 /** Définitions de tools OpenAI pour cette identité ; null si rien n'est accessible. */
-async function buildTools(tenantId, identity) {
-  const entries = visibleConnectors(await dataConnectorService.listActiveByTenant(tenantId), identity);
+// `connectorIds` : sources de l'agent courant ; undefined = toutes (sans agent).
+async function scopedConnectors(tenantId, connectorIds) {
+  const connectors = await dataConnectorService.listActiveByTenant(tenantId);
+  return Array.isArray(connectorIds) ? connectors.filter(connector => connectorIds.includes(connector.id)) : connectors;
+}
+
+async function buildTools(tenantId, identity, connectorIds) {
+  const entries = visibleConnectors(await scopedConnectors(tenantId, connectorIds), identity);
   if (!entries.length) return null;
   return [
     { type: 'function', function: {
@@ -77,8 +83,9 @@ function fit(rows) {
   return { rows: kept, rowCount: kept.length, truncated: kept.length < rows.length };
 }
 
-async function execute({ tenantId, identity, name, args = {} }) {
-  const connectors = await dataConnectorService.listActiveByTenant(tenantId);
+async function execute({ tenantId, identity, name, args = {}, connectorIds }) {
+  // Même périmètre qu'à l'exposition des outils : une source hors agent = « inconnue ».
+  const connectors = await scopedConnectors(tenantId, connectorIds);
   if (name === TOOL_LIST) {
     return { success: true, sources: visibleConnectors(connectors, identity).map(({ connector, catalog }) => ({ source: connector.name, description: connector.description, resources: catalog })) };
   }

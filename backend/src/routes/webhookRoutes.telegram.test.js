@@ -58,6 +58,7 @@ jest.mock('../models', () => ({
   },
 }));
 
+jest.mock('../services/agentService', () => ({ resolve: jest.fn(async () => null) }));
 jest.mock('../services/telegramService', () => ({
   mapInboundMessage: jest.fn(),
   sendMessage: jest.fn(async () => ({ ok: true, result: { message_id: 2 } })),

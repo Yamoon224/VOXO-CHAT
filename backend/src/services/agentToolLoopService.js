@@ -20,17 +20,19 @@ function roleAllowed(action, identity) {
 
 // `identity` : rôle vérifié de la conversation (anonymous par défaut). Il filtre
 // les actions API (allowedRoles) et les données accessibles.
-async function loadTools(tenantId, tenantSettings, identity = identityService.ANONYMOUS) {
+async function loadTools(tenantId, tenantSettings, identity = identityService.ANONYMOUS, agent = null) {
   if (tenantSettings?.chatbot?.options?.features?.agentActions !== true) {
     return { tools: undefined, actionsByName: new Map() };
   }
   const actions = (await agentActionService.listActiveByTenant(tenantId))
-    .filter(action => !dataToolService.isDataTool(action.name) && roleAllowed(action, identity));
-  const dataTools = await dataToolService.buildTools(tenantId, identity);
+    .filter(action => !dataToolService.isDataTool(action.name) && roleAllowed(action, identity))
+    .filter(action => !agent || (agent.actionIds || []).includes(action.id));
+  const connectorIds = agent ? (agent.connectorIds || []) : undefined;
+  const dataTools = await dataToolService.buildTools(tenantId, identity, connectorIds);
   const tools = [...(dataTools || []), ...toOpenAiTools(actions)];
   if (!tools.length) return { tools: undefined, actionsByName: new Map() };
   const actionsByName = new Map(actions.map(action => [action.name, action]));
-  for (const tool of dataTools || []) actionsByName.set(tool.function.name, { kind: 'data', name: tool.function.name });
+  for (const tool of dataTools || []) actionsByName.set(tool.function.name, { kind: 'data', name: tool.function.name, connectorIds });
   return { tools, actionsByName };
 }
 
@@ -46,7 +48,7 @@ async function resolveToolCalls(toolCalls, actionsByName, remainingCalls, tenant
     else if (executed >= remainingCalls) toolResult = { success: false, error: 'tool_call_limit_reached' };
     else {
       toolResult = action.kind === 'data'
-        ? await dataToolService.execute({ tenantId, identity, name: action.name, args })
+        ? await dataToolService.execute({ tenantId, identity, name: action.name, args, connectorIds: action.connectorIds })
         : await agentToolExecutorService.execute(action, args);
       executed += 1;
       console.info('agent_tool_execution', { tenantId, actionName: action.name });

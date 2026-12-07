@@ -85,3 +85,19 @@ Les actions API existantes acceptent aussi `allowedRoles: ["admin"]` (vide ou ab
 - Pas encore de Google Drive (documents). Un adaptateur = `describe` + `query` dans `services/dataAccess/`.
 - Google Sheets : clé d'API, donc feuilles lisibles par lien uniquement ; 5000 lignes lues par requête.
 - Écran dashboard : onglet **Agentic → Sources de données** (connexion, politique d'accès par rôle, simulation d'un rôle, secret d'identité). Les mêmes opérations restent disponibles par API.
+
+## Agents multiples
+
+Un tenant peut déclarer plusieurs **agents** (dashboard → Agentic → Agents). Chaque agent a :
+
+- un `slug` stable (ex. `support`, `sales`), choisi à la création et jamais modifié ;
+- ses **consignes** (ajoutées au prompt dans un bloc « non fiable », elles ne remplacent jamais les règles de sécurité) ;
+- un **modèle** optionnel (sinon celui du compte) ;
+- **ses propres sources de données et actions API** : l'agent ne voit que ce qui est coché. Une source hors périmètre est traitée comme inconnue, aussi à l'exécution ;
+- un état actif/inactif. Un agent est **par défaut** (le premier créé) ; il est toujours actif et ne peut être ni désactivé ni supprimé tant qu'il l'est.
+
+Choix de l'agent pour un message : `agent` (slug) dans la requête → sinon l'agent déjà utilisé dans la conversation (s'il est encore actif) → sinon l'agent par défaut. Un slug inconnu ou désactivé renvoie `404 AGENT_NOT_FOUND`. Les canaux entrants (WhatsApp, Telegram…) utilisent l'agent par défaut. Sans aucun agent, le comportement historique est conservé (un assistant, toutes les sources).
+
+Le rôle RBAC de l'utilisateur continue de s'appliquer **en plus** : l'agent limite *quelles sources existent* pour lui, la politique d'accès limite *ce que chaque rôle y lit*.
+
+Widget : `VoxoChat.init({ ..., agent: 'support' })`. API : `POST /api/tenant/agents` (CRUD + `POST /:id/default`), migration `20260915000100-create-agents.js`.

@@ -272,7 +272,7 @@ const d=c.map(t=>({id:t.id,name:t.name,category:t.category})),u=h||this.addMessa
 h&&this.ye(h.id,{deliveryStatus:"sending"}),this.le.value="",null==(n=this.te)||n.se()
 const p=c.map(t=>t.id)
 this.attachments.clear(),this._e(),this.config.options.enableTyping&&this.ke()
-try{const t=await this.api.sendMessage({message:l,sessionId:this.sessionId,clientMessageId:u.id,userId:this.getUserId(),userName:null==(a=this.userInfo)?void 0:a.name,userEmail:null==(o=this.userInfo)?void 0:o.email,attachmentIds:p,identityToken:await this.resolveIdentityToken(),metadata:this.getMetadata()})
+try{const t=await this.api.sendMessage({message:l,sessionId:this.sessionId,clientMessageId:u.id,userId:this.getUserId(),userName:null==(a=this.userInfo)?void 0:a.name,userEmail:null==(o=this.userInfo)?void 0:o.email,attachmentIds:p,identityToken:await this.resolveIdentityToken(),agent:this.config.agent||void 0,metadata:this.getMetadata()})
 if(this.Ce(),!t.success||!t.data)throw Error(t.error||this.t("failed"))
 {this.jt=1
 const i=this.sessionId,s=t.data.sessionId||i

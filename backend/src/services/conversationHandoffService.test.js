@@ -24,3 +24,11 @@ describe('conversationHandoffService.detectReason', () => {
     expect(canOfferForMessage(conversation, 'Avez-vous un ordinateur Dell ?')).toBe(true);
   });
 });
+
+describe('detectReason with tool-backed answers', () => {
+  const { detectReason } = require('./conversationHandoffService');
+  test('an answer built from tools is not a "limite_ia"', () => {
+    expect(detectReason('Quel est le solde de mon compte ?', { sources: [], toolsUsed: true })).toBeNull();
+    expect(detectReason('Quel est le solde de mon compte ?', { sources: [], toolsUsed: false })).toBe('limite_ia');
+  });
+});

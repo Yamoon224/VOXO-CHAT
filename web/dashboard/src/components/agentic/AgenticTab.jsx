@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { DataConnectorsPanel } from './data-sources/DataConnectorsPanel'
+import { AgentsPanel } from './agents/AgentsPanel'
 import { SurfaceCard } from '@/components/shared/SurfaceCard'
 import { CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 
@@ -88,6 +89,8 @@ export function AgenticTab({ chatbotSettings, updateSetting, saving, readOnly })
       {testResult && <pre className="max-h-40 overflow-auto rounded bg-slate-950 p-3 text-xs text-slate-100">{testResult.name}: {JSON.stringify(testResult.result, null, 2)}</pre>}
       {!readOnly && <form onSubmit={create} className="grid gap-3 border-t pt-4"><h3 className="font-medium">{editingId ? t('editAction') : t('newAction')}</h3><Input required placeholder="check_order_status" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} /><Input required placeholder={t('descriptionPlaceholder')} value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} /><Input required placeholder="https://api.example.com/orders/{id}" value={form.endpointUrl} onChange={e => setForm({ ...form, endpointUrl: e.target.value })} /><div className="grid grid-cols-2 gap-3"><Input value={form.method} onChange={e => setForm({ ...form, method: e.target.value.toUpperCase() })} /><Input type="number" value={form.timeoutMs} onChange={e => setForm({ ...form, timeoutMs: e.target.value })} /></div><label className="text-sm"><input type="checkbox" checked={form.isActive} onChange={e => setForm({ ...form, isActive: e.target.checked })} /> {t('activeAction')}</label><Textarea value={form.parametersSchema} onChange={e => setForm({ ...form, parametersSchema: e.target.value })} /><Textarea value={form.headersTemplate} onChange={e => setForm({ ...form, headersTemplate: e.target.value })} /><Input type="password" placeholder={t('optionalSecret')} value={form.authSecret} onChange={e => setForm({ ...form, authSecret: e.target.value })} /><Button type="submit"><Plus className="mr-2 h-4 w-4" />{editingId ? t('save') : t('addAction')}</Button></form>}
     </CardContent></SurfaceCard>
+
+    <AgentsPanel readOnly={readOnly} />
 
     <DataConnectorsPanel readOnly={readOnly} />
 

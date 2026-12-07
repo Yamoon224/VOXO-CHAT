@@ -31,6 +31,7 @@ const AgentAction = require('./AgentAction');
 const AgentTurnUsage = require('./AgentTurnUsage');
 const DataConnector = require('./DataConnector');
 const TenantIdentityKey = require('./TenantIdentityKey');
+const Agent = require('./Agent');
 const IntegrationConnector = require('./IntegrationConnector');
 const IntegrationSyncJob = require('./IntegrationSyncJob');
 const {
@@ -54,6 +55,8 @@ const defineAssociations = () => {
   AgentAction.belongsTo(Tenant, { foreignKey: 'tenantId', as: 'tenant' });
   Tenant.hasMany(DataConnector, { foreignKey: 'tenantId', as: 'dataConnectors', onDelete: 'CASCADE' });
   DataConnector.belongsTo(Tenant, { foreignKey: 'tenantId', as: 'tenant' });
+  Tenant.hasMany(Agent, { foreignKey: 'tenantId', as: 'agents', onDelete: 'CASCADE' });
+  Agent.belongsTo(Tenant, { foreignKey: 'tenantId', as: 'tenant' });
   Tenant.hasOne(TenantIdentityKey, { foreignKey: 'tenantId', as: 'identityKey', onDelete: 'CASCADE' });
   AgentTurnUsage.belongsTo(Tenant, { foreignKey: 'tenantId', as: 'tenant' });
   AgentTurnUsage.belongsTo(Conversation, { foreignKey: 'conversationId', as: 'conversation' });
@@ -146,7 +149,7 @@ module.exports = {
   sequelize,
   // Cœur multi-tenant
   Tenant, User, TeamInvitation, TenantUsage, Plan, PaymentTransaction, AgentAction, AgentTurnUsage,
-  DataConnector, TenantIdentityKey,
+  DataConnector, TenantIdentityKey, Agent,
   // Conversations, canaux et pièces jointes
   Conversation, ConversationAlert, ConversationLabel, ConversationLabelAssignment, ConversationReadReceipt, ConversationPageVisit,
   Notification,

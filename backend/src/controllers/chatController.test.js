@@ -6,6 +6,7 @@ jest.mock('../models', () => ({
   },
 }));
 
+jest.mock('../services/agentService', () => ({ resolve: jest.fn(async () => null) }));
 jest.mock('../services/openaiService', () => ({
   generateChatResponse: jest.fn(async () => ({
     response: 'Réponse test',

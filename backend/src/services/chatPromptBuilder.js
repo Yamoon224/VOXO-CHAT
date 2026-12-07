@@ -176,6 +176,7 @@ function buildMessages({
   mediaType = null,
   toolsAvailable = false,
   tenantFeatures = {},
+  agentInstructions = '',
   locale = 'fr',
 }) {
   const chatbotName = tenantSettings.chatbot?.name || 'Assistant';
@@ -196,9 +197,10 @@ function buildMessages({
       imageAnalysis,
       mediaType,
       toolsAvailable,
-      customInstructions: tenantFeatures.customAiInstructions === true
-        ? tenantSettings.chatbot?.customInstructions
-        : '',
+      customInstructions: [
+        tenantFeatures.customAiInstructions === true ? tenantSettings.chatbot?.customInstructions : '',
+        agentInstructions,
+      ].filter(Boolean).join('\n\n'),
       locale,
     }),
   };

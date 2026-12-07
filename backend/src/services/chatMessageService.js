@@ -1,4 +1,5 @@
 const identityService = require('./identityService');
+const agentService = require('./agentService');
 const { Conversation, User, sequelize } = require('../models');
 const { AppError } = require('../middleware/errorMiddleware');
 const openaiService = require('./openaiService');
@@ -55,6 +56,20 @@ async function findOrCreateConversation(tenant, payload, requestMetadata) {
   }
   const identity = identityService.fromPinned(conversation.metadata?.verifiedIdentity);
   return { conversation, sessionId, identity };
+}
+
+// Agent d'un message : celui demandé (erreur 404 s'il est inconnu/désactivé),
+// sinon celui déjà choisi dans la conversation s'il est encore actif, sinon
+// l'agent par défaut. Null si le tenant n'a aucun agent (mode historique).
+async function resolveAgent(tenant, payload, conversation) {
+  if (payload.agent) return agentService.resolve(tenant.id, payload.agent);
+  const pinned = conversation.metadata?.agentSlug;
+  if (pinned) {
+    try { return await agentService.resolve(tenant.id, pinned); } catch (error) {
+      if (error.details?.code !== 'AGENT_NOT_FOUND' && error.code !== 'AGENT_NOT_FOUND') throw error;
+    }
+  }
+  return agentService.resolve(tenant.id, null);
 }
 
 function findExistingReply(messages, clientMessageId) {
@@ -181,6 +196,10 @@ async function processMessage({ tenant, payload, requestMetadata = {} }) {
     payload,
     requestMetadata
   );
+  const agent = await resolveAgent(tenant, payload, conversation);
+  if ((agent?.slug || null) !== (conversation.metadata?.agentSlug || null)) {
+    await conversation.update({ metadata: { ...conversation.metadata, agentSlug: agent?.slug || null } });
+  }
   const storedMessages = Array.isArray(conversation.messages) ? conversation.messages : [];
   const existing = findExistingReply(storedMessages, payload.clientMessageId);
   if (existing.assistant) {
@@ -254,7 +273,7 @@ async function processMessage({ tenant, payload, requestMetadata = {} }) {
     ...flowResponse, sources: [], model: 'commercial-workflow', tokensUsed: 0,
   } : await openaiService.generateChatResponse(
     tenant.id, messageText, history, tenant.settings, tenant.name,
-    { attachmentContext, images, identity, tenantFeatures: await computeTenantFeatures(tenant) }
+    { attachmentContext, images, identity, agent, tenantFeatures: await computeTenantFeatures(tenant) }
   );
   // Un conseiller peut prendre la main pendant la génération : ne jamais
   // publier une réponse IA devenue obsolète.
