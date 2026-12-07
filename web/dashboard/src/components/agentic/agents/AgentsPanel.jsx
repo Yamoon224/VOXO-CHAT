@@ -74,7 +74,7 @@ export function AgentsPanel({ readOnly }) {
           : <div className="space-y-3">{agents.map(agent => <AgentCard key={agent.id} agent={agent} connectors={connectors} actions={actions} busy={busy} readOnly={readOnly} defaultOpen={agent.id === createdId}
             onSave={save} onMakeDefault={makeDefault} onRemove={remove} />)}</div>}
 
-      {!readOnly && <form onSubmit={create} className="grid gap-3 border-t pt-4 md:grid-cols-[1fr_1fr_1fr_auto]">
+      {!readOnly && <form onSubmit={create} className="grid gap-3 rounded-2xl border border-dashed bg-muted/30 p-4 md:grid-cols-[1fr_1fr_1fr_auto]">
         <Input required maxLength={80} placeholder={t('namePlaceholder')} aria-label={t('name')} value={name} onChange={event => { setName(event.target.value); if (!slugTouched) setSlug(slugify(event.target.value)) }} />
         <Input required placeholder="slug" aria-label="slug" value={slug} onChange={event => { setSlugTouched(true); setSlug(event.target.value.toLowerCase()) }} />
         <Input maxLength={80} placeholder={t('rolePlaceholder')} aria-label={t('roleLabel')} value={role} onChange={event => setRole(event.target.value)} />

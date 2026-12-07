@@ -15,7 +15,7 @@ export default function AgenticPage() {
   return (
     <RouteGuard resource="agentic">
       <div className="space-y-6">
-        <PageHeader title="Agentic" description="Configurez les actions API que votre chatbot peut appeler pendant une conversation." />
+        <PageHeader title="Agentic" description="Créez vos agents, branchez-les à vos sources de données et à vos actions API, et réglez ce que chacun a le droit de faire." />
         <AgenticTab chatbotSettings={settings} updateSetting={updateSetting} saving={saving} readOnly={!canWrite('agentic')} />
       </div>
     </RouteGuard>

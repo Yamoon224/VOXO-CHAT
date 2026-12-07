@@ -3,32 +3,25 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTranslations, useLocale } from 'next-intl'
-import {
-  BarChart3,
-  BookOpen,
-  MessageSquare,
-  Brain,
-  Settings,
-  X,
-  Building2,
-  CreditCard,
-  Share2,
-  Users,
-  LifeBuoy
-} from 'lucide-react'
-import { Bot, MessagesSquare } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
+import { Building2, X } from 'lucide-react'
 import { Progress } from '@/components/ui/progress'
 import { NAV_ITEMS, canAccessNavItem } from '@/lib/navigation.mjs'
+import { NAV_ICONS } from '@/components/layout/nav-icons'
 import { useAuth } from '@/hooks/use-auth'
 import { usePermissions } from '@/hooks/use-permissions'
 import { useTenantQuota } from '@/hooks/use-tenant-quota'
 
-const ICONS = { BarChart3, MessageSquare, Brain, Settings, Share2, BookOpen, Users, CreditCard, LifeBuoy, Bot, MessagesSquare }
+// Regroupement visuel : la table NAV_ITEMS reste la source unique des droits d'accès.
+const GROUPS = [
+  { key: 'groupWork', items: ['overview', 'conversations', 'chat', 'knowledge'] },
+  { key: 'groupBuild', items: ['channels', 'agentic', 'integration'] },
+  { key: 'groupAccount', items: ['team', 'billing', 'support', 'settings'] },
+]
 
 export function Sidebar({ tenant, sidebarOpen, setSidebarOpen }) {
   const pathname = usePathname()
   const t = useTranslations('Shell')
+  const tp = useTranslations('Palette')
   const locale = useLocale()
   const { canRead, ready } = usePermissions()
   const { user } = useAuth()
@@ -36,109 +29,81 @@ export function Sidebar({ tenant, sidebarOpen, setSidebarOpen }) {
 
   // Une entrée inaccessible disparaît, selon la même règle que `RouteGuard`.
   // Tant que `ready` est faux, on n'affiche rien plutôt que d'ouvrir à tort.
-  const navigation = ready
-    ? NAV_ITEMS
-      .filter(item => canAccessNavItem(item, { canRead, role: user?.role }))
-      .map(item => ({ ...item, icon: ICONS[item.icon] }))
-    : []
+  const allowed = ready ? NAV_ITEMS.filter(item => canAccessNavItem(item, { canRead, role: user?.role })) : []
+  const groups = GROUPS
+    .map(group => ({ ...group, entries: group.items.map(key => allowed.find(item => item.labelKey === key)).filter(Boolean) }))
+    .filter(group => group.entries.length > 0)
+
+  const percent = quota && !quota.messages.unlimited ? Math.min(Math.round((quota.messages.used / quota.messages.limit) * 100), 100) : null
 
   return (
     <>
-      {/* Sidebar mobile backdrop */}
       {sidebarOpen && (
-        <div 
-          className="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden"
-          onClick={() => setSidebarOpen(false)}
-        />
+        <div className="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-sm lg:hidden" onClick={() => setSidebarOpen(false)} />
       )}
 
-      {/* Sidebar fixe */}
-      <div className={`fixed inset-y-0 left-0 w-64 bg-white border-r border-gray-200 z-50 transform transition-transform duration-300 ease-in-out lg:translate-x-0 ${
-        sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-      }`}>
-        <div className="flex flex-col h-full">
-          {/* Logo */}
-          <div className="flex items-center justify-between h-16 px-6 border-b border-gray-200 bg-white flex-shrink-0">
-            <div className="flex items-center">
-              <div className="h-8 w-8 overflow-hidden bg-blue-600 rounded-lg flex items-center justify-center">
-                {tenant?.logoUrl ? <img src={tenant.logoUrl} alt="" className="h-full w-full object-cover" /> : <Building2 className="h-5 w-5 text-white" />}
+      <aside
+        aria-label={t('openNavigation')}
+        className={`fixed inset-y-0 left-0 z-50 w-64 transform border-r bg-white transition-transform duration-300 ease-out lg:translate-x-0 ${sidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'}`}
+      >
+        <div className="flex h-full flex-col">
+          <div className="flex h-16 flex-shrink-0 items-center justify-between gap-2 px-4">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-primary to-indigo-500 shadow-sm">
+                {tenant?.logoUrl ? <img src={tenant.logoUrl} alt="" className="h-full w-full object-cover" /> : <Building2 className="h-[18px] w-[18px] text-white" />}
               </div>
-              <div className="ml-3">
-                <span className="text-lg font-semibold text-gray-900">
-                  {tenant?.name || 'Dashboard'}
-                </span>
-                <Badge className="ml-2 text-xs" variant="secondary">
-                  {tenant?.subscriptionPlan?.toUpperCase() || 'FREE'}
-                </Badge>
+              <div className="min-w-0 leading-tight">
+                <p className="truncate text-sm font-semibold text-foreground">{tenant?.name || 'Dashboard'}</p>
+                <p className="text-[11px] uppercase tracking-wide text-muted-foreground">{quota?.planLabel || tenant?.subscriptionPlan || t('free')}</p>
               </div>
             </div>
-            <button
-              className="lg:hidden text-gray-400 hover:text-gray-600"
-              onClick={() => setSidebarOpen(false)}
-            >
-              <X className="h-6 w-6" />
+            <button className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted lg:hidden" onClick={() => setSidebarOpen(false)} aria-label={t('closeNavigation')}>
+              <X className="h-5 w-5" />
             </button>
           </div>
 
-          {/* Navigation - scrollable */}
-          <div className="flex-1 overflow-y-auto py-6">
-            <nav className="px-3">
-              <ul className="space-y-1">
-                {navigation.map((item) => {
-                  const isActive = pathname === item.href || 
-                    (item.href !== '/dashboard' && pathname.startsWith(item.href.split('?')[0]))
-                  
-                  return (
-                    <li key={item.labelKey}>
-                      <Link
-                        href={`/${locale}${item.href}`}
-                        className={`group flex items-center px-3 py-2 text-sm rounded-lg transition-colors ${
-                          isActive
-                            ? 'bg-slate-100 font-medium text-slate-900'
-                            : 'text-gray-700 hover:bg-gray-50 hover:text-gray-900'
-                        }`}
-                        onClick={() => setSidebarOpen(false)}
-                      >
-                        <item.icon
-                          className={`mr-3 h-5 w-5 flex-shrink-0 ${
-                            isActive ? 'text-slate-900' : 'text-gray-400 group-hover:text-gray-600'
-                          }`}
-                        />
-                        {t(item.labelKey)}
-                      </Link>
-                    </li>
-                  )
-                })}
-              </ul>
-            </nav>
-          </div>
+          <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-4">
+            {groups.map(group => (
+              <div key={group.key}>
+                <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">{tp(group.key)}</p>
+                <ul className="space-y-0.5">
+                  {group.entries.map(item => {
+                    const Icon = NAV_ICONS[item.icon]
+                    const isActive = pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href.split('?')[0]))
+                    return (
+                      <li key={item.labelKey}>
+                        <Link
+                          href={`/${locale}${item.href}`}
+                          aria-current={isActive ? 'page' : undefined}
+                          onClick={() => setSidebarOpen(false)}
+                          className={`group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${isActive ? 'bg-accent font-medium text-primary' : 'text-foreground/70 hover:bg-muted hover:text-foreground'}`}
+                        >
+                          {isActive && <span className="absolute inset-y-1.5 left-0 w-[3px] rounded-r-full bg-primary" />}
+                          {Icon && <Icon className={`h-[18px] w-[18px] flex-shrink-0 transition-colors ${isActive ? 'text-primary' : 'text-muted-foreground group-hover:text-foreground'}`} />}
+                          <span className="truncate">{t(item.labelKey)}</span>
+                        </Link>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+            ))}
+          </nav>
 
-          {/* Forfait et consommation réelle - fixé en bas.
-              Rappel sobre : la carte détaillée vit sur la page d'accueil. Le
-              dégradé d'avant faisait de la barre latérale l'élément le plus
-              bruyant de l'écran, pour une information secondaire.
-              Les chiffres viennent de `/tenant/quota`. */}
-          <div className="flex-shrink-0 p-4 border-t border-gray-200 bg-white">
-            <div className="flex items-center justify-between gap-2">
-              <p className="truncate text-sm font-medium text-gray-900">
-                {quota?.planLabel || tenant?.subscriptionPlan || t('free')}
-              </p>
-              <span className="flex-shrink-0 text-xs text-muted-foreground">
-                {quota
-                  ? `${quota.messages.used} / ${quota.messages.unlimited ? '∞' : quota.messages.limit}`
-                  : '-'}
-              </span>
+          {/* Consommation du forfait : rappel discret, la carte détaillée vit sur la page d'accueil. */}
+          <div className="flex-shrink-0 p-3">
+            <div className="rounded-xl border bg-muted/50 p-3">
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="text-xs font-medium text-foreground">{t('messagesThisMonth')}</p>
+                <span className="text-xs tabular-nums text-muted-foreground">
+                  {quota ? `${quota.messages.used.toLocaleString()} / ${quota.messages.unlimited ? '∞' : quota.messages.limit.toLocaleString()}` : '-'}
+                </span>
+              </div>
+              {percent !== null && <Progress value={percent} className={`mt-2 h-1.5 ${percent >= 90 ? '[&>div]:bg-red-500' : ''}`} />}
             </div>
-            {quota && !quota.messages.unlimited && (
-              <Progress
-                value={Math.min(Math.round((quota.messages.used / quota.messages.limit) * 100), 100)}
-                className="mt-2 h-1"
-              />
-            )}
-            <p className="mt-1.5 text-xs text-muted-foreground">{t('messagesThisMonth')}</p>
           </div>
         </div>
-      </div>
+      </aside>
     </>
   )
 }

@@ -19,9 +19,13 @@ export function AgentCard({ agent, connectors, actions, busy, readOnly, defaultO
   const dirty = JSON.stringify(draft) !== JSON.stringify(draftFromAgent(agent))
   const toggle = (key, id) => setDraft(current => ({ ...current, [key]: current[key].includes(id) ? current[key].filter(value => value !== id) : [...current[key], id] }))
 
-  return <div className={`rounded-xl border ${agent.isActive ? '' : 'opacity-70'}`}>
+  return <div className={`rounded-2xl border bg-card shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-shadow hover:shadow-md ${agent.isActive ? '' : 'opacity-70'}`}>
     <div className="flex flex-wrap items-center gap-3 p-4">
       <button type="button" className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-expanded={open} onClick={() => setOpen(value => !value)}>
+        <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-indigo-500 text-sm font-semibold text-white shadow-sm" aria-hidden="true">
+          {agent.name.trim().slice(0, 2).toUpperCase()}
+          <span className={`absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white ${agent.isActive ? 'bg-emerald-500' : 'bg-slate-300'}`} />
+        </span>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <strong className="truncate">{agent.name}</strong>
@@ -43,7 +47,7 @@ export function AgentCard({ agent, connectors, actions, busy, readOnly, defaultO
       </div>}
     </div>
 
-    {open && <div className="space-y-4 border-t p-4">
+    {open && <div className="space-y-5 border-t bg-muted/20 p-5">
       <div className="grid gap-3 md:grid-cols-2">
         <label className="space-y-1 text-sm"><span className="font-medium">{t('name')}</span><Input value={draft.name} maxLength={80} disabled={readOnly} onChange={event => setDraft({ ...draft, name: event.target.value })} /></label>
         <label className="space-y-1 text-sm"><span className="font-medium">{t('model')}</span><Input value={draft.model} placeholder={t('modelPlaceholder')} disabled={readOnly} onChange={event => setDraft({ ...draft, model: event.target.value })} /></label>
@@ -57,7 +61,7 @@ export function AgentCard({ agent, connectors, actions, busy, readOnly, defaultO
 
       <AgentAccessSection draft={draft} setDraft={setDraft} connectors={connectors} readOnly={readOnly} />
 
-      <div className="rounded-lg bg-slate-50 p-3 text-xs text-muted-foreground">{t('usage', { slug: agent.slug })}</div>
+      <div className="rounded-xl border border-dashed bg-background p-3 text-xs text-muted-foreground">{t('usage', { slug: agent.slug })}</div>
       {!readOnly && <div className="flex justify-end"><Button disabled={busy || !dirty || !draft.name.trim()} onClick={() => onSave(agent, payloadFromDraft(draft))}><Save className="mr-2 h-4 w-4" />{t('save')}</Button></div>}
     </div>}
   </div>

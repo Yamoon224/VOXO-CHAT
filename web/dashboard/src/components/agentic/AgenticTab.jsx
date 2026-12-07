@@ -8,6 +8,7 @@ import { tenantAPI } from '@/lib/api'
 import { useToast } from '@/hooks/use-toast'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Textarea } from '@/components/ui/textarea'
 import { DataConnectorsPanel } from './data-sources/DataConnectorsPanel'
 import { AgentsPanel } from './agents/AgentsPanel'
@@ -83,17 +84,30 @@ export function AgenticTab({ chatbotSettings, updateSetting, saving, readOnly })
       <Button onClick={saveEnabled} disabled={readOnly || saving}>{saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}{t('saveEnablement')}</Button>
     </CardContent></SurfaceCard>
 
+    <Tabs defaultValue="agents" className="space-y-4">
+      <TabsList className="h-auto flex-wrap justify-start gap-1 rounded-xl bg-muted/70 p-1">
+        <TabsTrigger value="agents" className="rounded-lg px-4 py-2">{t('tabAgents')}</TabsTrigger>
+        <TabsTrigger value="sources" className="rounded-lg px-4 py-2">{t('tabSources')}</TabsTrigger>
+        <TabsTrigger value="actions" className="rounded-lg px-4 py-2">{t('tabActions')}</TabsTrigger>
+        <TabsTrigger value="usage" className="rounded-lg px-4 py-2">{t('tabUsage')}</TabsTrigger>
+      </TabsList>
+      <TabsContent value="agents" className="mt-0 space-y-6">
+    <AgentsPanel readOnly={readOnly} />
+      </TabsContent>
+      <TabsContent value="sources" className="mt-0 space-y-6">
+    <DataConnectorsPanel readOnly={readOnly} />
+      </TabsContent>
+      <TabsContent value="actions" className="mt-0 space-y-6">
     <SurfaceCard><CardHeader><CardTitle>{t('actionsTitle')}</CardTitle><CardDescription>{t('actionsDescription')}</CardDescription></CardHeader><CardContent className="space-y-3">
       {loading ? <Loader2 className="animate-spin" /> : actions.map(action => <div key={action.id} className="rounded border p-3 text-sm"><div className="flex items-start justify-between gap-3"><div><strong>{action.name}</strong> · {action.method} · {new URL(action.endpointUrl).host}<p className="text-muted-foreground">{action.description} - {t('delay')} {action.timeoutMs} ms - {action.isActive ? t('active') : t('inactive')}</p></div>{!readOnly && <div className="flex gap-2"><Button size="sm" variant="outline" onClick={() => test(action)}>{t('test')}</Button><Button size="sm" variant="outline" onClick={() => edit(action)}>{t('edit')}</Button><Button size="sm" variant="destructive" aria-label={t('delete')} onClick={() => remove(action.id)}><Trash2 className="h-4 w-4" /></Button></div>}</div></div>)}
       {!loading && actions.length === 0 && <p className="text-sm text-muted-foreground">{t('none')}</p>}
       {testResult && <pre className="max-h-40 overflow-auto rounded bg-slate-950 p-3 text-xs text-slate-100">{testResult.name}: {JSON.stringify(testResult.result, null, 2)}</pre>}
       {!readOnly && <form onSubmit={create} className="grid gap-3 border-t pt-4"><h3 className="font-medium">{editingId ? t('editAction') : t('newAction')}</h3><Input required placeholder="check_order_status" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} /><Input required placeholder={t('descriptionPlaceholder')} value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} /><Input required placeholder="https://api.example.com/orders/{id}" value={form.endpointUrl} onChange={e => setForm({ ...form, endpointUrl: e.target.value })} /><div className="grid grid-cols-2 gap-3"><Input value={form.method} onChange={e => setForm({ ...form, method: e.target.value.toUpperCase() })} /><Input type="number" value={form.timeoutMs} onChange={e => setForm({ ...form, timeoutMs: e.target.value })} /></div><label className="text-sm"><input type="checkbox" checked={form.isActive} onChange={e => setForm({ ...form, isActive: e.target.checked })} /> {t('activeAction')}</label><Textarea value={form.parametersSchema} onChange={e => setForm({ ...form, parametersSchema: e.target.value })} /><Textarea value={form.headersTemplate} onChange={e => setForm({ ...form, headersTemplate: e.target.value })} /><Input type="password" placeholder={t('optionalSecret')} value={form.authSecret} onChange={e => setForm({ ...form, authSecret: e.target.value })} /><Button type="submit"><Plus className="mr-2 h-4 w-4" />{editingId ? t('save') : t('addAction')}</Button></form>}
     </CardContent></SurfaceCard>
-
-    <AgentsPanel readOnly={readOnly} />
-
-    <DataConnectorsPanel readOnly={readOnly} />
-
+      </TabsContent>
+      <TabsContent value="usage" className="mt-0 space-y-6">
     <SurfaceCard><CardHeader><CardTitle>{t('usageTitle')}</CardTitle><CardDescription>{t('usageDescription')}</CardDescription></CardHeader><CardContent className="space-y-4"><div className="flex gap-2">{[7, 30, 90].map(value => <Button key={value} size="sm" variant={days === value ? 'default' : 'outline'} onClick={() => setDays(value)}>{t('dayCount', { count: value })}</Button>)}</div>{usage ? <><div className="grid grid-cols-2 gap-3 text-sm md:grid-cols-4"><div><strong>{usage.summary.tokensUsed}</strong><br />{t('tokens')}</div><div><strong>{usage.summary.llmCalls}</strong><br />{t('llmCalls')}</div><div><strong>{usage.summary.toolCalls}</strong><br />{t('tools')}</div><div><strong>{usage.summary.limitedTurns}</strong><br />{t('limitedTurns')}</div></div><div className="max-h-48 overflow-auto text-xs">{usage.history?.map(item => <div key={item.id} className="border-t py-2">{new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'fr-FR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(item.createdAt))} · {item.tokensUsed} {t('tokens')} · {t('toolCount', { count: item.toolCalls })} · {item.stopReason}</div>)}</div></> : <span className="text-sm text-muted-foreground">{t('noData')}</span>}</CardContent></SurfaceCard>
+      </TabsContent>
+    </Tabs>
   </div>
 }

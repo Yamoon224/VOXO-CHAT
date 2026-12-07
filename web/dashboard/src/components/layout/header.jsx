@@ -1,12 +1,15 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import {
   Menu,
   LogOut,
   User,
+  Search,
   Settings
 } from 'lucide-react'
+import { CommandPalette } from '@/components/layout/CommandPalette'
 import { NotificationBell } from '@/components/shared/NotificationBell'
 import { useHeaderSlot } from '@/components/shared/PageHeader'
 import { Button } from '@/components/ui/button'
@@ -24,6 +27,15 @@ import {
 
 export function Header({ user, setSidebarOpen, handleLogout }) {
   const t = useTranslations('Account')
+  const tp = useTranslations('Palette')
+  const [paletteOpen, setPaletteOpen] = useState(false)
+  useEffect(() => {
+    const onKey = event => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setPaletteOpen(open => !open) }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
   const locale = useLocale()
   // Cible du portail : c'est ici que chaque page projette ses contrôles
   // (période, actions), comme la maquette les place en haut plutôt que dans le
@@ -31,14 +43,15 @@ export function Header({ user, setSidebarOpen, handleLogout }) {
   const { setContainer } = useHeaderSlot()
 
   return (
-    <div className="sticky top-0 z-30 bg-white border-b border-gray-200">
+    <div className="sticky top-0 z-30 border-b bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70">
       {/* `flex-wrap` + hauteur minimale : sur petit écran les contrôles passent
           à la ligne au lieu de déborder. */}
       <div className="flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2 px-4 sm:px-6 lg:px-8">
         {/* Mobile menu button */}
         <button
-          className="lg:hidden text-gray-500 hover:text-gray-700"
+          className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted lg:hidden"
           onClick={() => setSidebarOpen(true)}
+          aria-label={tp('openMenu')}
         >
           <Menu className="h-6 w-6" />
         </button>
@@ -46,6 +59,20 @@ export function Header({ user, setSidebarOpen, handleLogout }) {
         {/* Emplacement d'actions. Remplace un champ de recherche qui n'avait ni
             état ni gestionnaire : il ne cherchait rien. */}
         <div ref={setContainer} className="flex min-w-0 flex-1 items-center gap-2" />
+
+        <button
+          type="button"
+          onClick={() => setPaletteOpen(true)}
+          className="hidden h-9 items-center gap-2 rounded-lg border bg-background px-3 text-sm text-muted-foreground shadow-sm transition-colors hover:border-primary/30 hover:text-foreground md:flex"
+        >
+          <Search className="h-4 w-4" />
+          <span>{tp('trigger')}</span>
+          <kbd className="ml-6 rounded border bg-muted px-1.5 py-0.5 text-[10px]">Ctrl K</kbd>
+        </button>
+        <button type="button" onClick={() => setPaletteOpen(true)} className="rounded-lg p-2 text-muted-foreground hover:bg-muted md:hidden" aria-label={tp('trigger')}>
+          <Search className="h-5 w-5" />
+        </button>
+        <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
 
         {/* Right side */}
         <div className="flex flex-shrink-0 items-center space-x-4">
@@ -55,18 +82,18 @@ export function Header({ user, setSidebarOpen, handleLogout }) {
           {/* User menu */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="flex items-center space-x-2 hover:bg-gray-100">
+              <Button variant="ghost" className="flex h-auto items-center space-x-2 rounded-xl px-2 py-1.5 hover:bg-muted">
                 <Avatar className="h-8 w-8">
                   {user?.avatarUrl && <AvatarImage src={user.avatarUrl} alt="" />}
-                  <AvatarFallback className="bg-blue-100 text-blue-600">
+                  <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
                     {user?.firstName?.charAt(0)}{user?.lastName?.charAt(0)}
                   </AvatarFallback>
                 </Avatar>
                 <div className="hidden md:block text-left">
-                  <p className="text-sm font-medium text-gray-700">
+                  <p className="text-sm font-medium leading-tight text-foreground">
                     {user?.firstName} {user?.lastName}
                   </p>
-                  <p className="text-xs text-gray-500">{user?.email}</p>
+                  <p className="text-xs leading-tight text-muted-foreground">{user?.email}</p>
                 </div>
               </Button>
             </DropdownMenuTrigger>

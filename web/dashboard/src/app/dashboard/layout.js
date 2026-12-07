@@ -50,7 +50,7 @@ export default function DashboardLayout({ children }) {
     // apparaissent dans les onglets, les tableaux et la base de connaissances.
     <TooltipProvider delayDuration={200}>
     <HeaderSlotProvider>
-    <div className={`bg-gray-50 flex flex-col ${fullBleed ? 'h-screen overflow-hidden' : 'min-h-screen'}`}>
+    <div className={`bg-background flex flex-col ${fullBleed ? 'h-screen overflow-hidden' : 'min-h-screen'}`}>
       <Sidebar
         tenant={tenant}
         sidebarOpen={sidebarOpen}
@@ -72,7 +72,7 @@ export default function DashboardLayout({ children }) {
         <main className={`flex-1 min-h-0 flex flex-col ${fullBleed ? 'p-0' : 'p-4 sm:p-6 lg:p-8'}`}>
           {fullBleed
             ? children
-            : <div className="mx-auto w-full max-w-[1600px] space-y-6">{children}</div>}
+            : <div className="animate-rise mx-auto w-full max-w-[1600px] space-y-6">{children}</div>}
         </main>
 
         {!fullBleed && <Footer />}

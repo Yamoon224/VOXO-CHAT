@@ -21,7 +21,7 @@ export function AgentAccessSection({ draft, setDraft, connectors, readOnly }) {
     return { ...current, resources }
   })
 
-  return <fieldset className="space-y-4 rounded-lg border p-4">
+  return <fieldset className="space-y-4 rounded-xl border bg-background p-4">
     <legend className="flex items-center gap-2 px-1 text-sm font-medium"><ShieldCheck className="h-4 w-4" />{t('accessTitle')}</legend>
 
     <div className="grid gap-3 md:grid-cols-2">

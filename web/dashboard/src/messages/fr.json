@@ -17,6 +17,17 @@
     "settings": "Paramètres",
     "logout": "Se déconnecter"
   },
+  "Palette": {
+    "title": "Navigation rapide",
+    "hint": "Tapez le nom d'une page puis Entrée pour y aller.",
+    "placeholder": "Aller à une page…",
+    "trigger": "Rechercher une page",
+    "empty": "Aucune page ne correspond.",
+    "openMenu": "Ouvrir le menu",
+    "groupWork": "Activité",
+    "groupBuild": "Configuration",
+    "groupAccount": "Compte"
+  },
   "Shell": {
     "overview": "Vue d’ensemble",
     "conversations": "Conversations",
@@ -1029,6 +1040,10 @@
     "title": "Entreprises clientes", "description": "Consultez les comptes clients, ajustez leur forfait et bloquez les accès si nécessaire.", "search": "Rechercher une entreprise", "allPlans": "Tous les forfaits", "all": "Toutes", "active": "Actives", "blocked": "Bloquées", "blockedOne": "Bloquée", "count": "{count, plural, one {# entreprise} other {# entreprises}}", "previous": "Précédent", "next": "Suivant", "back": "Retour", "companies": "Entreprises", "notFound": "Entreprise introuvable.", "none": "Aucune entreprise trouvée.", "details": "Détails", "block": "Bloquer", "unblock": "Débloquer", "blockTitle": "Bloquer « {name} » ?", "unblockTitle": "Débloquer « {name} » ?", "blockDescription": "L’équipe perdra immédiatement l’accès au tableau de bord et le chatbot cessera de répondre sur le site comme sur les canaux. Aucune donnée n’est supprimée : l’action est réversible.", "blockChannels": "Les canaux Telegram et WhatsApp seront déconnectés. Le client devra les reconnecter lui-même après le déblocage.", "unblockDescription": "L’équipe pourra de nouveau se connecter et le chatbot répondra à nouveau.", "unblockChannels": "Les canaux Telegram et WhatsApp restent déconnectés : le client doit les reconnecter depuis ses réglages.", "cancel": "Annuler", "blockCompany": "Bloquer l’entreprise", "unblockCompany": "Débloquer l’entreprise", "identity": "Identité", "name": "Nom", "subdomain": "Sous-domaine", "domain": "Domaine", "plan": "Forfait", "expiry": "Échéance", "noExpiry": "Sans échéance", "registeredOn": "Inscrite le", "owner": "Propriétaire", "account": "Compte", "activeOne": "Actif", "lastLogin": "Dernière connexion", "never": "Jamais", "noOwner": "Aucun propriétaire rattaché à cette entreprise.", "usage": "Consommation", "periodMessages": "Messages ({period})", "dailyMessages": "Messages du jour ({day} UTC)", "activeDocuments": "Documents actifs", "users": "Utilisateurs", "members": "Membres", "documents": "Documents", "conversations": "Conversations", "channelsFeatures": "Canaux & caractéristiques", "notConfigured": "Non configuré", "disconnected": "Déconnecté", "unlimited": "illimité"
   },
   "Agentic": {
+    "tabAgents": "Agents",
+    "tabSources": "Sources de données",
+    "tabActions": "Actions API",
+    "tabUsage": "Consommation",
     "title": "Mode agentic", "description": "Les actions appellent vos API tierces. Les secrets ne sont jamais affichés après enregistrement.", "guide": "Guide de configuration",
     "enable": "Activer les actions agentiques", "noActiveAction": "Le mode est actif, mais aucune action API active n’est configurée.", "saveEnablement": "Sauvegarder l’activation",
     "saved": "Mode agentique sauvegardé", "loadFailed": "Impossible de charger les données agentiques", "schema": "Le schéma", "headers": "Les en-têtes", "actionUpdated": "Action API modifiée", "actionCreated": "Action API créée", "confirmDelete": "Supprimer cette action API ?", "deleted": "Action supprimée", "testCompleted": "Test terminé",
@@ -1251,6 +1266,14 @@
     "toastCopyError": "Impossible de copier le code : {message}"
   },
   "ChatPage": {
+    "assistant": "Assistant",
+    "agentHint": "Choisissez l'agent avec lequel discuter",
+    "emptyTitle": "Comment puis-je vous aider ?",
+    "suggestCapabilities": "Que peux-tu faire pour moi ?",
+    "suggestData": "Quelles données as-tu à disposition ?",
+    "suggestChart": "Trace l'évolution mensuelle de mes ventes",
+    "suggestSummary": "Résume-moi l'activité récente",
+    "composerHint": "Entrée pour envoyer · Maj + Entrée pour un retour à la ligne",
     "title": "Chat",
     "description": "Discutez avec votre chatbot depuis le dashboard, comme le ferait un visiteur. Les messages comptent dans votre quota.",
     "agent": "Agent",
@@ -1259,7 +1282,7 @@
     "newConversation": "Nouvelle conversation",
     "empty": "Posez une question pour démarrer la conversation.",
     "thinking": "Réflexion en cours…",
-    "placeholder": "Écrivez votre message (Entrée pour envoyer)",
+    "placeholder": "Écrivez votre message…",
     "send": "Envoyer",
     "sendFailed": "Impossible d’envoyer le message."
   },

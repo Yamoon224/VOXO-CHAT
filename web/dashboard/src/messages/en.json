@@ -17,6 +17,17 @@
     "settings": "Settings",
     "logout": "Sign out"
   },
+  "Palette": {
+    "title": "Quick navigation",
+    "hint": "Type a page name then press Enter to go there.",
+    "placeholder": "Go to a page…",
+    "trigger": "Search for a page",
+    "empty": "No matching page.",
+    "openMenu": "Open menu",
+    "groupWork": "Activity",
+    "groupBuild": "Setup",
+    "groupAccount": "Account"
+  },
   "Shell": {
     "overview": "Overview",
     "conversations": "Conversations",
@@ -1029,6 +1040,10 @@
     "title": "Customer companies", "description": "Review customer accounts, change their plan and block access when necessary.", "search": "Search for a company", "allPlans": "All plans", "all": "All", "active": "Active", "blocked": "Blocked", "blockedOne": "Blocked", "count": "{count, plural, one {# company} other {# companies}}", "previous": "Previous", "next": "Next", "back": "Back", "companies": "Companies", "notFound": "Company not found.", "none": "No company found.", "details": "Details", "block": "Block", "unblock": "Unblock", "blockTitle": "Block “{name}”?", "unblockTitle": "Unblock “{name}”?", "blockDescription": "The team will immediately lose dashboard access and the chatbot will stop responding on the site and channels. No data is deleted: this action is reversible.", "blockChannels": "Telegram and WhatsApp channels will be disconnected. The customer will have to reconnect them after unblocking.", "unblockDescription": "The team will be able to sign in again and the chatbot will resume responding.", "unblockChannels": "Telegram and WhatsApp remain disconnected: the customer must reconnect them from settings.", "cancel": "Cancel", "blockCompany": "Block company", "unblockCompany": "Unblock company", "identity": "Identity", "name": "Name", "subdomain": "Subdomain", "domain": "Domain", "plan": "Plan", "expiry": "Expiry", "noExpiry": "No expiry", "registeredOn": "Registered on", "owner": "Owner", "account": "Account", "activeOne": "Active", "lastLogin": "Last sign-in", "never": "Never", "noOwner": "No owner is attached to this company.", "usage": "Usage", "periodMessages": "Messages ({period})", "dailyMessages": "Today’s messages ({day} UTC)", "activeDocuments": "Active documents", "users": "Users", "members": "Members", "documents": "Documents", "conversations": "Conversations", "channelsFeatures": "Channels & features", "notConfigured": "Not configured", "disconnected": "Disconnected", "unlimited": "unlimited"
   },
   "Agentic": {
+    "tabAgents": "Agents",
+    "tabSources": "Data sources",
+    "tabActions": "API actions",
+    "tabUsage": "Usage",
     "title": "Agentic mode", "description": "Actions call your third-party APIs. Secrets are never shown again after saving.", "guide": "Configuration guide",
     "enable": "Enable agentic actions", "noActiveAction": "The mode is enabled, but no active API action is configured.", "saveEnablement": "Save enablement",
     "saved": "Agentic mode saved", "loadFailed": "Unable to load agentic data", "schema": "Schema", "headers": "Headers", "actionUpdated": "API action updated", "actionCreated": "API action created", "confirmDelete": "Delete this API action?", "deleted": "Action deleted", "testCompleted": "Test completed",
@@ -1251,6 +1266,14 @@
     "toastCopyError": "Could not copy the code: {message}"
   },
   "ChatPage": {
+    "assistant": "Assistant",
+    "agentHint": "Pick the agent to talk to",
+    "emptyTitle": "How can I help you?",
+    "suggestCapabilities": "What can you do for me?",
+    "suggestData": "What data do you have access to?",
+    "suggestChart": "Chart my monthly sales trend",
+    "suggestSummary": "Summarise recent activity",
+    "composerHint": "Enter to send · Shift + Enter for a new line",
     "title": "Chat",
     "description": "Talk to your chatbot from the dashboard, as a visitor would. Messages count towards your quota.",
     "agent": "Agent",
@@ -1259,7 +1282,7 @@
     "newConversation": "New conversation",
     "empty": "Ask a question to start the conversation.",
     "thinking": "Thinking…",
-    "placeholder": "Type your message (Enter to send)",
+    "placeholder": "Type your message…",
     "send": "Send",
     "sendFailed": "Could not send the message."
   },
