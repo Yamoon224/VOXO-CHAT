@@ -27,6 +27,19 @@ describe('agentToolLoopService', () => {
     Object.assign(config.agentAction, { maxToolIterations: 2, maxTokensPerTurn: 6000, reservedFinalTokens: 512, reservedCorrectionTokens: 256, maxToolCallsPerTurn: 4 });
   });
 
+  test('agent permissions switch data reading and API actions off independently', async () => {
+    const settings = { chatbot: { options: { features: { agentActions: true } } } };
+    agentActionService.listActiveByTenant.mockResolvedValue([{ id: 'a1', name: 'check_order_status', description: '', parametersSchema: {} }]);
+    dataToolService.buildTools.mockResolvedValueOnce([{ type: 'function', function: { name: 'data_query' } }]);
+    const agent = { actionIds: ['a1'], connectorIds: ['c1'], restrictions: { maxRows: 5 } };
+    const noData = await loadTools('t', settings, undefined, { ...agent, permissions: { dataRead: false, apiActions: true } });
+    expect(noData.tools.map(t => t.function.name)).toEqual(['check_order_status']);
+    const noActions = await loadTools('t', settings, undefined, { ...agent, permissions: { dataRead: true, apiActions: false } });
+    expect(noActions.tools.map(t => t.function.name)).toEqual(['data_query']);
+    expect(dataToolService.buildTools).toHaveBeenLastCalledWith('t', expect.anything(), ['c1'], { maxRows: 5 });
+    expect(noActions.actionsByName.get('data_query').restrictions).toEqual({ maxRows: 5 });
+  });
+
   test('does not load tools when the tenant has not enabled the feature', async () => {
     const result = await loadTools('tenant-1', { chatbot: { options: { features: { agentActions: false } } } });
     expect(result.tools).toBeUndefined();
@@ -41,7 +54,7 @@ describe('agentToolLoopService', () => {
     ]);
     dataToolService.buildTools.mockResolvedValueOnce([{ type: 'function', function: { name: 'data_query' } }]);
     const result = await loadTools('t', settings, undefined, { actionIds: ['a1'], connectorIds: ['c1'] });
-    expect(dataToolService.buildTools).toHaveBeenCalledWith('t', expect.anything(), ['c1']);
+    expect(dataToolService.buildTools).toHaveBeenCalledWith('t', expect.anything(), ['c1'], undefined);
     expect(result.tools.map(t => t.function.name)).toEqual(['data_query', 'check_order_status']);
     expect(result.actionsByName.get('data_query').connectorIds).toEqual(['c1']);
     expect(result.actionsByName.has('refund')).toBe(false);

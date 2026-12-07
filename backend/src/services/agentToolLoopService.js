@@ -26,13 +26,14 @@ async function loadTools(tenantId, tenantSettings, identity = identityService.AN
   }
   const actions = (await agentActionService.listActiveByTenant(tenantId))
     .filter(action => !dataToolService.isDataTool(action.name) && roleAllowed(action, identity))
-    .filter(action => !agent || (agent.actionIds || []).includes(action.id));
+    .filter(action => !agent || (agent.permissions?.apiActions !== false && (agent.actionIds || []).includes(action.id)));
   const connectorIds = agent ? (agent.connectorIds || []) : undefined;
-  const dataTools = await dataToolService.buildTools(tenantId, identity, connectorIds);
+  const restrictions = agent?.restrictions && Object.keys(agent.restrictions).length ? agent.restrictions : undefined;
+  const dataTools = agent?.permissions?.dataRead === false ? null : await dataToolService.buildTools(tenantId, identity, connectorIds, restrictions);
   const tools = [...(dataTools || []), ...toOpenAiTools(actions)];
   if (!tools.length) return { tools: undefined, actionsByName: new Map() };
   const actionsByName = new Map(actions.map(action => [action.name, action]));
-  for (const tool of dataTools || []) actionsByName.set(tool.function.name, { kind: 'data', name: tool.function.name, connectorIds });
+  for (const tool of dataTools || []) actionsByName.set(tool.function.name, { kind: 'data', name: tool.function.name, connectorIds, restrictions });
   return { tools, actionsByName };
 }
 
@@ -48,7 +49,7 @@ async function resolveToolCalls(toolCalls, actionsByName, remainingCalls, tenant
     else if (executed >= remainingCalls) toolResult = { success: false, error: 'tool_call_limit_reached' };
     else {
       toolResult = action.kind === 'data'
-        ? await dataToolService.execute({ tenantId, identity, name: action.name, args, connectorIds: action.connectorIds })
+        ? await dataToolService.execute({ tenantId, identity, name: action.name, args, connectorIds: action.connectorIds, restrictions: action.restrictions })
         : await agentToolExecutorService.execute(action, args);
       executed += 1;
       console.info('agent_tool_execution', { tenantId, actionName: action.name });

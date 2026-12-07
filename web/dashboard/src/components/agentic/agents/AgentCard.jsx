@@ -8,6 +8,8 @@ import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Switch } from '@/components/ui/switch'
+import { AgentAccessSection } from './AgentAccessSection'
+import { draftFromAgent, payloadFromDraft } from './agent-access.mjs'
 
 function Checklist({ title, hint, items, selected, onToggle, disabled }) {
   return <fieldset className="space-y-2">
@@ -22,17 +24,11 @@ function Checklist({ title, hint, items, selected, onToggle, disabled }) {
   </fieldset>
 }
 
-export function AgentCard({ agent, connectors, actions, busy, readOnly, onSave, onMakeDefault, onRemove }) {
+export function AgentCard({ agent, connectors, actions, busy, readOnly, defaultOpen = false, onSave, onMakeDefault, onRemove }) {
   const t = useTranslations('Agents')
-  const [open, setOpen] = useState(false)
-  const [draft, setDraft] = useState({
-    name: agent.name, description: agent.description, instructions: agent.instructions, model: agent.model || '',
-    connectorIds: agent.connectorIds, actionIds: agent.actionIds,
-  })
-  const dirty = JSON.stringify(draft) !== JSON.stringify({
-    name: agent.name, description: agent.description, instructions: agent.instructions, model: agent.model || '',
-    connectorIds: agent.connectorIds, actionIds: agent.actionIds,
-  })
+  const [open, setOpen] = useState(defaultOpen)
+  const [draft, setDraft] = useState(() => draftFromAgent(agent))
+  const dirty = JSON.stringify(draft) !== JSON.stringify(draftFromAgent(agent))
   const toggle = (key, id) => setDraft(current => ({ ...current, [key]: current[key].includes(id) ? current[key].filter(value => value !== id) : [...current[key], id] }))
 
   return <div className={`rounded-xl border ${agent.isActive ? '' : 'opacity-70'}`}>
@@ -43,6 +39,8 @@ export function AgentCard({ agent, connectors, actions, busy, readOnly, onSave, 
             <strong className="truncate">{agent.name}</strong>
             <Badge variant="outline">{agent.slug}</Badge>
             {agent.isDefault && <Badge><Star className="mr-1 h-3 w-3" />{t('default')}</Badge>}
+            {agent.role && <Badge variant="outline">{agent.role}</Badge>}
+            {agent.allowedRoles?.length > 0 && <Badge variant="outline">{t('restrictedTo', { roles: agent.allowedRoles.join(', ') })}</Badge>}
             <Badge variant="secondary">{t('sourceCount', { count: agent.connectorIds.length })}</Badge>
             <Badge variant="secondary">{t('actionCount', { count: agent.actionIds.length })}</Badge>
           </div>
@@ -69,8 +67,10 @@ export function AgentCard({ agent, connectors, actions, busy, readOnly, onSave, 
         : <Checklist title={t('sources')} hint={t('sourcesHint')} items={connectors} selected={draft.connectorIds} disabled={readOnly} onToggle={id => toggle('connectorIds', id)} />}
       {actions.length > 0 && <Checklist title={t('actions')} hint={t('actionsHint')} items={actions} selected={draft.actionIds} disabled={readOnly} onToggle={id => toggle('actionIds', id)} />}
 
+      <AgentAccessSection draft={draft} setDraft={setDraft} connectors={connectors} readOnly={readOnly} />
+
       <div className="rounded-lg bg-slate-50 p-3 text-xs text-muted-foreground">{t('usage', { slug: agent.slug })}</div>
-      {!readOnly && <div className="flex justify-end"><Button disabled={busy || !dirty || !draft.name.trim()} onClick={() => onSave(agent, { ...draft, model: draft.model.trim() })}><Save className="mr-2 h-4 w-4" />{t('save')}</Button></div>}
+      {!readOnly && <div className="flex justify-end"><Button disabled={busy || !dirty || !draft.name.trim()} onClick={() => onSave(agent, payloadFromDraft(draft))}><Save className="mr-2 h-4 w-4" />{t('save')}</Button></div>}
     </div>}
   </div>
 }

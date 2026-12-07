@@ -94,6 +94,9 @@ Un tenant peut déclarer plusieurs **agents** (dashboard → Agentic → Agents)
 - ses **consignes** (ajoutées au prompt dans un bloc « non fiable », elles ne remplacent jamais les règles de sécurité) ;
 - un **modèle** optionnel (sinon celui du compte) ;
 - **ses propres sources de données et actions API** : l'agent ne voit que ce qui est coché. Une source hors périmètre est traitée comme inconnue, aussi à l'exécution ;
+- un **rôle** (sa fonction, ajoutée au prompt) et des **profils visiteurs autorisés** (`allowedRoles`, rôles du jeton d'identité ; vide = tous, anonymes compris). Un autre profil reçoit `403 AGENT_ROLE_FORBIDDEN` ;
+- des **permissions** : lecture des sources (`dataRead`) et appel des actions API (`apiActions`), activables séparément ;
+- des **restrictions** sur les données : tables accessibles par source, colonnes toujours masquées (ni lues ni filtrables) et nombre de lignes max par requête. Elles ne font que **réduire** la politique d'accès de la source, jamais l'élargir ;
 - un état actif/inactif. Un agent est **par défaut** (le premier créé) ; il est toujours actif et ne peut être ni désactivé ni supprimé tant qu'il l'est.
 
 Choix de l'agent pour un message : `agent` (slug) dans la requête → sinon l'agent déjà utilisé dans la conversation (s'il est encore actif) → sinon l'agent par défaut. Un slug inconnu ou désactivé renvoie `404 AGENT_NOT_FOUND`. Les canaux entrants (WhatsApp, Telegram…) utilisent l'agent par défaut. Sans aucun agent, le comportement historique est conservé (un assistant, toutes les sources).

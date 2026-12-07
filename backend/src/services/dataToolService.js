@@ -26,13 +26,14 @@ function describeCatalog(entries) {
 
 /** Définitions de tools OpenAI pour cette identité ; null si rien n'est accessible. */
 // `connectorIds` : sources de l'agent courant ; undefined = toutes (sans agent).
-async function scopedConnectors(tenantId, connectorIds) {
+async function scopedConnectors(tenantId, connectorIds, restrictions) {
   const connectors = await dataConnectorService.listActiveByTenant(tenantId);
-  return Array.isArray(connectorIds) ? connectors.filter(connector => connectorIds.includes(connector.id)) : connectors;
+  const scoped = Array.isArray(connectorIds) ? connectors.filter(connector => connectorIds.includes(connector.id)) : connectors;
+  return restrictions ? scoped.map(connector => accessPolicy.restrictConnector(connector, restrictions)) : scoped;
 }
 
-async function buildTools(tenantId, identity, connectorIds) {
-  const entries = visibleConnectors(await scopedConnectors(tenantId, connectorIds), identity);
+async function buildTools(tenantId, identity, connectorIds, restrictions) {
+  const entries = visibleConnectors(await scopedConnectors(tenantId, connectorIds, restrictions), identity);
   if (!entries.length) return null;
   return [
     { type: 'function', function: {
@@ -83,9 +84,9 @@ function fit(rows) {
   return { rows: kept, rowCount: kept.length, truncated: kept.length < rows.length };
 }
 
-async function execute({ tenantId, identity, name, args = {}, connectorIds }) {
+async function execute({ tenantId, identity, name, args = {}, connectorIds, restrictions }) {
   // Même périmètre qu'à l'exposition des outils : une source hors agent = « inconnue ».
-  const connectors = await scopedConnectors(tenantId, connectorIds);
+  const connectors = await scopedConnectors(tenantId, connectorIds, restrictions);
   if (name === TOOL_LIST) {
     return { success: true, sources: visibleConnectors(connectors, identity).map(({ connector, catalog }) => ({ source: connector.name, description: connector.description, resources: catalog })) };
   }
@@ -94,6 +95,7 @@ async function execute({ tenantId, identity, name, args = {}, connectorIds }) {
     // Source inconnue et source interdite : même réponse.
     if (!connector) throw new accessPolicy.AccessError('not_available');
     const query = accessPolicy.buildQuery(connector, identity, args);
+    if (restrictions?.maxRows) query.limit = Math.min(query.limit, restrictions.maxRows);
     const rows = await adapters.get(connector.type).query(connector, dataConnectorService.decryptCredentials(connector), query);
     console.info('data_tool_query', {
       tenantId, role: identity.role, source: connector.name, resource: query.resource,

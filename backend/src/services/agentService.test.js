@@ -1,6 +1,7 @@
 jest.mock('../models', () => ({
-  Agent: { findAll: jest.fn(), count: jest.fn() },
-  DataConnector: {}, AgentAction: {}, sequelize: {},
+  Agent: { findAll: jest.fn(), count: jest.fn(), findOne: jest.fn() },
+  DataConnector: { count: jest.fn(async () => 1) }, AgentAction: {},
+  sequelize: { transaction: jest.fn(work => work({ LOCK: { UPDATE: 'UPDATE' } })) },
 }));
 const { Agent } = require('../models');
 const agentService = require('./agentService');
@@ -31,5 +32,39 @@ describe('agentService.resolve', () => {
     for (const slug of ['sales', 'nope', "x'; drop"]) {
       await expect(agentService.resolve('t1', slug)).rejects.toMatchObject({ statusCode: 404, code: 'AGENT_NOT_FOUND' });
     }
+  });
+});
+
+describe('agentService.update role, permissions and restrictions', () => {
+  const stored = (extra = {}) => {
+    const row = { slug: 'support', name: 'S', isDefault: false, connectorIds: ['c1', 'c2'], restrictions: {}, ...extra };
+    row.update = jest.fn(async patch => Object.assign(row, patch));
+    Agent.findOne.mockResolvedValue(row);
+    return row;
+  };
+
+  test('defaults are permissive and permissions are coerced to booleans', async () => {
+    const row = stored();
+    await agentService.update('t', 'id', { permissions: { dataRead: false } });
+    expect(row.permissions).toEqual({ dataRead: false, apiActions: true });
+    expect(agentService.toPublic({ ...row, permissions: undefined }).permissions).toEqual({ dataRead: true, apiActions: true });
+  });
+
+  test('restrictions on a source the agent does not use are dropped', async () => {
+    const row = stored();
+    await agentService.update('t', 'id', { restrictions: { resources: { c1: ['orders'], zzz: ['x'] }, hiddenColumns: [' email ', 'email'], maxRows: 10 } });
+    expect(row.restrictions).toEqual({ resources: { c1: ['orders'] }, hiddenColumns: ['email'], maxRows: 10 });
+  });
+
+  test('removing a source also removes its restrictions', async () => {
+    const row = stored({ restrictions: { resources: { c1: ['orders'], c2: ['users'] }, maxRows: 5 } });
+    await agentService.update('t', 'id', { connectorIds: ['c2'] });
+    expect(row.restrictions.resources).toEqual({ c2: ['users'] });
+  });
+
+  test('allowed roles are de-duplicated', async () => {
+    const row = stored();
+    await agentService.update('t', 'id', { allowedRoles: ['admin', 'admin', 'customer'] });
+    expect(row.allowedRoles).toEqual(['admin', 'customer']);
   });
 });

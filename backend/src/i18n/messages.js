@@ -68,6 +68,7 @@ const MESSAGES = Object.freeze({
   AGENT_SLUG_TAKEN: { fr: 'Ce slug est déjà utilisé par un autre agent.', en: 'This slug is already used by another agent.' },
   AGENT_LIMIT: { fr: "Nombre maximum d'agents atteint.", en: 'Maximum number of agents reached.' },
   AGENT_DEFAULT_INACTIVE: { fr: "L'agent par défaut ne peut pas être désactivé : choisissez d'abord un autre agent par défaut.", en: 'The default agent cannot be disabled: choose another default agent first.' },
+  AGENT_ROLE_FORBIDDEN: { fr: "Cet agent n'est pas accessible avec votre profil.", en: 'This agent is not available for your profile.' },
   AGENT_DEFAULT_DELETE: { fr: 'Désignez un autre agent par défaut avant de supprimer celui-ci.', en: 'Choose another default agent before deleting this one.' },
   DATA_CONNECTOR_HOST_FORBIDDEN: { fr: 'Cet hôte est interne ou introuvable, ce qui est interdit.', en: 'This host is internal or unreachable, which is not allowed.' },
   DATA_CONNECTOR_LIMIT_REACHED: { fr: 'Nombre maximum de connecteurs atteint.', en: 'Maximum number of connectors reached.' },

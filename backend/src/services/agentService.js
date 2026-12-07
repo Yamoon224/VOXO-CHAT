@@ -10,10 +10,27 @@ const SLUG_PATTERN = /^[a-z][a-z0-9_-]{0,47}$/;
 const notFound = () => new AppError('Agent introuvable', 404, { code: 'AGENT_NOT_FOUND' });
 const invalid = (message, code) => new AppError(message, 400, { code });
 
+function normalizePermissions(value) {
+  return { dataRead: value?.dataRead !== false, apiActions: value?.apiActions !== false };
+}
+
+// Une restriction ne peut viser qu'une source de l'agent (sinon elle serait sans effet et trompeuse).
+function normalizeRestrictions(input, connectorIds) {
+  const out = {};
+  if (input.resources) {
+    out.resources = Object.fromEntries(Object.entries(input.resources).filter(([id]) => connectorIds.includes(id)));
+  }
+  if (input.hiddenColumns) out.hiddenColumns = [...new Set(input.hiddenColumns.map(name => name.trim()).filter(Boolean))];
+  if (input.maxRows) out.maxRows = input.maxRows;
+  return out;
+}
+
 function toPublic(agent) {
   return {
     id: agent.id, slug: agent.slug, name: agent.name, description: agent.description,
     instructions: agent.instructions, model: agent.model, isActive: agent.isActive, isDefault: agent.isDefault,
+    role: agent.role || '', allowedRoles: agent.allowedRoles || [],
+    permissions: normalizePermissions(agent.permissions), restrictions: agent.restrictions || {},
     connectorIds: agent.connectorIds || [], actionIds: agent.actionIds || [],
     createdAt: agent.createdAt, updatedAt: agent.updatedAt,
   };
@@ -39,10 +56,18 @@ async function assertOwnedIds(tenantId, model, ids, label) {
   return unique;
 }
 
-async function normalize(tenantId, input) {
+async function normalize(tenantId, input, current = {}) {
   const out = { ...input };
   if (input.connectorIds) out.connectorIds = await assertOwnedIds(tenantId, DataConnector, input.connectorIds, 'Source');
   if (input.actionIds) out.actionIds = await assertOwnedIds(tenantId, AgentAction, input.actionIds, 'Action');
+  if (input.permissions) out.permissions = normalizePermissions(input.permissions);
+  if (input.allowedRoles) out.allowedRoles = [...new Set(input.allowedRoles)];
+  if (input.restrictions) {
+    out.restrictions = normalizeRestrictions(input.restrictions, out.connectorIds || input.connectorIds || current.connectorIds || []);
+  } else if (input.connectorIds && current.restrictions?.resources) {
+    // Retirer une source retire aussi ses restrictions.
+    out.restrictions = normalizeRestrictions(current.restrictions, input.connectorIds);
+  }
   if (typeof input.model === 'string') out.model = input.model.trim() || null;
   return out;
 }
@@ -67,7 +92,7 @@ async function update(tenantId, id, input) {
       throw invalid("L'agent par défaut ne peut pas être désactivé : choisissez d'abord un autre agent par défaut", 'AGENT_DEFAULT_INACTIVE');
     }
     const { slug, ...rest } = input; // le slug est stable : les clients y sont attachés
-    await agent.update(await normalize(tenantId, rest), { transaction });
+    await agent.update(await normalize(tenantId, rest, agent), { transaction });
     return toPublic(agent);
   });
 }

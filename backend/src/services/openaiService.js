@@ -187,7 +187,7 @@ class OpenAIService {
         mediaType: options.attachment?.type || null,
         toolsAvailable: Boolean(tools),
         tenantFeatures: options.tenantFeatures || {},
-        agentInstructions: options.agent?.instructions || '',
+        agentInstructions: [options.agent?.role ? `Ton rôle : ${options.agent.role}.` : '', options.agent?.instructions].filter(Boolean).join('\n\n'),
         locale: options.locale,
       });
 

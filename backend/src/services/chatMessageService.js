@@ -197,6 +197,10 @@ async function processMessage({ tenant, payload, requestMetadata = {} }) {
     requestMetadata
   );
   const agent = await resolveAgent(tenant, payload, conversation);
+  // Rôles autorisés : le rôle vient de l'identité VÉRIFIÉE de la conversation, jamais du corps de la requête.
+  if (agent?.allowedRoles?.length && !agent.allowedRoles.includes(identity.role)) {
+    throw new AppError('Cet agent n’est pas accessible avec votre profil', 403, { code: 'AGENT_ROLE_FORBIDDEN' });
+  }
   if ((agent?.slug || null) !== (conversation.metadata?.agentSlug || null)) {
     await conversation.update({ metadata: { ...conversation.metadata, agentSlug: agent?.slug || null } });
   }

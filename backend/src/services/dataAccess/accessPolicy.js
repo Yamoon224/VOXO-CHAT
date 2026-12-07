@@ -123,4 +123,27 @@ function validatePolicy(policy, schema) {
   return policy;
 }
 
-module.exports = { AccessError, OPERATORS, MAX_LIMIT, resolveAccess, accessibleCatalog, buildQuery, validatePolicy };
+/**
+ * Copie du connecteur dont la politique est RÉDUITE par les restrictions d'un
+ * agent : jamais élargie. Ressources hors liste et colonnes masquées disparaissent
+ * du catalogue comme des requêtes (même réponse « not_available »).
+ */
+function restrictConnector(connector, restrictions = {}) {
+  const allowedResources = restrictions.resources?.[connector.id];
+  const hidden = new Set(restrictions.hiddenColumns || []);
+  if (!Array.isArray(allowedResources) && hidden.size === 0) return connector;
+  const resources = {};
+  for (const [resource, def] of Object.entries(connector.accessPolicy?.resources || {})) {
+    if (Array.isArray(allowedResources) && !allowedResources.includes(resource)) continue;
+    const real = schemaColumns(connector.schemaCache, resource);
+    const roles = {};
+    for (const [role, rule] of Object.entries(def?.roles || {})) {
+      const base = rule.columns === '*' ? real : (Array.isArray(rule.columns) ? rule.columns : []);
+      roles[role] = { ...rule, columns: base.filter(column => !hidden.has(column)) };
+    }
+    resources[resource] = { ...def, roles };
+  }
+  return Object.create(connector, { accessPolicy: { value: { ...connector.accessPolicy, resources }, enumerable: true } });
+}
+
+module.exports = { AccessError, restrictConnector, OPERATORS, MAX_LIMIT, resolveAccess, accessibleCatalog, buildQuery, validatePolicy };

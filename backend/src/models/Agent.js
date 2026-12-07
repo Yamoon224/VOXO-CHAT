@@ -11,6 +11,10 @@ const Agent = sequelize.define('Agent', {
   model: { type: DataTypes.STRING(100), allowNull: true },
   isActive: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: true, field: 'is_active' },
   isDefault: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false, field: 'is_default' },
+  role: { type: DataTypes.STRING(80), allowNull: false, defaultValue: '' },
+  allowedRoles: { type: DataTypes.JSONB, allowNull: false, defaultValue: [], field: 'allowed_roles' },
+  permissions: { type: DataTypes.JSONB, allowNull: false, defaultValue: { dataRead: true, apiActions: true } },
+  restrictions: { type: DataTypes.JSONB, allowNull: false, defaultValue: {} },
   connectorIds: { type: DataTypes.JSONB, allowNull: false, defaultValue: [], field: 'connector_ids' },
   actionIds: { type: DataTypes.JSONB, allowNull: false, defaultValue: [], field: 'action_ids' },
 }, {
