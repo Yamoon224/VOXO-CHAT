@@ -17,7 +17,7 @@ const MAX_LENGTH = 5000
  * d'une conversation reprise par un humain et affiche un bouton « rendre à
  * l'IA » sans objet ici.
  *
- * `allowInternal` n'est vrai que côté administration — aucune route tenant
+ * `allowInternal` n'est vrai que côté administration - aucune route tenant
  * n'accepte le drapeau, et le serveur le refuserait de toute façon.
  */
 export function SupportComposer({ onSend, loading, allowInternal = false, disabled = false }) {

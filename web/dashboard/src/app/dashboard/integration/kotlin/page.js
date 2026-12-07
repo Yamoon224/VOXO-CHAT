@@ -32,7 +32,7 @@ export default function KotlinIntegrationPage() {
         <CardHeader>
           <CardTitle className="text-base">Ce que le mobile change</CardTitle>
           <CardDescription>
-            Votre assistant embarqué nativement dans votre application Android — avec la reprise
+            Votre assistant embarqué nativement dans votre application Android - avec la reprise
             par un conseiller, les pièces jointes et la notation.
           </CardDescription>
         </CardHeader>
@@ -83,7 +83,7 @@ export default function KotlinIntegrationPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <DocCodeBlock code={snippet} label="Kotlin — mise en route" language="kotlin" />
+          <DocCodeBlock code={snippet} label="Kotlin - mise en route" language="kotlin" />
 
           <div className="space-y-1 text-sm">
             <h3 className="font-semibold">Autorisations à prévoir</h3>
@@ -106,7 +106,7 @@ export default function KotlinIntegrationPage() {
             <a className="underline" href={REPO_README} target="_blank" rel="noopener noreferrer">
               Référence complète du SDK Kotlin
             </a>{' '}
-            — installation, API, thème, interface sur mesure, tests.
+            - installation, API, thème, interface sur mesure, tests.
           </p>
         </CardContent>
       </SurfaceCard>

@@ -19,7 +19,7 @@ function attachmentMetadata(attachments = []) {
     item.name || item.originalName || 'Fichier joint',
     item.mimeType || item.type || 'type inconnu',
     item.size || item.sizeBytes || '',
-  ].filter(Boolean).join(' — ')).join(' | ');
+  ].filter(Boolean).join(' - ')).join(' | ');
 }
 
 function toCsv(conversations) {

@@ -39,7 +39,7 @@ const COMPRESSIBLE = new Set(['.jpg', '.jpeg', '.png', '.webp'])
  * en WebP qualité 0,82.
  *
  * Le fichier d'origine est conservé si la compression ne s'applique pas, si elle
- * échoue, ou si elle ne fait rien gagner — la validation de taille s'applique
+ * échoue, ou si elle ne fait rien gagner - la validation de taille s'applique
  * ensuite au résultat, quel qu'il soit.
  */
 export function defaultImageCompressor(): VoxoImageCompressor {

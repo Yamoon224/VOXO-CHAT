@@ -20,7 +20,7 @@ const usageByResource = (byResource) => {
   });
 };
 
-describe('quotaService — quota journalier', () => {
+describe('quotaService - quota journalier', () => {
   const tenant = { id: 'tenant-1', subscriptionPlan: 'basic' };
 
   beforeEach(() => {
@@ -60,7 +60,7 @@ describe('quotaService — quota journalier', () => {
 
   /**
    * Sans court-circuit par limite, un forfait au mensuel illimité échapperait
-   * aussi à son plafond quotidien — exactement l'inverse de l'effet voulu.
+   * aussi à son plafond quotidien - exactement l'inverse de l'effet voulu.
    */
   test('applies the daily cap even when the monthly one is unlimited', async () => {
     planService.getLimits.mockResolvedValue({
@@ -84,7 +84,7 @@ describe('quotaService — quota journalier', () => {
   });
 });
 
-describe('quotaService — échéance du forfait', () => {
+describe('quotaService - échéance du forfait', () => {
   const past = new Date(Date.now() - 86_400_000);
   const future = new Date(Date.now() + 86_400_000);
 

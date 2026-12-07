@@ -11,7 +11,7 @@ import {
 
 /**
  * Blocage / déblocage d'un membre : action réversible, sans destruction de
- * données — à ne pas confondre avec DeleteMemberDialog.
+ * données - à ne pas confondre avec DeleteMemberDialog.
  */
 export function BlockMemberDialog({ member, loading, onConfirm }) {
   const t = useTranslations('Team')

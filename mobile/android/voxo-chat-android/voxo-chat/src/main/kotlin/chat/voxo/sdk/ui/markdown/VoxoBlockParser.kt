@@ -10,7 +10,7 @@ internal class VoxoBlock(val kind: VoxoBlockKind, val lines: List<String>) {
 
 /**
  * Découpe un message en blocs : paragraphes, listes (à puces ou numérotées) et
- * blocs de code. Volontairement minimal — pas de titres, tableaux ni HTML.
+ * blocs de code. Volontairement minimal - pas de titres, tableaux ni HTML.
  * Au-delà de [MAX_LENGTH], le texte reste brut (garde-fou de performance).
  */
 internal object VoxoBlockParser {

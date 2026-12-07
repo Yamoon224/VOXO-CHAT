@@ -25,7 +25,7 @@ import 'voxo_socket.dart';
 
 /// Cerveau du SDK : état observable de la conversation et actions publiques.
 ///
-/// C'est le point d'entrée pour une UI maison — l'écran fourni par le SDK n'est
+/// C'est le point d'entrée pour une UI maison - l'écran fourni par le SDK n'est
 /// qu'un consommateur parmi d'autres. Le controller ne construit aucun widget.
 class VoxoController extends ChangeNotifier {
   VoxoController({

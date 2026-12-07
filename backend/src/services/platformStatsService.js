@@ -5,14 +5,14 @@ const { PERIOD_DAYS, buildWindow } = require('./statsWindow');
 /**
  * Agrégats de la plateforme, toutes entreprises confondues.
  *
- * Volontairement transverse aux tenants — c'est tout l'objet du module — donc
+ * Volontairement transverse aux tenants - c'est tout l'objet du module - donc
  * aucune requête ne porte de filtre `tenantId`. L'accès est gardé en amont par
  * `authenticateAdmin` + `requireAdminPermission('stats', …)`.
  *
  * PIÈGE CENTRAL : `Conversation` n'est pas `paranoid` et la suppression d'un
  * tenant est douce, donc la cascade `ON DELETE CASCADE` ne se déclenche jamais.
  * Les conversations d'une entreprise supprimée SURVIVENT en base. Chaque
- * requête ci-dessous joint donc `Tenant` sur `deleted_at IS NULL` — une
+ * requête ci-dessous joint donc `Tenant` sur `deleted_at IS NULL` - une
  * jointure interne, jamais un LEFT JOIN filtré, qui masquerait les orphelins.
  * En SQL brut sur `"User"`, la portée `paranoid` de l'ORM est également perdue :
  * `u.deleted_at IS NULL` doit être écrit à la main.
@@ -26,7 +26,7 @@ const select = (sql, replacements = {}) => sequelize.query(sql, {
 const toInt = value => Number.parseInt(value, 10) || 0;
 
 class PlatformStatsService {
-  /** Fenêtre [from, to[ en UTC — voir `statsWindow`, partagé avec le tenant. */
+  /** Fenêtre [from, to[ en UTC - voir `statsWindow`, partagé avec le tenant. */
   buildWindow(period = '30d') {
     return buildWindow(period);
   }

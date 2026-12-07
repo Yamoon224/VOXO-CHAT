@@ -19,7 +19,7 @@ async function prepareImage(buffer) {
   });
   const metadata = await image.metadata();
   // Erreur interne : elle est rattrapée et seulement journalisée par extract()
-  // ci-dessous, elle n'atteint jamais le client — pas de code i18n à lui donner.
+  // ci-dessous, elle n'atteint jamais le client - pas de code i18n à lui donner.
   if (!metadata.width || !metadata.height) throw new Error('Empty page render');
   return image.greyscale().normalize().sharpen().png().toBuffer();
 }

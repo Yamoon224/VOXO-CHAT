@@ -89,7 +89,7 @@ function safeFilename(filename) {
  * transmettent, les chaînes d'appel plus profondes gardent le français par
  * défaut. Les deux messages interpolés ci-dessous (taille limite, liste des
  * formats) ne peuvent pas passer par MESSAGES[code], qui ne stocke que des
- * chaînes plates — cf. dynamicMessage() dans src/i18n/messages.js.
+ * chaînes plates - cf. dynamicMessage() dans src/i18n/messages.js.
  */
 function validateUpload(buffer, filename, mimeType, context = 'knowledge', locale = 'fr') {
   if (!Buffer.isBuffer(buffer) || buffer.length === 0) {

@@ -7,7 +7,7 @@ const storage = require('./storageService');
 class AuthSessionService {
   /**
    * Interdit toute session tant que l'adresse n'est pas confirmée.
-   * Appelé au login, au refresh et dans le middleware d'authentification —
+   * Appelé au login, au refresh et dans le middleware d'authentification -
    * ce dernier neutralise aussi les jetons émis avant la mise en place.
    */
   assertEmailVerified(user) {

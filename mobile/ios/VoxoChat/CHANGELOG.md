@@ -18,13 +18,13 @@ décrit dans `mobile/CONTRACT.md`, avec la même API publique que le SDK Flutter
 
 ### Core (Foundation pur, utilisable sans l'UI fournie)
 
-- `VoxoController` — état observable (`observe`, `stateStream`) : envoi, réception, statut de
+- `VoxoController` - état observable (`observe`, `stateStream`) : envoi, réception, statut de
   livraison, renvoi d'un message en échec sans re-téléverser ses pièces jointes
 - Configuration distante via `GET /widget/config` (thème, nom, message d'accueil,
   fonctionnalités activées) et suggestions de démarrage via `GET /widget/quick-replies`
 - WebSocket de conversation avec reconnexion en backoff exponentiel plafonné à 15 s, messages
   de conseiller et statut de reprise humaine
-- Pièces jointes : compression des images (2 048 px, JPEG 0,82 — repli du contrat, ImageIO
+- Pièces jointes : compression des images (2 048 px, JPEG 0,82 - repli du contrat, ImageIO
   n'écrit pas le WebP), validation alignée sur `shared/file-rules.mjs`, envoi via
   `POST /widget/upload`
 - Notation de fin de conversation et pouce haut/bas par message
@@ -37,8 +37,8 @@ décrit dans `mobile/CONTRACT.md`, avec la même API publique que le SDK Flutter
 
 ### UI (SwiftUI, iOS 15+)
 
-- `VoxoChatView` — écran de chat complet
-- `VoxoLauncher` — bouton flottant aux couleurs du chatbot
+- `VoxoChatView` - écran de chat complet
+- `VoxoLauncher` - bouton flottant aux couleurs du chatbot
 - Thème dérivé de la couleur d'accent du tenant, clair et sombre, surchargeable
 - Rendu Markdown restreint au même sous-ensemble que le widget web, avec filtrage des schémas
   d'URL

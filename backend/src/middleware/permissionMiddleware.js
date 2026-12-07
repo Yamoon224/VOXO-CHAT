@@ -27,7 +27,7 @@ const requirePermission = (resource, level) => (req, res, next) => {
   // une valeur dynamique que le registre statique MESSAGES[code] ne peut pas
   // porter (il ne stocke qu'une paire {fr, en} figée par code). On résout donc
   // le texte localisé ici, au point de throw, plutôt que de compter sur
-  // translate(code) — tout en gardant `code: 'PERMISSION_DENIED'` stable pour
+  // translate(code) - tout en gardant `code: 'PERMISSION_DENIED'` stable pour
   // les clients qui filtrent dessus.
   const locale = requestLocale(req);
   const isEn = locale === 'en';

@@ -10,7 +10,7 @@ import '../file_rules.dart';
 /// en WebP qualité 0,82.
 ///
 /// Le fichier d'origine est conservé si la compression ne fait rien gagner, si
-/// le format ne s'y prête pas, ou en cas d'échec — la validation de taille
+/// le format ne s'y prête pas, ou en cas d'échec - la validation de taille
 /// s'applique ensuite au résultat, quel qu'il soit.
 abstract final class VoxoImageCompressor {
   static const int _maxDimension = 2048;
@@ -20,7 +20,7 @@ abstract final class VoxoImageCompressor {
   /// recompression l'aplatirait sur sa première image.
   static const Set<String> _compressible = {'.jpg', '.jpeg', '.png', '.webp'};
 
-  /// Renvoie le chemin du fichier à envoyer — le compressé, ou l'original.
+  /// Renvoie le chemin du fichier à envoyer - le compressé, ou l'original.
   static Future<String> compress(String path) async {
     final extension = VoxoFileRules.extensionOf(path);
     if (!_compressible.contains(extension)) return path;

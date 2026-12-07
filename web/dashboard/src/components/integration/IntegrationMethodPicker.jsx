@@ -14,7 +14,7 @@ import { Label } from '@/components/ui/label'
  * variant.
  *
  * Les `id` doivent correspondre à ce que `buildIntegrationSnippet` sait
- * produire — voir `shared/integration-snippet.mjs`. Libellés résolus via
+ * produire - voir `shared/integration-snippet.mjs`. Libellés résolus via
  * `labelKey`/`hintKey`/`titleKey` contre le namespace `Integration`, comme
  * `navigation.mjs`.
  */

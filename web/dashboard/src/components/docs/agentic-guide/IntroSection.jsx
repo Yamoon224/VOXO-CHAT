@@ -6,7 +6,7 @@ export function IntroSection() {
     <DocSection id="introduction" title="Introduction">
       <DocCallout variant="nutshell">
         Les actions agentiques permettent à votre chatbot d&apos;appeler <strong>votre propre API</strong> en
-        cours de conversation pour répondre avec une donnée réelle et à jour — le statut d&apos;une
+        cours de conversation pour répondre avec une donnée réelle et à jour - le statut d&apos;une
         commande, le solde d&apos;un compte client, la disponibilité d&apos;un créneau.
       </DocCallout>
 
@@ -21,7 +21,7 @@ export function IntroSection() {
       </p>
       <p>
         Tant que le mode n&apos;est pas activé, ou qu&apos;aucune action active n&apos;est configurée, le chatbot se
-        comporte exactement comme avant — aucun changement de comportement.
+        comporte exactement comme avant - aucun changement de comportement.
       </p>
     </DocSection>
   )

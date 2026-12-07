@@ -20,7 +20,7 @@ dependencies:
 ## Démarrage
 
 `apiUrl` et `tenantId` se trouvent dans l'onglet **Intégration** de votre dashboard
-VOXO. Le `tenantId` n'est pas un secret — il est déjà public dans le `<script>` du
+VOXO. Le `tenantId` n'est pas un secret - il est déjà public dans le `<script>` du
 widget web.
 
 ```dart
@@ -36,7 +36,7 @@ final voxo = VoxoController(
 ```
 
 Un `VoxoController` porte une conversation. Gardez-le vivant tant que
-l'utilisateur peut y revenir, et appelez `dispose()` quand vous en avez fini —
+l'utilisateur peut y revenir, et appelez `dispose()` quand vous en avez fini -
 c'est ce qui ferme le WebSocket.
 
 ### Identifiant d'application (`appId`)
@@ -130,7 +130,7 @@ quelle.
 ### Langue (FR/EN)
 
 Le SDK est bilingue français/anglais. Sans rien préciser, tout s'affiche en
-français — c'est le comportement historique, inchangé pour les intégrations
+français - c'est le comportement historique, inchangé pour les intégrations
 existantes.
 
 ```dart
@@ -138,7 +138,7 @@ final voxo = VoxoController(
   config: VoxoConfig(
     apiUrl: 'https://votre-backend/api',
     tenantId: '00000000-0000-4000-8000-000000000000',
-    locale: 'en', // 'fr' | 'en' — toute autre valeur retombe sur 'fr'
+    locale: 'en', // 'fr' | 'en' - toute autre valeur retombe sur 'fr'
     options: const VoxoOptions(showLanguageSwitcher: true),
   ),
 );
@@ -151,13 +151,13 @@ final voxo = VoxoController(
 - `voxo.setLocale('en')` change la langue en cours de conversation : l'UI se
   redessine immédiatement, la locale envoyée au serveur (en-tête
   `Accept-Language` et `metadata.locale` de chaque message) suit, et le choix
-  est persisté par tenant via `shared_preferences` — il est donc restauré au
+  est persisté par tenant via `shared_preferences` - il est donc restauré au
   prochain démarrage de l'application, y compris entre deux sessions de
   conversation.
 
 Tous les textes affichés par le SDK (erreurs réseau et de validation, dates
 « Aujourd'hui »/« Hier », notation de fin, indicateur de frappe, pièces
-jointes, reprise humaine, relances d'inactivité…) passent par ce mécanisme —
+jointes, reprise humaine, relances d'inactivité…) passent par ce mécanisme -
 voir `lib/src/voxo_i18n.dart`. Le sous-ensemble partagé avec le widget web et
 le SDK React Native (évaluations, erreurs réseau, aujourd'hui/hier) est
 couvert par un test de non-régression : `test/voxo_i18n_parity_test.dart`.
@@ -235,7 +235,7 @@ VoxoChatView(
 
 Nécessaires seulement si vous laissez les pièces jointes actives.
 
-**iOS** — `ios/Runner/Info.plist` :
+**iOS** - `ios/Runner/Info.plist` :
 
 ```xml
 <key>NSPhotoLibraryUsageDescription</key>
@@ -244,7 +244,7 @@ Nécessaires seulement si vous laissez les pièces jointes actives.
 <string>Pour envoyer une photo prise sur le moment au support.</string>
 ```
 
-**Android** — rien à déclarer : le sélecteur de documents ne demande pas de
+**Android** - rien à déclarer : le sélecteur de documents ne demande pas de
 permission de stockage.
 
 ## Développement local
@@ -253,10 +253,10 @@ Un backend VOXO lancé sur votre machine est servi en HTTP simple, ce qui demand
 deux ajustements côté application :
 
 - **Émulateur Android** : `localhost` désigne l'émulateur. Utilisez `10.0.2.2`
-  pour joindre votre machine — `http://10.0.2.2:5000/api`.
+  pour joindre votre machine - `http://10.0.2.2:5000/api`.
 - **HTTP en clair** : Android le bloque depuis Android 9. Ajoutez
   `android:usesCleartextTraffic="true"` dans
-  `android/app/src/debug/AndroidManifest.xml` uniquement — jamais dans le
+  `android/app/src/debug/AndroidManifest.xml` uniquement - jamais dans le
   manifeste principal. Voir [`example/`](example/) pour le fichier complet.
 
 Le simulateur iOS partage le réseau du Mac et joint `localhost` directement.
@@ -273,7 +273,7 @@ Le simulateur iOS partage le réseau du Mac et joint `localhost` directement.
   des tailles avant tout appel réseau
 - Rate limiting client aligné sur le serveur, relances puis clôture automatique
   après inactivité
-- Messages d'erreur bilingues FR/EN — ceux du SDK via `VoxoI18n`, ceux du
+- Messages d'erreur bilingues FR/EN - ceux du SDK via `VoxoI18n`, ceux du
   backend relayés tels quels (déjà rédigés dans la locale de la requête)
 
 ## Limites imposées par le serveur
@@ -306,4 +306,4 @@ cd example && flutter run
 
 ## Licence
 
-Logiciel propriétaire, tous droits réservés — voir [`LICENSE`](LICENSE). Son usage est réservé aux clients VOXO Chat dans le cadre de leur contrat ; la publication sur un registre public est exclue.
+Logiciel propriétaire, tous droits réservés - voir [`LICENSE`](LICENSE). Son usage est réservé aux clients VOXO Chat dans le cadre de leur contrat ; la publication sur un registre public est exclue.

@@ -27,7 +27,7 @@ describe('supportThreadService', () => {
 
   /**
    * LE point de sécurité du lot. Une note interne ne doit jamais quitter le
-   * serveur vers le client — et le filtrage doit se faire DANS LA REQUÊTE, pas
+   * serveur vers le client - et le filtrage doit se faire DANS LA REQUÊTE, pas
    * à l'affichage : filtrer au rendu laisse la donnée voyager dans la réponse
    * HTTP, où n'importe qui peut la lire.
    */

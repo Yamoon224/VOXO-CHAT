@@ -12,7 +12,7 @@ const { User, TeamInvitation } = require('../models');
 const planService = require('./planService');
 const quotaService = require('./quotaService');
 
-describe('quotaService — sièges', () => {
+describe('quotaService - sièges', () => {
   const tenant = { id: 'tenant-1', subscriptionPlan: 'basic' };
 
   const seats = (members, invitations) => {
@@ -70,7 +70,7 @@ describe('quotaService — sièges', () => {
     }));
   });
 
-  test('counts only active members — a blocked one frees its seat', async () => {
+  test('counts only active members - a blocked one frees its seat', async () => {
     seats(1, 0);
 
     await quotaService.assertCanAddMember(tenant, 1);

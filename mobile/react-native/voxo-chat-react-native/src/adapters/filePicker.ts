@@ -25,7 +25,7 @@ interface DocumentPickerModule {
  * widget web avec un `<input type="file">` unique, et cela évite de demander à
  * l'utilisateur de choisir d'abord *le type* de ce qu'il veut joindre.
  *
- * Une annulation renvoie une liste vide — ce n'est pas une erreur, l'utilisateur
+ * Une annulation renvoie une liste vide - ce n'est pas une erreur, l'utilisateur
  * a simplement changé d'avis.
  */
 export function defaultFilePicker(): VoxoFilePicker {
@@ -60,8 +60,8 @@ function toPickedFile(asset: DocumentPickerAsset): VoxoPickedFile {
 
 /**
  * Le sélecteur système ignore parfois le filtre d'extensions. On écarte ici ce
- * qui n'est de toute façon pas envoyable ; la validation complète — taille
- * incluse — reste celle de la file, alignée sur `shared/file-rules.mjs`.
+ * qui n'est de toute façon pas envoyable ; la validation complète - taille
+ * incluse - reste celle de la file, alignée sur `shared/file-rules.mjs`.
  */
 function isSupported(file: VoxoPickedFile): boolean {
   const extension = file.name.toLowerCase().split('.').pop() ?? ''

@@ -96,7 +96,7 @@ export class VoxoApiClient {
   }
 
   /**
-   * `POST /widget/upload` — multipart, champ `file`. **Aucun `Content-Type`
+   * `POST /widget/upload` - multipart, champ `file`. **Aucun `Content-Type`
    * posé à la main** : React Native écrit lui-même le `boundary`. Délai élargi :
    * l'extraction du contenu se fait pendant la requête.
    */
@@ -167,7 +167,7 @@ export class VoxoApiClient {
     })
   }
 
-  /** `POST /widget/push-token` — lie le jeton à la session courante. */
+  /** `POST /widget/push-token` - lie le jeton à la session courante. */
   registerPushToken(
     sessionId: string,
     token: string,
@@ -178,13 +178,13 @@ export class VoxoApiClient {
     return this.request(this.url('/widget/push-token'), { method: 'POST', headers: this.jsonHeaders, body })
   }
 
-  /** `DELETE /widget/push-token` — oublie le jeton côté serveur. */
+  /** `DELETE /widget/push-token` - oublie le jeton côté serveur. */
   unregisterPushToken(token: string): Promise<JsonObject> {
     const body = JSON.stringify({ token })
     return this.request(this.url('/widget/push-token'), { method: 'DELETE', headers: this.jsonHeaders, body })
   }
 
-  /** `GET /widget/config` — thème, nom, message d'accueil, fonctionnalités. */
+  /** `GET /widget/config` - thème, nom, message d'accueil, fonctionnalités. */
   getConfig(): Promise<JsonObject> {
     return this.request(this.url('/widget/config'), { headers: this.tenantHeader })
   }

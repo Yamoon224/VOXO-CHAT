@@ -1,7 +1,7 @@
 #if canImport(SwiftUI)
 import SwiftUI
 
-/// Heure, statut d'envoi, pouces haut/bas — ou « Non envoyé » avec réessai.
+/// Heure, statut d'envoi, pouces haut/bas - ou « Non envoyé » avec réessai.
 struct VoxoMessageFooter: View {
     let message: VoxoMessage
     let features: VoxoFeatures

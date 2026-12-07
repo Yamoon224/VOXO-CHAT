@@ -72,7 +72,7 @@ export function HistoryScreen({ client, onBack }: HistoryScreenProps): ReactNode
               style={[styles.row, { borderBottomColor: theme.border }]}
             >
               <Text style={[styles.rowTitle, { color: theme.text }]} numberOfLines={1}>
-                {`${item.title} — ${formatDaySeparator(item.endedAt, now, locale)}`}
+                {`${item.title} - ${formatDaySeparator(item.endedAt, now, locale)}`}
               </Text>
             </Pressable>
           )}

@@ -79,7 +79,7 @@ export function DeleteAccountDialog({ onDeleted }) {
                   <SelectContent>
                     {preview.eligibleOwners.map((member) => (
                       <SelectItem key={member.id} value={member.id}>
-                        {member.firstName} {member.lastName} — {member.email}
+                        {member.firstName} {member.lastName} - {member.email}
                       </SelectItem>
                     ))}
                   </SelectContent>

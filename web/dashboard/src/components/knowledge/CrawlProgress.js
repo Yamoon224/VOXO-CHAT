@@ -93,7 +93,7 @@ export function CrawlProgress({ job }) {
                 <span className="font-medium">
                   {REASON_KEYS[failure.reason] ? t(REASON_KEYS[failure.reason]) : failure.reason}
                 </span>
-                {' — '}
+                {' - '}
                 <span className="break-all">{failure.url}</span>
               </li>
             ))}

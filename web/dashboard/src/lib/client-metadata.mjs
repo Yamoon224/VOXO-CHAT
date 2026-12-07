@@ -23,7 +23,7 @@ const CHANNELS = { web: null, telegram: 'Telegram', whatsapp: 'WhatsApp' }
 /**
  * `deviceKey` plutôt qu'un libellé : les noms de navigateur et de système sont
  * des marques et restent tels quels, mais « Ordinateur / Tablette / Mobile » se
- * traduit — le composant résout la clé contre `Conversations`.
+ * traduit - le composant résout la clé contre `Conversations`.
  */
 export function parseUserAgent(userAgent) {
   if (typeof userAgent !== 'string' || !userAgent.trim()) return { browser: null, os: null, deviceKey: null }
@@ -68,7 +68,7 @@ export function formatLanguage(metadata = {}, locale = 'fr') {
   }
 }
 
-/** Abréviations d'unités — « 1 h 05 » en français, « 1h 05 » en anglais. */
+/** Abréviations d'unités - « 1 h 05 » en français, « 1h 05 » en anglais. */
 const DURATION_UNITS = {
   fr: { s: 's', min: 'min', h: 'h', d: 'j' },
   en: { s: 's', min: 'min', h: 'h', d: 'd' },

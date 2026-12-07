@@ -15,7 +15,7 @@ class SupportNotifier {
    *
    * La permission vit dans un JSONB porté par le rôle joint : impossible de
    * filtrer en SQL sans expression brute. On charge donc les comptes actifs
-   * avec leur rôle et on filtre en mémoire — acceptable au regard du nombre
+   * avec leur rôle et on filtre en mémoire - acceptable au regard du nombre
    * d'administrateurs, à revoir si la table grossit.
    */
   async findRecipients() {

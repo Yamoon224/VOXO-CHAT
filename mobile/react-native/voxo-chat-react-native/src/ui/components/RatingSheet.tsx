@@ -31,7 +31,7 @@ export interface RatingSheetProps {
 /**
  * Feuille de fin de conversation : note de 1 à 5 et commentaire facultatif.
  *
- * On ne clôt jamais sans intention explicite — refermer sans valider laisse la
+ * On ne clôt jamais sans intention explicite - refermer sans valider laisse la
  * conversation en l'état.
  */
 export function RatingSheet({ visible, onSubmit, onCancel, locale = 'fr' }: RatingSheetProps): ReactNode {

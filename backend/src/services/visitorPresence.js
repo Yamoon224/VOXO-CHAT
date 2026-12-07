@@ -1,7 +1,7 @@
 // Sockets de VISITEUR actuellement ouverts, par conversation. Le topic d'événements est partagé avec
 // l'inbox des conseillers : on ne peut donc pas s'en servir pour savoir si l'app du visiteur est ouverte.
 // Compteur local à l'instance : avec plusieurs instances, une push peut partir alors que l'app est
-// ouverte ailleurs — doublon sans gravité, l'app hôte n'affiche pas de notification au premier plan.
+// ouverte ailleurs - doublon sans gravité, l'app hôte n'affiche pas de notification au premier plan.
 const counts = new Map();
 const key = (tenantId, sessionId) => `${tenantId}:${sessionId}`;
 

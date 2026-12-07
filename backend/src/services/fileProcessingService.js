@@ -278,7 +278,7 @@ class FileProcessingService {
     }
   }
 
-  // Traitement d'URLs — récupération + extraction d'une page unique
+  // Traitement d'URLs - récupération + extraction d'une page unique
   async processUrl(url, options = {}) {
     const { maxClientRedirects = 2 } = options;
     let fetched = await this.fetchUrl(url, options);

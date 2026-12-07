@@ -34,7 +34,7 @@ La publication sur un registre est exclue (licence propriétaire, voir `LICENSE`
 ## Démarrage
 
 `apiUrl` et `tenantId` se trouvent dans l'onglet **Intégration** de votre dashboard VOXO. Le
-`tenantId` n'est pas un secret — il est déjà public dans le `<script>` du widget web.
+`tenantId` n'est pas un secret - il est déjà public dans le `<script>` du widget web.
 
 ```swift
 import VoxoChat
@@ -53,7 +53,7 @@ le tenant sont invalides.
 
 Un `VoxoController` porte une conversation. Gardez-le vivant tant que l'utilisateur peut y
 revenir (un `@StateObject` ou un conteneur d'injection) et appelez `dispose()` quand vous en
-avez fini — c'est ce qui ferme le WebSocket. Il est isolé sur l'acteur principal.
+avez fini - c'est ce qui ferme le WebSocket. Il est isolé sur l'acteur principal.
 
 ### Langue (FR/EN)
 
@@ -67,7 +67,7 @@ en cours de conversation. La locale suit dans l'en-tête `Accept-Language` et da
 
 Le SDK envoie le *bundle identifier* de votre application (`X-App-Id` en REST, `appId` sur le WebSocket) : il le détecte
 seul. Le propriétaire du chatbot peut ainsi limiter les applications autorisées depuis son dashboard. C'est un
-garde-fou contre l'usage involontaire, **pas** une authentification — l'en-tête est déclaratif. Pour forcer une autre
+garde-fou contre l'usage involontaire, **pas** une authentification - l'en-tête est déclaratif. Pour forcer une autre
 valeur : `VoxoConfig(…, appId: "com.exemple.app")`.
 
 ### Notifications push
@@ -83,8 +83,8 @@ func application(_ app: UIApplication, didRegisterForRemoteNotificationsWithDevi
 // À la déconnexion de l'utilisateur : await voxo.unregisterPushToken()
 ```
 
-Le jeton est lié à la conversation courante et relié automatiquement à chaque nouvelle session. Sans effet — et sans
-erreur — si le propriétaire n'a pas activé les notifications mobiles. Le serveur n'envoie une notification que si
+Le jeton est lié à la conversation courante et relié automatiquement à chaque nouvelle session. Sans effet - et sans
+erreur - si le propriétaire n'a pas activé les notifications mobiles. Le serveur n'envoie une notification que si
 l'application n'a **pas** de connexion temps réel ouverte. L'app hôte reçoit la notification (`voxo.type ==
 "voxo.agent_message"`, `voxo.sessionId`) ; un toucher ouvre `VoxoChatView`, qui recharge l'historique.
 
@@ -98,7 +98,7 @@ appelez `voxo.notifyTyping(texte)` à chaque modification. Pour le désactiver c
 ### Historique des conversations
 
 `VoxoChatView` propose, dans le menu ⋮ de l'en-tête, la liste des conversations terminées (30 jours, 30 au plus) et leur
-relecture **en lecture seule** — la conversation active n'est pas modifiée. Pour une UI sur mesure :
+relecture **en lecture seule** - la conversation active n'est pas modifiée. Pour une UI sur mesure :
 `await voxo.history()` puis `try await voxo.archivedConversation(sessionId)`. Une conversation purgée côté serveur
 donne `HISTORY_UNAVAILABLE`.
 
@@ -187,7 +187,7 @@ jointes, rien d'autre n'est requis dans `Info.plist`.
 Un backend VOXO lancé sur votre machine est servi en HTTP simple. Le simulateur iOS partage le
 réseau du Mac et joint `localhost` directement, mais **App Transport Security** bloque le HTTP
 en clair : ajoutez une exception `NSAllowsLocalNetworking` (ou `NSExceptionDomains` pour
-`localhost`) dans l'`Info.plist` d'un build de **debug** uniquement — jamais en production.
+`localhost`) dans l'`Info.plist` d'un build de **debug** uniquement - jamais en production.
 
 ## Ce que le SDK fait pour vous
 
@@ -200,7 +200,7 @@ en clair : ajoutez une exception `NSAllowsLocalNetworking` (ou `NSExceptionDomai
   le WebP, c'est le repli prévu par le contrat), validation des formats et des tailles avant
   tout appel réseau
 - Rate limiting client aligné sur le serveur, relances puis clôture automatique après inactivité
-- Messages d'erreur FR/EN — ceux du SDK via `VoxoI18n`, ceux du backend relayés tels quels
+- Messages d'erreur FR/EN - ceux du SDK via `VoxoI18n`, ceux du backend relayés tels quels
 
 ## Limites imposées par le serveur
 
@@ -236,6 +236,6 @@ simulateur iOS 15+, puis lancez l'écran sur un backend de test.
 
 ## Licence
 
-Logiciel propriétaire, tous droits réservés — voir [`LICENSE`](LICENSE). Son usage est réservé
+Logiciel propriétaire, tous droits réservés - voir [`LICENSE`](LICENSE). Son usage est réservé
 aux clients VOXO Chat dans le cadre de leur contrat ; la publication sur un registre public est
 exclue.

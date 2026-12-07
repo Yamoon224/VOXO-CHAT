@@ -22,7 +22,7 @@ const ticketLimiter = rateLimit({
 });
 
 /**
- * Volontairement gardé par `authenticate` SEUL, sans `requirePermission` —
+ * Volontairement gardé par `authenticate` SEUL, sans `requirePermission` -
  * même choix que `/tenant/profile` et `/tenant/quota` : tout membre doit
  * pouvoir signaler un problème, y compris celui qui n'a accès à rien d'autre.
  * La règle « qui lit quelle demande » vit dans le service, car elle dépend de

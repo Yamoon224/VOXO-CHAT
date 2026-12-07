@@ -154,7 +154,7 @@ void main() {
     });
   });
 
-  group('aperçu de saisie — cadence', () {
+  group('aperçu de saisie - cadence', () {
     late _ManualClock clock;
     late List<String> sent;
 
@@ -228,7 +228,7 @@ void main() {
     });
   });
 
-  group('aperçu de saisie — controller', () {
+  group('aperçu de saisie - controller', () {
     late FakeBackend backend;
     late FakeWebSocketChannel channel;
     late VoxoController controller;

@@ -11,7 +11,7 @@ import { formatLimit } from '@/lib/admin-plans.mjs'
  *
  * La version précédente affichait trois tuiles dont deux ne disaient rien :
  * « Portée : Omnicanal », pur décor, et surtout « Messages/mois : Illimité »,
- * qui était FAUX — les forfaits imposent un quota mensuel, lisible sur
+ * qui était FAUX - les forfaits imposent un quota mensuel, lisible sur
  * `/tenant/quota`. Les deux tuiles restantes sont mesurées.
  */
 export function ChannelsSummary({ tenant, activeChannelsCount }) {

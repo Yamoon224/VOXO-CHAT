@@ -8,7 +8,7 @@ import 'voxo_exception.dart';
 /// Avis de l'utilisateur sur la conversation : pouce haut/bas par réponse et
 /// notation de fin.
 ///
-/// Regroupé à part du controller car c'est un sujet distinct — ce que
+/// Regroupé à part du controller car c'est un sujet distinct - ce que
 /// l'utilisateur *pense* de l'échange, et non la conduite de l'échange.
 class VoxoFeedbackService {
   VoxoFeedbackService({
@@ -31,7 +31,7 @@ class VoxoFeedbackService {
   ///
   /// L'affichage est optimiste : la valeur est posée tout de suite et revient
   /// en arrière si le serveur refuse. Un avis ne peut cibler qu'un message que
-  /// le serveur connaît — d'où [VoxoMessage.canReceiveFeedback].
+  /// le serveur connaît - d'où [VoxoMessage.canReceiveFeedback].
   Future<void> submitMessageFeedback(
     VoxoMessage message,
     VoxoFeedback value,

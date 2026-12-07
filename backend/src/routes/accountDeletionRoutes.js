@@ -1,6 +1,6 @@
 // src/routes/accountDeletionRoutes.js
 // Suppression de son propre compte, tous rôles confondus. Monté sur /api/auth :
-// l'action est utilisateur, pas tenant — `req.user.tenantId` suffit.
+// l'action est utilisateur, pas tenant - `req.user.tenantId` suffit.
 const express = require('express');
 const rateLimit = require('express-rate-limit');
 

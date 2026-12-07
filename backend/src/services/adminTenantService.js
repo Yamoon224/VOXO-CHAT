@@ -9,7 +9,7 @@ const quotaService = require('./quotaService');
  * Consultation des entreprises clientes par un administrateur de la
  * plateforme. Lecture seule : les actions vivent dans adminTenantStatusService.
  *
- * Volontairement transverse aux tenants — c'est tout l'objet du module — donc
+ * Volontairement transverse aux tenants - c'est tout l'objet du module - donc
  * aucune de ces requêtes ne porte de filtre `tenantId`. L'accès est gardé en
  * amont par `authenticateAdmin` + `requireAdminPermission('tenants', …)`.
  */
@@ -84,7 +84,7 @@ class AdminTenantService {
    * Fiche complète. Tout est agrégé depuis des services existants plutôt que
    * réécrit : la volumétrie vient du calcul déjà utilisé avant une suppression,
    * la consommation du service de quotas, et l'état des canaux passe par
-   * `sanitizeChannelStatus` — jamais les tokens bruts.
+   * `sanitizeChannelStatus` - jamais les tokens bruts.
    */
   async getTenantDetail(tenantId) {
     const tenant = await this.findTenantOrFail(tenantId);

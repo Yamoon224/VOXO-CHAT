@@ -27,8 +27,8 @@ export interface RealtimeBinderOptions {
 }
 
 /**
- * Branche les signaux extérieurs — flux temps réel, inactivité, santé du
- * service — sur l'état de la conversation.
+ * Branche les signaux extérieurs - flux temps réel, inactivité, santé du
+ * service - sur l'état de la conversation.
  *
  * Le client expose une API publique ; ce binder traduit ce qui arrive tout seul.
  * Il ne décide de rien : il applique et prévient via ses rappels.
@@ -45,7 +45,7 @@ export class VoxoRealtimeBinder {
 
   /**
    * Branche le flux temps réel, et la surveillance d'inactivité si
-   * `enableInactivity` — l'application hôte peut préférer gérer elle-même le
+   * `enableInactivity` - l'application hôte peut préférer gérer elle-même le
    * cycle de vie de la conversation.
    */
   start(reminderCount = 0, enableInactivity = true): void {

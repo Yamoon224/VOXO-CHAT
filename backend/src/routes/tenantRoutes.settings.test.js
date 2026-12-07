@@ -53,7 +53,7 @@ describe('PUT /api/tenant/settings', () => {
     expect(response.body.data).toMatchObject({ name: 'Voxo', subdomain: 'voxo' });
   });
 
-  test('accepts a bare domain — requiring the scheme was the trap', async () => {
+  test('accepts a bare domain - requiring the scheme was the trap', async () => {
     const response = await put({ domain: 'voxo.app' });
 
     expect(response.status).toBe(200);

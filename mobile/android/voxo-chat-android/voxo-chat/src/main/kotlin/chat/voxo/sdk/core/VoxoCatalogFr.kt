@@ -1,6 +1,6 @@
 package chat.voxo.sdk.core
 
-// Catalogue français — mêmes clés que le SDK Flutter (voxo_i18n.dart). Toute
+// Catalogue français - mêmes clés que le SDK Flutter (voxo_i18n.dart). Toute
 // clé ajoutée ici doit l'être dans VoxoCatalogEn : le test de parité l'impose.
 internal val VOXO_CATALOG_FR: Map<String, String> = mapOf(
     "openChat" to "Ouvrir le chat",

@@ -15,7 +15,7 @@ import { useTranslations } from 'next-intl'
  * tapée à la main.
  *
  * RÈGLE (voir `use-permissions`) : tant que `ready` est faux, l'état vient du
- * localStorage et peut être périmé — on affiche le chargement, JAMAIS la
+ * localStorage et peut être périmé - on affiche le chargement, JAMAIS la
  * branche permissive ni le refus. Refuser trop tôt ferait clignoter un message
  * d'erreur à chaque rechargement pour un membre pourtant autorisé.
  *

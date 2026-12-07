@@ -77,7 +77,7 @@ class QuotaService {
 
   /**
    * Sièges occupés : membres actifs + invitations encore valables. Compter les
-   * invitations est indispensable — sans cela, N invitations envoyées d'un coup
+   * invitations est indispensable - sans cela, N invitations envoyées d'un coup
    * franchiraient toutes la limite au moment de leur acceptation.
    */
   async getMemberUsage(tenantId, options = {}) {

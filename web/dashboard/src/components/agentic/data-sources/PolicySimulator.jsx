@@ -21,7 +21,7 @@ function ResultTable({ rows }) {
   const columns = Object.keys(rows[0])
   return <div className="max-h-64 overflow-auto rounded-lg border bg-background">
     <table className="w-full text-xs"><thead className="sticky top-0 bg-muted"><tr>{columns.map(column => <th key={column} className="px-2 py-1.5 text-left font-medium">{column}</th>)}</tr></thead>
-      <tbody>{rows.map((row, index) => <tr key={index} className="border-t">{columns.map(column => <td key={column} className="max-w-[16rem] truncate px-2 py-1.5" title={String(row[column] ?? '')}>{String(row[column] ?? '—')}</td>)}</tr>)}</tbody></table>
+      <tbody>{rows.map((row, index) => <tr key={index} className="border-t">{columns.map(column => <td key={column} className="max-w-[16rem] truncate px-2 py-1.5" title={String(row[column] ?? '')}>{String(row[column] ?? '-')}</td>)}</tr>)}</tbody></table>
   </div>
 }
 

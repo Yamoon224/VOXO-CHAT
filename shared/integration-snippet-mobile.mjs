@@ -12,7 +12,7 @@ const REPO_URL = 'https://github.com/guijo225/voxo-chat.git'
  *
  * Le même échappement convient à Dart et à JavaScript : `\` et `'` sont
  * neutralisés, `$` aussi (interpolation Dart et gabarits JS), et un saut de
- * ligne devient une espace — une URL sur deux lignes casserait l'extrait.
+ * ligne devient une espace - une URL sur deux lignes casserait l'extrait.
  */
 function escapeLiteral(value) {
   return String(value)
@@ -98,7 +98,7 @@ function escapeKotlinLiteral(value) {
 }
 
 function kotlinSnippet(apiUrl, tenantId) {
-  return `// 1. settings.gradle.kts — le SDK se consomme depuis un clone du dépôt
+  return `// 1. settings.gradle.kts - le SDK se consomme depuis un clone du dépôt
 //
 // include(":voxo-chat")
 // project(":voxo-chat").projectDir =

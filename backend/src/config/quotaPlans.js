@@ -6,7 +6,7 @@
  * Ce fichier ne garde que :
  *  - la liste des noms, qui reste alignée sur l'ENUM `Tenant.subscription_plan` ;
  *  - un jeu de limites de repli, utilisé uniquement si la ligne correspondante
- *    manque en base — auquel cas `planService` journalise un avertissement
+ *    manque en base - auquel cas `planService` journalise un avertissement
  *    plutôt que de dégrader un client payant en silence.
  *
  * Module pur : ni Sequelize, ni HTTP.

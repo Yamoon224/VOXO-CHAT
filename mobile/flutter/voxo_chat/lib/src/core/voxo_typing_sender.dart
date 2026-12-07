@@ -5,7 +5,7 @@ import 'dart:async';
 /// valeur arrive, y compris la chaîne vide qui efface l'aperçu chez le
 /// conseiller.
 ///
-/// N'envoie rien tant que `isEligible` est faux — fonction activée par le
+/// N'envoie rien tant que `isEligible` est faux - fonction activée par le
 /// propriétaire ET prise en charge humaine : c'est une donnée personnelle
 /// sensible. Une trame que le socket n'a pas pu émettre n'est pas comptée comme
 /// envoyée : elle repartira à la prochaine modification.

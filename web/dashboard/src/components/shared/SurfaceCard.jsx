@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
  * Bordure fine et pas d'ombre : le langage visuel de la maquette repose sur le
  * contraste entre la carte blanche et le fond gris, pas sur l'élévation.
  *
- * Centralisé dans un composant plutôt que recopié page par page — le style se
+ * Centralisé dans un composant plutôt que recopié page par page - le style se
  * règle ici. Née sous le nom `AdminCard`, elle a été promue en `shared/` quand
  * le tableau de bord client a rejoint le même langage : la garder sous
  * `components/admin/` tout en l'utilisant côté client aurait été un contresens

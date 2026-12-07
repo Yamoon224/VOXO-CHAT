@@ -24,7 +24,7 @@ module.exports = {
       parameters_schema: { type: Sequelize.JSONB, allowNull: false, defaultValue: {} },
       // Headers statiques avec placeholder `{{secret}}` pour le secret déchiffré à l'exécution.
       headers_template: { type: Sequelize.JSONB, allowNull: false, defaultValue: {} },
-      // Chiffré au repos (AES-256-GCM, voir utils/cryptoUtils.js) — jamais en clair en base.
+      // Chiffré au repos (AES-256-GCM, voir utils/cryptoUtils.js) - jamais en clair en base.
       auth_secret_encrypted: { type: Sequelize.TEXT, allowNull: true },
       timeout_ms: { type: Sequelize.INTEGER, allowNull: false, defaultValue: 5000 },
       is_active: { type: Sequelize.BOOLEAN, allowNull: false, defaultValue: true },

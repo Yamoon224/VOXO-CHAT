@@ -38,7 +38,7 @@ export interface VoxoChatViewProps {
  * core. Une application qui veut sa propre interface peut ignorer cet écran et
  * s'abonner directement au client.
  *
- * L'appelant reste propriétaire du client — cet écran ne le met jamais au rebut.
+ * L'appelant reste propriétaire du client - cet écran ne le met jamais au rebut.
  */
 export function VoxoChatView({ client, theme, onClose }: VoxoChatViewProps): ReactNode {
   // Lecture directe du contexte plutôt que `useVoxoClient` : passer un client
@@ -75,7 +75,7 @@ function ChatScreen({
   const [success, setSuccess] = useState<string | undefined>()
 
   // L'erreur s'efface d'elle-même au bout d'un moment. On la consomme côté
-  // client — mettre à jour un système externe est le rôle d'un effet.
+  // client - mettre à jour un système externe est le rôle d'un effet.
   useEffect(() => {
     if (snapshot.lastError === undefined) return
     const timer = setTimeout(() => client.clearError(), NOTICE_DURATION_MS)

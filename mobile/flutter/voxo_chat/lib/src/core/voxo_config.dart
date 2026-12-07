@@ -68,7 +68,7 @@ class VoxoOptions {
 
 /// Configuration d'initialisation du SDK.
 ///
-/// [apiUrl] et [tenantId] sont fournis par l'intégrateur — ils figurent dans
+/// [apiUrl] et [tenantId] sont fournis par l'intégrateur - ils figurent dans
 /// l'onglet Intégration du dashboard VOXO. Le `tenantId` n'est pas un secret :
 /// il est déjà public dans le `<script>` du widget web. Aucun autre secret ne
 /// doit transiter par une application cliente.
@@ -125,7 +125,7 @@ class VoxoConfig {
     return trimmed == null || trimmed.isEmpty ? null : trimmed;
   }
 
-  /// Normalise vers `'fr'` ou `'en'` uniquement — toute autre valeur, ou son
+  /// Normalise vers `'fr'` ou `'en'` uniquement - toute autre valeur, ou son
   /// absence, retombe sur `'fr'`. Un appelant qui ne fournit pas [locale] doit
   /// obtenir exactement le même comportement qu'avant l'introduction du
   /// bilinguisme : c'est le contrat de compatibilité du SDK, pas de

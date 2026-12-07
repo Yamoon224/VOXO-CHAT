@@ -36,7 +36,7 @@ import chat.voxo.sdk.models.VoxoMessage
 import chat.voxo.sdk.ui.LocalVoxoTheme
 import coil.compose.SubcomposeAsyncImage
 
-/** Heure, statut d'envoi, pouces haut/bas — ou « Non envoyé » avec réessai. */
+/** Heure, statut d'envoi, pouces haut/bas - ou « Non envoyé » avec réessai. */
 @Composable
 internal fun MessageFooter(
     message: VoxoMessage,

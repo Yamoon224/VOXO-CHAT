@@ -493,7 +493,7 @@ class KnowledgeController {
           tenantId: tenant.id,
           // Le titre saisi sert de préfixe : une page ne peut pas porter le titre du site entier
           title: options.titlePrefix
-            ? `${options.titlePrefix} — ${page.title}`.slice(0, 500)
+            ? `${options.titlePrefix} - ${page.title}`.slice(0, 500)
             : page.title,
           content: page.content,
           sourceType: 'url',

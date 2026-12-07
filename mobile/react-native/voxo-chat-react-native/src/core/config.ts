@@ -85,7 +85,7 @@ export interface VoxoConfigInput {
   user?: VoxoUser
   options?: VoxoOptions
   /**
-   * Remplace les capacités natives par défaut — stockage, sélecteur de
+   * Remplace les capacités natives par défaut - stockage, sélecteur de
    * fichiers, compression, ouverture de liens. C'est ce qui permet à une
    * application Expo d'apporter les siennes, et aux tests de n'en charger
    * aucune.
@@ -124,7 +124,7 @@ export interface VoxoConfig {
 /**
  * Valide et normalise la configuration d'initialisation.
  *
- * `apiUrl` et `tenantId` sont fournis par l'intégrateur — ils figurent dans
+ * `apiUrl` et `tenantId` sont fournis par l'intégrateur - ils figurent dans
  * l'onglet Intégration du dashboard VOXO. Le `tenantId` n'est pas un secret : il
  * est déjà public dans le `<script>` du widget web. Aucun autre secret ne doit
  * transiter par une application cliente.

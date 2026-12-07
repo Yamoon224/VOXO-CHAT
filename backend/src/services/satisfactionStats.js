@@ -28,7 +28,7 @@ const MIN_SAMPLE_SIZE = 5;
  *
  * Filtrer sur la valeur extraite plutôt que sur la présence de la clé écarte
  * d'un coup le JSON `null`, l'objet sans clé `sentiment` et tout libellé
- * inattendu — ce que ni `IS NOT NULL` ni l'opérateur `?` ne font.
+ * inattendu - ce que ni `IS NOT NULL` ni l'opérateur `?` ne font.
  */
 const SENTIMENT_FILTER = `metadata->'feedbackSentiment'->>'sentiment' IN ('positive','neutral','negative')`;
 

@@ -134,7 +134,7 @@ function findUngrantableLevel(role, overrides) {
 
 /**
  * Niveau effectif par ressource. Le plafonnement est silencieux ici : c'est le
- * filet du cas réel — un membre passé admin → user conserve une surcharge
+ * filet du cas réel - un membre passé admin → user conserve une surcharge
  * `company: write` devenue illégitime, qui retombe d'elle-même à « read ».
  * Le refus explicite, lui, se fait à l'écriture (voir findUngrantableLevel).
  */

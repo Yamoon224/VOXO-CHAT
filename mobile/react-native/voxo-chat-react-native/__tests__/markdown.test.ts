@@ -17,7 +17,7 @@ function find(nodes: VoxoInlineNode[], kind: VoxoInlineNode['kind']): VoxoInline
 
 // Ces cas reprennent `markdownCases` de shared/markdown-corpus.mjs : même
 // corpus que le widget web, pour que la même réponse s'affiche pareil.
-describe('corpus partagé — fragments en ligne', () => {
+describe('corpus partagé - fragments en ligne', () => {
   it('**gras**', () => {
     const node = find(parseInline('**gras**'), 'strong')
     expect(node).toBeDefined()
@@ -46,7 +46,7 @@ describe('corpus partagé — fragments en ligne', () => {
   })
 })
 
-describe('corpus partagé — blocs', () => {
+describe('corpus partagé - blocs', () => {
   it('```js … ``` produit un bloc de code au contenu brut', () => {
     const blocks = parseBlocks('```js\nconst a = 1 < 2;\n```')
     expect(blocks).toHaveLength(1)
@@ -93,7 +93,7 @@ describe('corpus partagé — blocs', () => {
 })
 
 // Reprend `xssCases` de shared/markdown-corpus.mjs.
-describe('corpus partagé — injections', () => {
+describe('corpus partagé - injections', () => {
   it('les schémas dangereux sont refusés, quelle que soit la casse', () => {
     for (const url of [
       'javascript:alert(1)',

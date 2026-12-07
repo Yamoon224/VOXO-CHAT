@@ -10,7 +10,7 @@ const sdkRoot = path.resolve(__dirname, '..');
  * - `watchFolders` pour que Metro suive les sources du SDK et recharge à chaud ;
  * - `extraNodeModules` pour que `react` et `react-native` soient résolus depuis
  *   l'exemple. Sans cela, le SDK résoudrait sa propre copie de développement et
- *   deux React coexisteraient dans le bundle — un cas qui casse les hooks de
+ *   deux React coexisteraient dans le bundle - un cas qui casse les hooks de
  *   façon très déroutante.
  *
  * @type {import('@react-native/metro-config').MetroConfig}

@@ -25,7 +25,7 @@ export function useVoxoClient(): VoxoClient {
  *
  * `useSyncExternalStore` est exactement l'outil pour ça : le client expose déjà
  * `subscribe` et `getSnapshot`, et remplace son instantané plutôt que de le
- * muter — c'est le changement de référence qui déclenche le rendu.
+ * muter - c'est le changement de référence qui déclenche le rendu.
  *
  * Le même instantané est renvoyé côté serveur : le SDK n'est pas rendu hors
  * appareil, mais cela évite un avertissement si l'application partage du code.

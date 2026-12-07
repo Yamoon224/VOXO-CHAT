@@ -8,7 +8,7 @@ import kotlinx.coroutines.launch
 /**
  * Aperçu de saisie : limite la cadence des trames `typing` (une toutes les 200 ms au plus, le serveur
  * ignore le reste) et garantit que la **dernière** valeur arrive, y compris la chaîne vide qui efface
- * l'aperçu chez le conseiller. N'envoie rien tant que [isEligible] est faux — fonction activée par le
+ * l'aperçu chez le conseiller. N'envoie rien tant que [isEligible] est faux - fonction activée par le
  * propriétaire ET prise en charge humaine : c'est une donnée personnelle sensible.
  */
 internal class VoxoTypingSender(

@@ -31,14 +31,14 @@ export function PlanUsageCard({ quota, fallbackPlan }) {
     <SurfaceCard>
       <CardHeader className="flex-row items-center justify-between space-y-0">
         <CardTitle className="text-base">
-          Forfait {quota?.planLabel || fallbackPlan || '—'}
+          Forfait {quota?.planLabel || fallbackPlan || '-'}
         </CardTitle>
-        <Badge variant="secondary">{quota?.planLabel || '—'}</Badge>
+        <Badge variant="secondary">{quota?.planLabel || '-'}</Badge>
       </CardHeader>
 
       <CardContent className="space-y-3">
         <p className="text-sm text-muted-foreground">
-          {quota ? `${formatLimit(quota.messages.limit, 'messages')}/mois` : '—'}
+          {quota ? `${formatLimit(quota.messages.limit, 'messages')}/mois` : '-'}
         </p>
 
         <Progress value={percent} className="h-1.5" />
@@ -47,7 +47,7 @@ export function PlanUsageCard({ quota, fallbackPlan }) {
           <span>
             {quota
               ? `${quota.messages.used}/${quota.messages.unlimited ? '∞' : quota.messages.limit} messages ce mois`
-              : '—'}
+              : '-'}
           </span>
           {quota && !quota.messagesDaily.unlimited && (
             <span>{quota.messagesDaily.used}/{quota.messagesDaily.limit} aujourd’hui</span>

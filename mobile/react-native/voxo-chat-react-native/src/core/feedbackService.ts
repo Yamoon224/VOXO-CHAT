@@ -18,7 +18,7 @@ export interface FeedbackServiceOptions {
  * Avis de l'utilisateur sur la conversation : pouce haut/bas par réponse et
  * notation de fin.
  *
- * Regroupé à part du client car c'est un sujet distinct — ce que l'utilisateur
+ * Regroupé à part du client car c'est un sujet distinct - ce que l'utilisateur
  * *pense* de l'échange, et non la conduite de l'échange.
  */
 export class VoxoFeedbackService {

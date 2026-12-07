@@ -27,7 +27,7 @@ export function formatDate(value, locale = 'fr') {
   return new Intl.DateTimeFormat(intlLocale(locale), { year: 'numeric', month: 'long', day: 'numeric' }).format(date)
 }
 
-/** « 20/08/2026 » / « 8/20/2026 » — format court des tableaux. */
+/** « 20/08/2026 » / « 8/20/2026 » - format court des tableaux. */
 export function formatDateShort(value, locale = 'fr') {
   const date = toDate(value)
   if (!date) return ''
@@ -78,7 +78,7 @@ export function formatCurrency(value, currency = 'EUR', locale = 'fr', options) 
 }
 
 /**
- * Ancienneté relative — renvoie une clé de traduction et ses valeurs plutôt
+ * Ancienneté relative - renvoie une clé de traduction et ses valeurs plutôt
  * qu'un libellé, le module ne connaissant pas le catalogue. Au-delà d'une
  * semaine, bascule sur la date absolue (`key: 'date'`).
  */

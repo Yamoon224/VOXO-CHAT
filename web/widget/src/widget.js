@@ -748,7 +748,7 @@ export class ChatBotWidget {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'vx-history-item';
-      button.textContent = `${item.title} — ${new Date(item.endedAt).toLocaleDateString(this.config.locale)}`;
+      button.textContent = `${item.title} - ${new Date(item.endedAt).toLocaleDateString(this.config.locale)}`;
       button.addEventListener('click', () => this.openHistoryConversation(item.sessionId));
       this.messagesContainer.appendChild(button);
     });

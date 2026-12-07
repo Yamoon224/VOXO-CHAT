@@ -58,8 +58,8 @@ const crawlLimiter = rateLimit({
 /**
  * Tout upload est limité, quel que soit son format.
  * L'ancienne version choisissait son limiteur d'après l'en-tête x-file-type,
- * fourni par le client : il suffisait de l'omettre — ce que faisait le
- * frontend — pour n'être limité par rien du tout.
+ * fourni par le client : il suffisait de l'omettre - ce que faisait le
+ * frontend - pour n'être limité par rien du tout.
  */
 const uploadLimiter = rateLimit({
   windowMs: 10 * 60 * 1000, // 10 minutes

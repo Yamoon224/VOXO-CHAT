@@ -67,7 +67,7 @@ abstract final class VoxoTexts {
       VoxoI18n.text(locale, 'inactivityClosing');
 
   /// Repli constant (français) utilisé comme valeur par défaut de
-  /// [VoxoChatbotConfig.welcomeMessage] — un paramètre par défaut doit être
+  /// [VoxoChatbotConfig.welcomeMessage] - un paramètre par défaut doit être
   /// une constante de compilation, donc sans locale. Les points d'entrée qui
   /// connaissent la locale (`VoxoChatbotConfig.fromJson`,
   /// `VoxoConversationSync.loadConfig`) résolvent plutôt via

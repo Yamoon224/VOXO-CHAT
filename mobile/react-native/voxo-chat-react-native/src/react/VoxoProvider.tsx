@@ -36,7 +36,7 @@ export function VoxoProvider(props: VoxoProviderProps): ReactNode {
 
   // Initialisation paresseuse : le client n'est construit qu'une fois, au
   // premier rendu, et volontairement insensible aux changements de props
-  // ensuite — changer de tenant en cours de route n'aurait pas de sens.
+  // ensuite - changer de tenant en cours de route n'aurait pas de sens.
   const [ownedClient] = useState<VoxoClient | null>(() =>
     externalClient ? null : new VoxoClient(props as VoxoClientInput),
   )

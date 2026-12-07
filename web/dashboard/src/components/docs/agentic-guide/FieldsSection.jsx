@@ -25,19 +25,19 @@ export function FieldsSection() {
         <p>
           Identifiant technique de l&apos;action (ex. <code>check_order_status</code>). Il doit être unique
           dans votre compte et stable dans le temps : c&apos;est ce nom que le modèle utilise en interne pour
-          désigner l&apos;action — le changer revient à en créer une nouvelle à ses yeux.
+          désigner l&apos;action - le changer revient à en créer une nouvelle à ses yeux.
         </p>
       </div>
 
       <div>
-        <h3 className="font-semibold text-gray-900">Description — le champ le plus important</h3>
+        <h3 className="font-semibold text-gray-900">Description - le champ le plus important</h3>
         <p>
           C&apos;est le <strong>seul texte qui indique au chatbot quand utiliser cette action</strong>. Une
           description vague donnera un chatbot qui ne l&apos;utilise jamais, ou qui l&apos;utilise à tort.
         </p>
         <DocCallout variant="nutshell" title="Bonnes pratiques">
           Commencez par un verbe d&apos;action et dites précisément ce que l&apos;action retourne. Si vous avez
-          plusieurs actions proches, rendez leurs descriptions clairement distinctes — le modèle choisit
+          plusieurs actions proches, rendez leurs descriptions clairement distinctes - le modèle choisit
           l&apos;action à partir du texte seul, jamais de ce que fait vraiment votre code.
         </DocCallout>
       </div>
@@ -56,7 +56,7 @@ export function FieldsSection() {
         <DocCallout variant="warning" title="URL publique uniquement">
           L&apos;URL doit être joignable publiquement sur internet. Toute adresse interne ou privée
           (<code>localhost</code>, un réseau local, une adresse de métadonnées cloud) est automatiquement
-          refusée, y compris derrière un nom de domaine — c&apos;est une protection de sécurité.
+          refusée, y compris derrière un nom de domaine - c&apos;est une protection de sécurité.
         </DocCallout>
       </div>
 
@@ -82,7 +82,7 @@ export function FieldsSection() {
         <DocCodeBlock code={HEADERS_EXAMPLE} label="En-têtes" language="json" />
         <p>
           Renseignez ensuite la valeur réelle dans le champ secret. Une fois enregistré, il n&apos;est{' '}
-          <strong>jamais réaffiché</strong> — le laisser vide en modifiant l&apos;action conserve le secret déjà
+          <strong>jamais réaffiché</strong> - le laisser vide en modifiant l&apos;action conserve le secret déjà
           enregistré, y saisir une nouvelle valeur le remplace.
         </p>
         <DocCallout variant="nutshell" title="Recommandation">

@@ -1,7 +1,7 @@
 /**
  * Store observable minimal.
  *
- * En Flutter, `VoxoController` étend `ChangeNotifier` — l'observabilité vient du
+ * En Flutter, `VoxoController` étend `ChangeNotifier` - l'observabilité vient du
  * framework. Ici on ne peut pas s'appuyer sur React sans le faire entrer dans le
  * core, ce que `MOBILE.md` interdit. Ce store fournit donc le strict nécessaire,
  * dans la forme qu'attend `useSyncExternalStore` : `subscribe` + `getSnapshot`.

@@ -46,7 +46,7 @@ const makeRefreshToken = () => jwt.sign(
   config.jwt.secret
 );
 
-describe('authController — vérification email', () => {
+describe('authController - vérification email', () => {
   let app;
 
   beforeEach(() => {

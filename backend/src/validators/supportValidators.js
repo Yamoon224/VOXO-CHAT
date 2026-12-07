@@ -10,7 +10,7 @@ const messageContent = Joi.string().trim().min(1).max(5000).required().messages(
 });
 
 // Clé d'idempotence fournie par le client : un renvoi après échec réseau ne
-// doit pas dupliquer le message. Facultative — le serveur en génère une sinon.
+// doit pas dupliquer le message. Facultative - le serveur en génère une sinon.
 const clientMessageId = Joi.string().uuid().messages({
   'string.uuid': joiMessage('JOI_MESSAGE_ID_INVALID'),
 });

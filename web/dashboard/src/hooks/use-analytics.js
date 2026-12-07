@@ -10,7 +10,7 @@ export { STATS_PERIODS }
 /**
  * Statistiques du tableau de bord, sur une fenêtre choisie.
  *
- * La période pilote TOUT ce que la page affiche — tuiles comprises, et pas
+ * La période pilote TOUT ce que la page affiche - tuiles comprises, et pas
  * seulement le graphique : le backend borne désormais ses totaux sur la même
  * fenêtre. Un en-tête annonçant « 7 derniers jours » au-dessus de tuiles
  * cumulées depuis la création du compte aurait été trompeur.

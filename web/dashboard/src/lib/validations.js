@@ -52,7 +52,7 @@ export const subdomainSchema = z
   )
 
 // Site web de l'entreprise. Accepte le domaine nu (voxo.app) comme l'URL
-// complète — exiger le protocole était un piège — et normalise avant envoi.
+// complète - exiger le protocole était un piège - et normalise avant envoi.
 export const companyDomainSchema = z
   .string()
   .trim()

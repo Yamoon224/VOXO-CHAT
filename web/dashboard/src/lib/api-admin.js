@@ -1,4 +1,4 @@
-// frontend/src/lib/api-admin.js — Client axios de la plateforme d'administration
+// frontend/src/lib/api-admin.js - Client axios de la plateforme d'administration
 //
 // Instance SÉPARÉE de `lib/api.js`, volontairement : le client tenant attache
 // systématiquement `X-Tenant-ID`, qui n'a aucun sens pour des routes

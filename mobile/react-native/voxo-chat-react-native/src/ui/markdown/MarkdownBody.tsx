@@ -19,7 +19,7 @@ export interface MarkdownBodyProps {
 /**
  * Affiche le contenu d'un message.
  *
- * En Markdown, seul le sous-ensemble du widget web est reconnu — gras, italique,
+ * En Markdown, seul le sous-ensemble du widget web est reconnu - gras, italique,
  * code, liens, listes, blocs de code. En mode texte, seules les URL sont rendues
  * cliquables, comme `renderPlainText` côté web.
  *

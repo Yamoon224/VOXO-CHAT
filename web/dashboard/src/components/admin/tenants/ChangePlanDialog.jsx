@@ -18,7 +18,7 @@ import { describePlan, formatPrice } from '@/lib/admin-plans.mjs'
 const toDateInput = (value) => (value ? new Date(value).toISOString().slice(0, 10) : '')
 
 /**
- * Changement de forfait — le levier de restriction réellement appliqué : les
+ * Changement de forfait - le levier de restriction réellement appliqué : les
  * limites de messages, de documents et de sièges en découlent immédiatement.
  *
  * Les forfaits proposés viennent de l'API : plus aucune liste ni limite en dur.
@@ -73,7 +73,7 @@ export function ChangePlanDialog({ tenant, plans, loading, onConfirm, trigger = 
                 <SelectContent>
                   {plans.map((item) => (
                     <SelectItem key={item.name} value={item.name}>
-                      {item.label} — {formatPrice(item.priceAmount, item.priceCurrency, locale)}
+                      {item.label} - {formatPrice(item.priceAmount, item.priceCurrency, locale)}
                     </SelectItem>
                   ))}
                 </SelectContent>

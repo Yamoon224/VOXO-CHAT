@@ -54,7 +54,7 @@ const AgentAction = sequelize.define('AgentAction', {
     defaultValue: {},
     field: 'headers_template',
   },
-  // Chiffré (AES-256-GCM) par `cryptoUtils` avant écriture — jamais assigné en clair.
+  // Chiffré (AES-256-GCM) par `cryptoUtils` avant écriture - jamais assigné en clair.
   authSecretEncrypted: {
     type: DataTypes.TEXT,
     allowNull: true,

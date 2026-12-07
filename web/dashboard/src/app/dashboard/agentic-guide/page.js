@@ -34,7 +34,7 @@ export default function AgenticGuidePage() {
     <RouteGuard resource="agentic">
       <div className="space-y-6">
         <PageHeader
-          title="Actions agentiques — guide de configuration"
+          title="Actions agentiques - guide de configuration"
           description="Comment permettre à votre chatbot d'appeler votre propre API pendant une conversation."
         />
 

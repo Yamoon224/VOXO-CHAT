@@ -7,7 +7,7 @@ import { RESOURCES } from '@/lib/permissions.mjs'
 // Une lettre par niveau : la colonne reste lisible sans élargir le tableau.
 // Le marqueur reste volontairement non traduit (première lettre du terme FR) :
 // c'est un pictogramme compact, pas un mot lu.
-const LEVEL_MARKS = { write: 'W', read: 'R', none: '—' }
+const LEVEL_MARKS = { write: 'W', read: 'R', none: '-' }
 const LEVEL_VARIANTS = { write: 'default', read: 'secondary', none: 'outline' }
 
 /** Résumé des accès effectifs d'un membre ou d'une invitation. */

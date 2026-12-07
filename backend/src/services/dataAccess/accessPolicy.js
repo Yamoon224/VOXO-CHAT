@@ -1,4 +1,4 @@
-// RBAC des connecteurs de données — fonctions pures, refus par défaut.
+// RBAC des connecteurs de données - fonctions pures, refus par défaut.
 //
 // accessPolicy = { resources: { <resource>: { roles: { <role>: {
 //   columns: '*' | ['col', ...],        // colonnes lisibles ET filtrables

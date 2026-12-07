@@ -142,7 +142,7 @@ export function CompanyTab({
                   !quota.messagesDaily.unlimited && t('dailyMessages', { count: quota.messagesDaily.limit }),
                   t('documents', { count: quota.documents.limit }),
                   !quota.members.unlimited && t('members', { count: quota.members.limit }),
-                ].filter(Boolean).join(' · ') : '—'}
+                ].filter(Boolean).join(' · ') : '-'}
               </p>
             </div>
             {tenant?.subscriptionPlan !== 'enterprise' && (

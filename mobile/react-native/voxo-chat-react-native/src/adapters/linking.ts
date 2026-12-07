@@ -9,8 +9,8 @@ interface ReactNativeLinking {
  * Ouverture de liens via le `Linking` de React Native.
  *
  * L'URL a déjà traversé le filtrage de schémas avant d'arriver ici ; cet
- * adaptateur ne fait qu'appeler le système. Un refus n'est pas exceptionnel —
- * lien mort, application absente — d'où un booléen plutôt qu'une exception.
+ * adaptateur ne fait qu'appeler le système. Un refus n'est pas exceptionnel -
+ * lien mort, application absente - d'où un booléen plutôt qu'une exception.
  */
 export function defaultLinking(): VoxoLinking {
   return {

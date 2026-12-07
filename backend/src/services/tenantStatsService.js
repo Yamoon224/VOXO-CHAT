@@ -7,7 +7,7 @@ const satisfaction = require('./satisfactionStats');
  * Miroir de `platformStatsService`, avec la propriété inverse : là où le
  * service plateforme est volontairement transverse et ne porte aucun filtre
  * `tenantId`, ICI CHAQUE REQUÊTE DOIT EN PORTER UN. Une requête qui l'oublie
- * ne renvoie pas une erreur — elle renvoie les chiffres de tous les clients au
+ * ne renvoie pas une erreur - elle renvoie les chiffres de tous les clients au
  * client qui regarde. Les tests verrouillent ce filtre requête par requête.
  *
  * La jointure sur `Tenant` du service plateforme est inutile ici : le filtre
@@ -108,7 +108,7 @@ class TenantStatsService {
    * noire excluant `internal_note` laisserait passer tout rôle ajouté plus tard
    * et fausserait le chiffre en silence.
    *
-   * `null` quand aucune paire exploitable n'existe — l'interface affiche « — »,
+   * `null` quand aucune paire exploitable n'existe - l'interface affiche « - »,
    * jamais « 0 s ».
    */
   async getResponseTime({ tenantId, from, to }) {

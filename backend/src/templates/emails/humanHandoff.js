@@ -19,10 +19,10 @@ module.exports = (data, locale = 'fr') => {
       + `Reason: ${reason}\n`
       + `Customer: ${data.customerName || 'Anonymous'}\n`
       + `Channel: ${data.channel}\n`
-      + `Last message: ${data.lastMessage || '—'}\n`
+      + `Last message: ${data.lastMessage || '-'}\n`
       + `Open: ${data.conversationUrl}`;
     return {
-      subject: `Human handoff required — ${reason}`,
+      subject: `Human handoff required - ${reason}`,
       text,
       html: renderLayout({
         title: 'Human handoff required',
@@ -33,9 +33,9 @@ module.exports = (data, locale = 'fr') => {
   }
 
   const reason = REASON_LABELS_FR[data.reason] || 'reprise humaine';
-  const text = `Une reprise humaine est requise pour ${data.tenantName}.\nMotif : ${reason}\nClient : ${data.customerName || 'Anonyme'}\nCanal : ${data.channel}\nDernier message : ${data.lastMessage || '—'}\nOuvrir : ${data.conversationUrl}`;
+  const text = `Une reprise humaine est requise pour ${data.tenantName}.\nMotif : ${reason}\nClient : ${data.customerName || 'Anonyme'}\nCanal : ${data.channel}\nDernier message : ${data.lastMessage || '-'}\nOuvrir : ${data.conversationUrl}`;
   return {
-    subject: `Reprise humaine requise — ${reason}`,
+    subject: `Reprise humaine requise - ${reason}`,
     text,
     html: renderLayout({
       title: 'Reprise humaine requise',

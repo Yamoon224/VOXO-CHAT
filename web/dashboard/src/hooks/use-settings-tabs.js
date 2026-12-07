@@ -13,7 +13,7 @@ import { usePermissions } from '@/hooks/use-permissions'
  * Équipe, Facturation et Canaux ont quitté les réglages pour devenir des pages
  * à part entière : leurs droits sont décrits par `NAV_ITEMS` et appliqués par
  * `RouteGuard`. Aucun onglet restant n'étant gouverné par le rôle, le filtre
- * correspondant a disparu d'ici — le décrire à deux endroits laisserait les
+ * correspondant a disparu d'ici - le décrire à deux endroits laisserait les
  * deux diverger.
  */
 const TABS = [

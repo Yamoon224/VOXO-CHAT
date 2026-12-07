@@ -89,7 +89,7 @@ export default function AdminStatsPage() {
           format="currency"
           icon={TrendingUp}
           color="green"
-          hint="Estimation — entreprises actives uniquement"
+          hint="Estimation - entreprises actives uniquement"
         />
       </div>
 

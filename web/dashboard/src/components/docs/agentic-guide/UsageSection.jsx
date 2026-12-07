@@ -25,7 +25,7 @@ export function UsageSection() {
 
       <DocCallout variant="nutshell" title="Signal à surveiller">
         Un nombre élevé de &laquo; tours limités &raquo; indique qu&apos;il faut simplifier vos actions (réponses
-        plus courtes côté API, descriptions plus précises) — ce n&apos;est pas un dysfonctionnement.
+        plus courtes côté API, descriptions plus précises) - ce n&apos;est pas un dysfonctionnement.
       </DocCallout>
     </DocSection>
   )

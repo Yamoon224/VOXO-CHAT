@@ -33,7 +33,7 @@ VoxoFeedback? feedbackFromApi(Object? value) => switch (value) {
 /// Un message du fil de conversation.
 ///
 /// [id] est l'identifiant **local**, un UUID v4 qui sert aussi de
-/// `clientMessageId` — c'est lui qui porte l'idempotence côté serveur. [serverId]
+/// `clientMessageId` - c'est lui qui porte l'idempotence côté serveur. [serverId]
 /// est l'identifiant attribué par le backend ; il n'existe qu'une fois le
 /// message accepté, et c'est le seul utilisable pour le feedback.
 class VoxoMessage {

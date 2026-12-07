@@ -69,7 +69,7 @@ class VoxoApiClient {
     ),
   );
 
-  /// `POST /widget/upload` — multipart, un seul fichier, champ `file`.
+  /// `POST /widget/upload` - multipart, un seul fichier, champ `file`.
   ///
   /// Aucun `Content-Type` n'est posé à la main : `http` doit écrire lui-même le
   /// `boundary`. Le délai est plus large que les 30 s habituelles, l'extraction
@@ -172,11 +172,11 @@ class VoxoApiClient {
     ),
   );
 
-  /// `GET /widget/config` — thème, nom, message d'accueil, fonctionnalités.
+  /// `GET /widget/config` - thème, nom, message d'accueil, fonctionnalités.
   Future<Map<String, dynamic>> getConfig() =>
       _send(() => _http.get(_uri('/widget/config'), headers: _tenantHeader));
 
-  /// `GET /widget/quick-replies` — suggestions de démarrage.
+  /// `GET /widget/quick-replies` - suggestions de démarrage.
   Future<Map<String, dynamic>> getQuickReplies({
     String category = 'greeting',
   }) => _send(

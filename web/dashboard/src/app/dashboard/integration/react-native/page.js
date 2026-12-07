@@ -32,7 +32,7 @@ export default function ReactNativeIntegrationPage() {
         <CardHeader>
           <CardTitle className="text-base">Ce que le mobile change</CardTitle>
           <CardDescription>
-            Votre assistant embarqué nativement dans iOS et Android — avec la reprise par un
+            Votre assistant embarqué nativement dans iOS et Android - avec la reprise par un
             conseiller, les pièces jointes et la notation.
           </CardDescription>
         </CardHeader>
@@ -82,7 +82,7 @@ export default function ReactNativeIntegrationPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <DocCodeBlock code={snippet} label="React Native — mise en route" language="tsx" />
+          <DocCodeBlock code={snippet} label="React Native - mise en route" language="tsx" />
 
           <div className="space-y-1 text-sm">
             <h3 className="font-semibold">Un point à ne pas manquer</h3>
@@ -98,7 +98,7 @@ export default function ReactNativeIntegrationPage() {
             <h3 className="font-semibold">Autorisations à prévoir</h3>
             <p className="text-muted-foreground">
               Seulement si vous laissez les pièces jointes actives. Sur iOS, deux descriptions
-              d&apos;usage sont à ajouter dans <code>Info.plist</code> —{' '}
+              d&apos;usage sont à ajouter dans <code>Info.plist</code> -{' '}
               <code>NSPhotoLibraryUsageDescription</code> et <code>NSCameraUsageDescription</code>.
               Sur Android, rien à déclarer.
             </p>
@@ -117,7 +117,7 @@ export default function ReactNativeIntegrationPage() {
             <a className="underline" href={REPO_README} target="_blank" rel="noopener noreferrer">
               Référence complète du SDK React Native
             </a>{' '}
-            — API, thème, interface sur mesure, adaptateurs Expo, tests.
+            - API, thème, interface sur mesure, adaptateurs Expo, tests.
           </p>
         </CardContent>
       </SurfaceCard>

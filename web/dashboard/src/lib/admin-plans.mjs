@@ -1,5 +1,5 @@
 /**
- * Formatage des forfaits — AUCUNE limite en dur ici.
+ * Formatage des forfaits - AUCUNE limite en dur ici.
  *
  * Les limites et les libellés viennent désormais de l'API (`GET /admin/plans`
  * côté administration, `GET /tenant/quota` côté client). Le miroir qui vivait

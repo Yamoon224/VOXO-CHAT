@@ -18,7 +18,7 @@ export function clientMessageIdOf(request: RecordedRequest): string | undefined 
 
 /**
  * Adaptateurs de test : aucun module natif n'est chargé. C'est ce que permet
- * l'architecture — le core ne connaît que ces interfaces.
+ * l'architecture - le core ne connaît que ces interfaces.
  */
 export function testAdapters(overrides: Partial<VoxoAdapters> = {}): Partial<VoxoAdapters> {
   return {

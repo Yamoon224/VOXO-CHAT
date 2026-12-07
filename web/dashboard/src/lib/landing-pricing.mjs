@@ -3,7 +3,7 @@
  *
  * Contenu volontairement statique : la racine `/` ne doit dépendre d'aucun appel
  * backend (le healthcheck Docker la sonde). Les limites réellement appliquées
- * vivent en base (table `plans`) et sont éditables depuis l'administration —
+ * vivent en base (table `plans`) et sont éditables depuis l'administration -
  * cette grille est une vitrine, pas la source de vérité.
  *
  * Les identifiants `id` sont alignés sur l'ENUM `Tenant.subscription_plan`

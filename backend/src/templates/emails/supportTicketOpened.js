@@ -12,7 +12,7 @@ function supportTicketOpened(
   locale = 'fr'
 ) {
   if (locale === 'en') {
-    const title = `New support request — ${tenantName}`;
+    const title = `New support request - ${tenantName}`;
     const priorityLabel = PRIORITY_LABELS_EN[priority] || priority;
 
     const body = `<p>Hello ${escapeHtml(firstName)},</p>`
@@ -31,7 +31,7 @@ function supportTicketOpened(
     return { subject: title, html: renderLayout({ title, body, locale }), text };
   }
 
-  const title = `Nouvelle demande de support — ${tenantName}`;
+  const title = `Nouvelle demande de support - ${tenantName}`;
   const priorityLabel = PRIORITY_LABELS_FR[priority] || priority;
 
   const body = `<p>Bonjour ${escapeHtml(firstName)},</p>`

@@ -16,7 +16,7 @@ describe('catalogPartialCandidateService', () => {
     const [product] = service.prepareCandidates([{
       title: null, priceAmount: 84900, priceCurrency: 'XOF', pageNumber: 3,
     }]);
-    expect(product.title).toBe('Produit à vérifier — page 3 — n°1');
+    expect(product.title).toBe('Produit à vérifier - page 3 - n°1');
     expect(product).toMatchObject({ provisionalTitle: true, reviewRequired: true });
   });
 

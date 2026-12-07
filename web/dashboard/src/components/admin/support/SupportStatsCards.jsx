@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl'
 import { Clock3, TicketCheck, TicketPlus, UserRoundX } from 'lucide-react'
 import { StatCard } from '@/components/shared/StatCard'
 
-const minutes = value => value == null ? '—' : `${Math.round(value / 60)} min`
+const minutes = value => value == null ? '-' : `${Math.round(value / 60)} min`
 
 export function SupportStatsCards({ stats }) {
   const t = useTranslations('AdminSupport')

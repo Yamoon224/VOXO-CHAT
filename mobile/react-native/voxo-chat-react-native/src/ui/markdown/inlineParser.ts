@@ -89,7 +89,7 @@ function wrappedBy(token: string, marker: string): boolean {
   )
 }
 
-/** Texte brut d'un arbre de fragments — pratique pour les tests et l'accessibilité. */
+/** Texte brut d'un arbre de fragments - pratique pour les tests et l'accessibilité. */
 export function flattenInline(nodes: VoxoInlineNode[]): string {
   return nodes
     .map((node) => {

@@ -41,7 +41,7 @@ export function AdminTenantsTable({
                 {!tenant.isActive && <Badge variant="destructive" className="text-xs">{t('blockedOne')}</Badge>}
               </div>
               <p className="truncate text-sm text-muted-foreground">
-                {tenant.subdomain || tenant.domain || '—'}
+                {tenant.subdomain || tenant.domain || '-'}
               </p>
             </div>
           </div>

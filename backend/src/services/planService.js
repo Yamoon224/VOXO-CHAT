@@ -11,7 +11,7 @@ const { logChannelEvent } = require('../utils/channelLogger');
  *
  * Limite assumée : le cache est par processus. Avec plusieurs instances
  * backend, une édition de forfait met jusqu'à `CACHE_TTL_MS` à se propager aux
- * autres instances — l'invalidation explicite ne touche que celle qui écrit.
+ * autres instances - l'invalidation explicite ne touche que celle qui écrit.
  */
 const CACHE_TTL_MS = 60 * 1000;
 
@@ -44,7 +44,7 @@ class PlanService {
 
   /**
    * Forfait complet. Si la ligne manque en base, on retombe sur les valeurs de
-   * repli — mais en le journalisant : un forfait absent dégraderait sinon un
+   * repli - mais en le journalisant : un forfait absent dégraderait sinon un
    * client payant en silence.
    */
   async getPlan(planName) {
@@ -85,7 +85,7 @@ class PlanService {
     return { ...plan.features };
   }
 
-  /** Vue publique, triée — alimente l'administration et le tableau des forfaits. */
+  /** Vue publique, triée - alimente l'administration et le tableau des forfaits. */
   async listPlans() {
     const plans = await this.loadPlans();
     const defaults = PLAN_NAMES.map(name => plans[name] || this.buildFallbackPlan(name));

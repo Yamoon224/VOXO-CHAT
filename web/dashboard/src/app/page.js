@@ -33,7 +33,7 @@ const grotesk = Instrument_Sans({
  * Volontairement 100 % statique : le healthcheck Docker sonde `GET /` et
  * échoue au-delà de 500. Aucun appel API, aucun état, aucun accès `window`.
  *
- * Le thème sombre est porté en classes explicites sur ce conteneur — les
+ * Le thème sombre est porté en classes explicites sur ce conteneur - les
  * tokens shadcn de `globals.css` restent clairs pour tout le reste de
  * l'application (dashboard, authentification, administration).
  */

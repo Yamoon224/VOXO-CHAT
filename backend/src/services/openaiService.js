@@ -196,7 +196,7 @@ class OpenAIService {
       // touche à rien : l'OCR des images est déjà passé par attachmentContext.
       this.applyPreparedVision(messages, visionResult);
 
-      // 4. Appeler OpenRouter — avec les actions agent actives du tenant, si activées.
+      // 4. Appeler OpenRouter - avec les actions agent actives du tenant, si activées.
       const callCompletion = (msgs, callTools, callOptions = {}) => this.client.chat.completions.create({
         model: selectedModel,
         messages: msgs,

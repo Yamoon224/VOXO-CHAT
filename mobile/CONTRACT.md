@@ -69,7 +69,7 @@ doit **jamais** être embarqué dans l'application : seul le jeton transite.
 - Le rôle n'est jamais lu dans `metadata` ni ailleurs en clair.
 
 > `sessionId` renvoyé peut **différer** de celui envoyé (le serveur a ouvert une nouvelle
-> conversation). Le SDK doit alors archiver l'ancienne session et adopter la nouvelle — y compris
+> conversation). Le SDK doit alors archiver l'ancienne session et adopter la nouvelle - y compris
 > reconnecter le WebSocket, qui est indexé sur le `sessionId`.
 
 Erreurs : `INVALID_MESSAGE`, `MESSAGE_TOO_LONG`, `TOO_MANY_ATTACHMENTS`, `INVALID_ATTACHMENT_ID`,
@@ -89,7 +89,7 @@ Erreurs : `ATTACHMENTS_DISABLED` (403, le propriétaire a désactivé la fonctio
 `priority`, `metadata`.
 `messages[]` : `{ id, role, content, timestamp, metadata, feedback, messageIndex, attachments? }`
 - `role` ∈ `user` | `assistant` | `agent` (`internal_note` n'est jamais exposé au widget)
-- `attachments[].url` est une **URL signée, à durée de vie limitée** — à ne pas mettre en cache
+- `attachments[].url` est une **URL signée, à durée de vie limitée** - à ne pas mettre en cache
   durablement.
 
 `404` si la conversation n'existe pas encore : cas **normal** pour une session neuve, à traiter
@@ -104,7 +104,7 @@ Clôture pour inactivité. Le motif est **imposé par la route**, le client ne l
 Corps : `{ sessionDuration, messageCount }`.
 
 ### `POST /widget/conversation/:sessionId/message-feedback`
-`{ messageId | messageIndex, value: "up" | "down" | null }` — `null` retire l'avis.
+`{ messageId | messageIndex, value: "up" | "down" | null }` - `null` retire l'avis.
 `messageId` est le **`serverId`** du message (`assistantMessageId`), pas l'identifiant local.
 Erreurs : `MISSING_MESSAGE_TARGET`, `INVALID_FEEDBACK_VALUE`.
 
@@ -143,11 +143,11 @@ Enregistre le jeton de notification de l'appareil pour **la session courante**.
 Réponse `200`, `data` : `{ "registered": true }`. Un jeton n'est lié qu'à **une** session à la fois : le
 réenregistrer avec un autre `sessionId` le déplace (le SDK le refait à chaque nouvelle session).
 Erreurs : `INVALID_PUSH_TOKEN` (400), `PUSH_NOT_ENABLED` (403 : le propriétaire n'a pas configuré les
-notifications mobiles — le SDK l'ignore sans rien afficher), `RATE_LIMIT_EXCEEDED`. Limite : 10 requêtes /
+notifications mobiles - le SDK l'ignore sans rien afficher), `RATE_LIMIT_EXCEEDED`. Limite : 10 requêtes /
 5 min / IP.
 
 ### `DELETE /widget/push-token`
-`{ "token": "<jeton>" }` — oublie le jeton (déconnexion de l'utilisateur dans l'app hôte). Réponse `200`,
+`{ "token": "<jeton>" }` - oublie le jeton (déconnexion de l'utilisateur dans l'app hôte). Réponse `200`,
 `data` : `{ "removed": true | false }`.
 
 ### `GET /widget/health`
@@ -177,7 +177,7 @@ avec {nom} »).
 Le socket est **descendant**, à une seule exception : l'aperçu de saisie (ci-dessous). L'envoi d'un
 message passe toujours par REST.
 
-### Aperçu de saisie (`typing`) — seule trame montante
+### Aperçu de saisie (`typing`) - seule trame montante
 
 Quand le propriétaire a activé `options.features.liveTypingPreview` (désactivé par défaut) **et** que
 `handoff.status === "human"`, le SDK envoie sur le socket :
@@ -261,7 +261,7 @@ saisit dans son dashboard ; ils ne passent jamais par le SDK.
 - **Déclencheur** : un message de conseiller (non interne) est ajouté à une conversation, **et aucun
   WebSocket n'est connecté** pour cette session sur l'instance qui le traite. Application ouverte, le
   socket suffit ; fermée, la notification part.
-- **Contenu** — FCM : `notification: { title, body }` + `data`. APNs : `aps.alert` + `thread-id`. Le titre
+- **Contenu** - FCM : `notification: { title, body }` + `data`. APNs : `aps.alert` + `thread-id`. Le titre
   est le nom du conseiller (à défaut, celui du chatbot) ; le corps est le début du message (≤ 140
   caractères). La charge `data` / `voxo` porte :
 ```json
@@ -293,16 +293,16 @@ une, il recharge **en lecture seule** `GET /widget/conversation/:sessionId`, san
 active : l'envoi reste lié à la session courante. Un `404` (purgée côté serveur) se présente comme
 « Historique indisponible », jamais comme une erreur technique.
 
-## Sécurité — ce que le mobile change
+## Sécurité - ce que le mobile change
 
 1. **`enforceDomains` ne protège pas le mobile.** `widgetOriginGuard` laisse passer toute requête
    **sans header `Origin`** ; un client HTTP natif n'en envoie pas. La restriction de domaines
    d'un tenant ne s'applique donc qu'au web. C'est cohérent (une application n'a pas de domaine)
    mais doit être connu : le `tenantId` seul suffit à parler à l'API depuis une app. Le pendant
-   mobile est la liste d'identifiants d'application (voir « Identifiant d'application ») — un garde-fou
+   mobile est la liste d'identifiants d'application (voir « Identifiant d'application ») - un garde-fou
    contre l'usage involontaire, pas une authentification.
 2. **Le rate limit est indexé sur l'IP.** Derrière un NAT opérateur, plusieurs utilisateurs
    partagent une IP et peuvent se bloquer mutuellement à 15 msg/min. Un SDK doit traiter un `429`
    comme une condition **transitoire** : message clair, pas de renvoi automatique en boucle.
-3. Le `tenantId` n'est **pas** un secret — il est déjà public dans le `<script>` du widget web.
+3. Le `tenantId` n'est **pas** un secret - il est déjà public dans le `<script>` du widget web.
    Aucun autre secret ne doit figurer dans une application cliente.

@@ -3,7 +3,7 @@
  *
  * Le backend **rejette** tout `clientMessageId` qui n'est pas un UUID v4 strict
  * (`validators/widgetMessageValidator.js`) : les bits de version et de variante
- * doivent être posés. C'est ce champ qui porte l'idempotence côté serveur — deux
+ * doivent être posés. C'est ce champ qui porte l'idempotence côté serveur - deux
  * messages partageant un identifiant sont traités comme un seul.
  *
  * React Native ne fournit pas `crypto.getRandomValues`. L'application hôte doit

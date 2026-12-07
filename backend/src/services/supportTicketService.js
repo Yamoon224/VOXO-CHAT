@@ -29,8 +29,8 @@ function priorityForReason(reason) {
  * Demandes de support, côté entreprise cliente.
  *
  * Toute requête est filtrée par `tenantId` : une entreprise ne voit jamais les
- * demandes d'une autre. La règle plus fine — qui, dans l'entreprise, peut lire
- * une demande donnée — vit ici et non dans un `requirePermission`, car elle
+ * demandes d'une autre. La règle plus fine - qui, dans l'entreprise, peut lire
+ * une demande donnée - vit ici et non dans un `requirePermission`, car elle
  * dépend de l'auteur du ticket, pas d'une ressource.
  */
 class SupportTicketService {

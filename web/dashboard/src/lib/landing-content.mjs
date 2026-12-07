@@ -116,7 +116,7 @@ export const INTEGRATIONS = {
   ],
 };
 
-// TODO: témoignages fictifs — à remplacer par de vrais clients avant mise en ligne.
+// TODO: témoignages fictifs - à remplacer par de vrais clients avant mise en ligne.
 export const TESTIMONIALS = [
   {
     company: 'Aura Cosmetics',

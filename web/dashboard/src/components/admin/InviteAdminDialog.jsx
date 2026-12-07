@@ -17,7 +17,7 @@ import {
  * les super administrateurs, aucune liste figée ne peut faire foi ici.
  *
  * `canAssignSystemRole` masque le rôle système pour un compte qui n'en fait pas
- * partie — le backend refuserait de toute façon, mais proposer un choix voué à
+ * partie - le backend refuserait de toute façon, mais proposer un choix voué à
  * l'échec serait un piège.
  */
 export function InviteAdminDialog({ roles, loading, canAssignSystemRole, onInvite }) {

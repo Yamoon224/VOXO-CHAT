@@ -13,7 +13,7 @@ abstract final class VoxoI18n {
       'unavailable': 'Le service est momentanément indisponible. Réessayez dans quelques instants.', 'genericError': 'Une erreur est survenue.',
       // Clés additionnelles Flutter (au-delà des 22 partagées avec RN/widget) :
       // indicateur de frappe, en-tête, composeur, pièces jointes, reprise
-      // humaine, inactivité — voir mobile/CONTRACT.md pour l'équivalent web.
+      // humaine, inactivité - voir mobile/CONTRACT.md pour l'équivalent web.
       'typingLabel': 'L’assistant rédige sa réponse',
       'endAndRateTooltip': 'Terminer et noter la conversation',
       'newConversationTooltip': 'Nouvelle conversation',

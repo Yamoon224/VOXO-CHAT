@@ -14,7 +14,7 @@ function attachmentLabel(attachment) {
   const name = attachment.name || attachment.originalName || 'Fichier joint';
   const type = attachment.mimeType || attachment.type || 'type inconnu';
   const size = attachment.size || attachment.sizeBytes;
-  return `${name} — ${type}${size ? ` — ${size} octets` : ''}`;
+  return `${name} - ${type}${size ? ` - ${size} octets` : ''}`;
 }
 
 function addHeader(document, conversation) {
@@ -35,7 +35,7 @@ function addHeader(document, conversation) {
 function addMessage(document, message, conversation) {
   const timestamp = message.timestamp ? new Date(message.timestamp).toLocaleString('fr-FR') : '';
   document.fontSize(11).fillColor('#111827').font('Helvetica-Bold')
-    .text(`${messageAuthor(message, conversation)} ${timestamp ? `— ${timestamp}` : ''}`);
+    .text(`${messageAuthor(message, conversation)} ${timestamp ? `- ${timestamp}` : ''}`);
   document.font('Helvetica').fontSize(10).fillColor('#374151')
     .text(valueOrFallback(message.content, 'Message sans contenu'));
   (message.attachments || []).forEach(attachment => {
@@ -49,7 +49,7 @@ function addFooter(document) {
   for (let index = 0; index < range.count; index += 1) {
     document.switchToPage(index);
     document.fontSize(8).fillColor('#9ca3af')
-      .text(`Voxo Chat — Page ${index + 1} sur ${range.count}`, 50, 780, { align: 'center' });
+      .text(`Voxo Chat - Page ${index + 1} sur ${range.count}`, 50, 780, { align: 'center' });
   }
 }
 

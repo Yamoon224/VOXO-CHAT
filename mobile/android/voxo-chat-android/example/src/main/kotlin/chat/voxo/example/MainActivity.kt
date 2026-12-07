@@ -75,7 +75,7 @@ private fun DemoScreen(initialApiUrl: String?, initialTenantId: String?, pushTok
 
     Box(Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp)) {
         Column(Modifier.align(Alignment.Center), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("VOXO Chat — démo", style = MaterialTheme.typography.headlineSmall)
+            Text("VOXO Chat - démo", style = MaterialTheme.typography.headlineSmall)
             OutlinedTextField(apiUrl, { apiUrl = it }, Modifier.fillMaxWidth(), label = { Text("URL de l'API (se termine par /api)") }, singleLine = true)
             OutlinedTextField(tenantId, { tenantId = it }, Modifier.fillMaxWidth(), label = { Text("Tenant ID (UUID)") }, singleLine = true)
             error?.let { Text(it, color = MaterialTheme.colorScheme.error) }

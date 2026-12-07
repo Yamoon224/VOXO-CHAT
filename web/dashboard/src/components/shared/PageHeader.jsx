@@ -12,8 +12,8 @@ import { createPortal } from 'react-dom'
  *
  * C'est un PORTAIL et non un état partagé : recopier les enfants dans un état
  * du provider boucherait à l'infini, `children` étant un objet neuf à chaque
- * rendu. Le portail laisse le contenu dans l'arbre React de la page — ses
- * gestionnaires et son état continuent de fonctionner normalement — tout en le
+ * rendu. Le portail laisse le contenu dans l'arbre React de la page - ses
+ * gestionnaires et son état continuent de fonctionner normalement - tout en le
  * projetant dans le DOM de l'en-tête.
  *
  * Partagé par les deux coquilles, `/admin` et `/dashboard` : chacune monte son

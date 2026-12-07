@@ -1,4 +1,4 @@
-// Catalogue français — mêmes clés que les SDK Flutter, React Native et Kotlin.
+// Catalogue français - mêmes clés que les SDK Flutter, React Native et Kotlin.
 // Toute clé ajoutée ici doit l'être dans VoxoCatalogEn : le test de parité l'impose.
 let voxoCatalogFr: [String: String] = [
     "openChat": "Ouvrir le chat",

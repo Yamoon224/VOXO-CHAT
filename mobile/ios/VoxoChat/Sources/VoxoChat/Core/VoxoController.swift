@@ -15,7 +15,7 @@ public final class VoxoController {
     private let conversation: VoxoConversationState
     private let rateLimiter: VoxoRateLimiter
     let sync: VoxoConversationSync
-    // Enregistrement du jeton push et aperçu de saisie — API publique dans `VoxoController+Features.swift`.
+    // Enregistrement du jeton push et aperçu de saisie - API publique dans `VoxoController+Features.swift`.
     var push: VoxoPushRegistrar!
     var typing: VoxoTypingSender!
     private var sender: VoxoMessageSender!
@@ -27,7 +27,7 @@ public final class VoxoController {
     public private(set) var attachments: VoxoAttachmentQueue!
 
     public private(set) var state: VoxoUiState
-    /// Observateurs de `state` — voir `VoxoController+Observation.swift`.
+    /// Observateurs de `state` - voir `VoxoController+Observation.swift`.
     var observers: [UUID: (VoxoUiState) -> Void] = [:]
 
     private var chatbot = VoxoChatbotConfig()

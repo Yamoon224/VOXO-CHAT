@@ -46,7 +46,7 @@ protection contre les doublons s'affaiblit. Un avertissement le signale une fois
 ## Démarrage
 
 `apiUrl` et `tenantId` se trouvent dans l'onglet **Intégration** de votre dashboard
-VOXO. Le `tenantId` n'est pas un secret — il est déjà public dans le `<script>` du
+VOXO. Le `tenantId` n'est pas un secret - il est déjà public dans le `<script>` du
 widget web.
 
 ```tsx
@@ -74,7 +74,7 @@ export default function App() {
 ```
 
 Le provider branche le cycle de vie de l'application : au retour au premier plan, il
-reconnecte le WebSocket et resynchronise le fil — sans quoi une réponse de conseiller
+reconnecte le WebSocket et resynchronise le fil - sans quoi une réponse de conseiller
 arrivée pendant la veille n'apparaîtrait jamais.
 
 ### Identifiant d'application (`appId`)
@@ -93,7 +93,7 @@ import DeviceInfo from 'react-native-device-info' // dépendance de VOTRE app, p
 React Native ne le détecte pas seul et le SDK n'ajoute aucune dépendance pour cela.
 Ce n'est pas une authentification : l'en-tête est déclaratif. Sur Android, le
 `WebSocket` de React Native envoie lui-même un en-tête `Origin` ; or le contrôle côté
-serveur ne s'applique qu'aux requêtes **sans** `Origin` — il ne vaut donc, pour le
+serveur ne s'applique qu'aux requêtes **sans** `Origin` - il ne vaut donc, pour le
 socket Android, qu'en REST.
 
 ### Garder la conversation entre deux écrans
@@ -108,8 +108,8 @@ return <VoxoProvider client={client}>…</VoxoProvider>
 
 ## Langue (FR/EN)
 
-L'interface fournie par le SDK — en-tête, composeur, pièces jointes, panneau
-d'évaluation, dates, messages d'erreur et de reprise d'inactivité — est disponible en
+L'interface fournie par le SDK - en-tête, composeur, pièces jointes, panneau
+d'évaluation, dates, messages d'erreur et de reprise d'inactivité - est disponible en
 français et en anglais. Toute valeur en dehors de `'fr' | 'en'` retombe sur `'fr'`.
 
 ```tsx
@@ -132,9 +132,9 @@ réglages :
 client.setLocale('en')
 ```
 
-Le choix est persisté (clé `locale-${tenantId}`, via l'adaptateur `storage` —
+Le choix est persisté (clé `locale-${tenantId}`, via l'adaptateur `storage` -
 `AsyncStorage` par défaut si `persistSession` est actif) et restauré au prochain
-démarrage. Tout ce qui est déjà affiché — historique, panneau d'évaluation, composeur —
+démarrage. Tout ce qui est déjà affiché - historique, panneau d'évaluation, composeur -
 se réaffiche immédiatement dans la nouvelle langue, pas seulement ce qui arrive
 ensuite. Le SDK envoie aussi la locale active en en-tête `Accept-Language` et dans les
 métadonnées de chaque message, pour que la réponse de l'assistant suive la même langue.
@@ -232,7 +232,7 @@ Hors React, `client.subscribe(listener)` et `client.getSnapshot()` suffisent.
 
 ## Adaptateurs : Expo, ou vos propres modules
 
-Les capacités natives passent par des interfaces. Le cas courant ne demande rien —
+Les capacités natives passent par des interfaces. Le cas courant ne demande rien -
 les adaptateurs par défaut chargent les paquets ci-dessus. Une application Expo, ou
 une application qui utilise déjà d'autres modules, fournit les siens :
 
@@ -276,7 +276,7 @@ suit celui de l'application. Pour l'imposer :
 
 Nécessaires seulement si vous laissez les pièces jointes actives.
 
-**iOS** — `ios/VotreApp/Info.plist` :
+**iOS** - `ios/VotreApp/Info.plist` :
 
 ```xml
 <key>NSPhotoLibraryUsageDescription</key>
@@ -285,7 +285,7 @@ Nécessaires seulement si vous laissez les pièces jointes actives.
 <string>Pour envoyer une photo prise sur le moment au support.</string>
 ```
 
-**Android** — rien à déclarer : le sélecteur de documents ne demande pas de
+**Android** - rien à déclarer : le sélecteur de documents ne demande pas de
 permission de stockage.
 
 ## Développement local
@@ -294,10 +294,10 @@ Un backend VOXO lancé sur votre machine est servi en HTTP simple, ce qui demand
 ajustements :
 
 - **Émulateur Android** : `localhost` désigne l'émulateur. Utilisez `10.0.2.2` pour
-  joindre votre machine — `http://10.0.2.2:5000/api`.
+  joindre votre machine - `http://10.0.2.2:5000/api`.
 - **HTTP en clair** : Android le bloque depuis Android 9. Ajoutez
   `android:usesCleartextTraffic="true"` dans `android/app/src/debug/AndroidManifest.xml`
-  **uniquement** — jamais dans le manifeste principal. Voir [`example/`](example/)
+  **uniquement** - jamais dans le manifeste principal. Voir [`example/`](example/)
   pour le fichier complet.
 
 Le simulateur iOS partage le réseau du Mac et joint `localhost` directement.
@@ -346,4 +346,4 @@ cd example && npm install && npm run android   # ou npm run ios
 
 ## Licence
 
-Logiciel propriétaire, tous droits réservés — voir [`LICENSE`](LICENSE). Son usage est réservé aux clients VOXO Chat dans le cadre de leur contrat ; la publication sur un registre public est exclue.
+Logiciel propriétaire, tous droits réservés - voir [`LICENSE`](LICENSE). Son usage est réservé aux clients VOXO Chat dans le cadre de leur contrat ; la publication sur un registre public est exclue.

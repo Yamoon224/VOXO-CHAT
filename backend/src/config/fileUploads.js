@@ -2,7 +2,7 @@
 // Source unique de vérité des règles d'upload côté serveur. Avant ce fichier,
 // cinq plafonds contradictoires cohabitaient (multer 100 Mo, ocrService 50 Mo,
 // advancedPDFService 100 Mo, config.upload 10 Mo, frontend 10 Mo).
-// Miroir client : shared/file-rules.mjs — toute modification va des deux côtés.
+// Miroir client : shared/file-rules.mjs - toute modification va des deux côtés.
 
 const MAX_FILE_BYTES = parseInt(process.env.UPLOAD_MAX_SIZE, 10) || 10 * 1024 * 1024;
 const MAX_ATTACHMENTS_PER_MESSAGE = 3;

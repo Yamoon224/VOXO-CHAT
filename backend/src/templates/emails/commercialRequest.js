@@ -13,7 +13,7 @@ module.exports = (data, locale = 'fr') => {
       `Reason: ${data.reason}`,
     ].filter(Boolean).join('\n');
     return {
-      subject: `New commercial request — ${product}`,
+      subject: `New commercial request - ${product}`,
       text,
       html: renderLayout({
         title: 'New commercial request',
@@ -34,7 +34,7 @@ module.exports = (data, locale = 'fr') => {
     `Motif : ${data.reason}`,
   ].filter(Boolean).join('\n');
   return {
-    subject: `Nouvelle demande commerciale — ${product}`,
+    subject: `Nouvelle demande commerciale - ${product}`,
     text,
     html: renderLayout({
       title: 'Nouvelle demande commerciale',

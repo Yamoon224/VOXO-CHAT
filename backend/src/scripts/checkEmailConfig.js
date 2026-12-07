@@ -52,7 +52,7 @@ async function checkAccount(apiKey) {
   console.log(`   HTTP ${status}`);
 
   if (ok) {
-    console.log(`   ✅ Clé valide — compte : ${body.email || '(email inconnu)'}`);
+    console.log(`   ✅ Clé valide - compte : ${body.email || '(email inconnu)'}`);
     if (body.plan) console.log(`   plan : ${JSON.stringify(body.plan)}`);
     return true;
   }

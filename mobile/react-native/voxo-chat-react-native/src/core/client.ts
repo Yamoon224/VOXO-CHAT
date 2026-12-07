@@ -25,7 +25,7 @@ export interface VoxoClientInput extends VoxoConfigInput {
 /**
  * Cerveau du SDK : état observable de la conversation et actions publiques.
  *
- * C'est le point d'entrée pour une UI maison — l'écran fourni par le SDK n'est
+ * C'est le point d'entrée pour une UI maison - l'écran fourni par le SDK n'est
  * qu'un consommateur parmi d'autres. Ce client ne connaît ni React ni aucun
  * composant : il expose `subscribe` / `getSnapshot`, ce qu'attend
  * `useSyncExternalStore`.

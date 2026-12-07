@@ -104,7 +104,7 @@ class AccountDeletionService {
 
   /**
    * Soft delete de l'entreprise entière : membres, invitations, abonnement.
-   * Les webhooks externes sont coupés tout de suite — laisser un bot répondre
+   * Les webhooks externes sont coupés tout de suite - laisser un bot répondre
    * pendant 30 jours au nom d'une entreprise supprimée serait inacceptable.
    */
   async softDeleteTenant(tenant) {

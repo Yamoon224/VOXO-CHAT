@@ -1,6 +1,6 @@
 package chat.voxo.sdk.core
 
-// Catalogue anglais — voir VoxoCatalogFr pour la règle de parité.
+// Catalogue anglais - voir VoxoCatalogFr pour la règle de parité.
 internal val VOXO_CATALOG_EN: Map<String, String> = mapOf(
     "openChat" to "Open chat",
     "close" to "Close",

@@ -14,7 +14,7 @@ const ROLES = ['owner', 'admin']
  * `useBilling` prend un drapeau d'activation : il ne doit pas appeler
  * `/tenant/plans` ni `/support/tickets` pour un membre qui n'y a pas droit.
  * L'appel est donc conditionné au rôle, en plus du `RouteGuard` qui masque
- * l'affichage — le garde visuel n'empêcherait pas la requête de partir.
+ * l'affichage - le garde visuel n'empêcherait pas la requête de partir.
  */
 export default function BillingPage() {
   const { user } = useAuth()

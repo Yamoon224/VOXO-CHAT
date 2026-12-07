@@ -3,7 +3,7 @@ import { FakeBackend, FakeSocket } from './support/fakeBackend'
 import { buildClient, settle } from './support/harness'
 
 /** Flux temps réel, pièces jointes, clôture et avis. */
-describe('VoxoClient — temps réel et clôture', () => {
+describe('VoxoClient - temps réel et clôture', () => {
   let backend: FakeBackend
   let socket: FakeSocket
   let client: VoxoClient

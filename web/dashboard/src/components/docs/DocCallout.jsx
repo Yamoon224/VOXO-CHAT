@@ -7,7 +7,7 @@ const DEFAULT_TITLES = { nutshell: 'En bref', warning: 'Attention' }
 
 /**
  * Encadré de documentation : « nutshell » (résumé/note) ou « warning »
- * (avertissement). Compose `Alert` plutôt que de le dupliquer — seules les
+ * (avertissement). Compose `Alert` plutôt que de le dupliquer - seules les
  * couleurs (`ui/alert.jsx`) et l'icône par défaut sont propres à la doc.
  */
 export function DocCallout({ variant = 'nutshell', title, children }) {

@@ -158,7 +158,7 @@ describe('RagService', () => {
   });
 });
 
-describe('RagService — contenu non fiable venant des canaux', () => {
+describe('RagService - contenu non fiable venant des canaux', () => {
   const SQLI = '\'; DROP TABLE "KnowledgeBase"; --';
 
   beforeEach(() => {

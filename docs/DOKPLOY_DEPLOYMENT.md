@@ -52,7 +52,7 @@ RAG_MIN_SIMILARITY=0.35
 RAG_TOP_K=5
 ```
 
-⚠️ Cette variable attend une clé **OpenAI directe** (`sk-proj-…`), envoyée à `api.openai.com/v1/embeddings`. OpenRouter n'expose pas d'endpoint embeddings : y placer la clé `sk-or-v1-…` provoque un 401 sur chaque requête. `OPENAI_API_KEY` (OpenRouter) sert au chat, à la vision et à la transcription — les deux ne sont pas interchangeables.
+⚠️ Cette variable attend une clé **OpenAI directe** (`sk-proj-…`), envoyée à `api.openai.com/v1/embeddings`. OpenRouter n'expose pas d'endpoint embeddings : y placer la clé `sk-or-v1-…` provoque un 401 sur chaque requête. `OPENAI_API_KEY` (OpenRouter) sert au chat, à la vision et à la transcription - les deux ne sont pas interchangeables.
 
 Pour réactiver la recherche sémantique, renseignez une vraie clé OpenAI directe et ajoutez `OPENAI_EMBEDDING_MODEL=text-embedding-3-small`, puis relancez l'indexation décrite plus bas.
 
@@ -175,7 +175,7 @@ Redémarrez ensuite le backend si `OPENAI_DIRECT_KEY` vient d'être ajoutée (le
 
 En cas d'échec, vérifiez dans cet ordre :
 
-1. la présence d'une clé `sk-proj-…` valide dans `OPENAI_DIRECT_KEY` — une clé OpenRouter `sk-or-v1-…` renvoie « 401 Incorrect API key provided » ;
+1. la présence d'une clé `sk-proj-…` valide dans `OPENAI_DIRECT_KEY` - une clé OpenRouter `sk-or-v1-…` renvoie « 401 Incorrect API key provided » ;
 2. l'existence de la table `knowledge_chunks` et de l'extension PostgreSQL `vector` ;
 3. le détail `pending`, `indexing` et `error` affiché par la carte **IA Ready** ;
 4. les logs backend contenant `RAG regeneration terminee` ou `Erreur RAG`.

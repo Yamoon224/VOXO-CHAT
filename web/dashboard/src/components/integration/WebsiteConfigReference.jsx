@@ -8,7 +8,7 @@ import { SurfaceCard } from '@/components/shared/SurfaceCard'
 /**
  * Référence de `window.ChatBotConfig`.
  *
- * Reprise de `widget/README.md`, qui fait autorité — WIDGET.md impose que toute
+ * Reprise de `widget/README.md`, qui fait autorité - WIDGET.md impose que toute
  * nouvelle option y soit documentée. Si les deux divergent, c'est le README du
  * widget qui a raison.
  *

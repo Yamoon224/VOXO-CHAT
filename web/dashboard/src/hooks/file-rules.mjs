@@ -54,14 +54,14 @@ export function acceptAttribute(context = 'knowledge') {
   return Object.keys(CONTEXTS[context] || CONTEXTS.knowledge).join(',');
 }
 
-/** « 12.3 MB » / « 512 KB » — unités neutres, lisibles dans les deux langues. */
+/** « 12.3 MB » / « 512 KB » - unités neutres, lisibles dans les deux langues. */
 export function formatSize(bytes) {
   if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   return `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
 
 /**
- * Valide un fichier déjà compressé. Retourne { valid, errorKey, errorValues } —
+ * Valide un fichier déjà compressé. Retourne { valid, errorKey, errorValues } -
  * le module est partagé avec le widget et ne connaît pas la locale : le
  * consommateur résout `errorKey` contre le namespace `Files`.
  */
@@ -113,7 +113,7 @@ function withExtension(filename, extension) {
  * Réduit une image côté navigateur avant l'envoi : au plus 2048 px sur le plus
  * grand côté, ré-encodée en WebP (repli JPEG si le navigateur ne sait pas
  * produire de WebP). Le fichier d'origine est conservé si la compression ne
- * fait rien gagner, si le format n'est pas une image, ou en cas d'échec —
+ * fait rien gagner, si le format n'est pas une image, ou en cas d'échec -
  * la validation de taille s'applique ensuite au résultat.
  */
 export async function compressImage(file, options = {}) {

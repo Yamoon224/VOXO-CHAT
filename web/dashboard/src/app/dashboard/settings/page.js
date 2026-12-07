@@ -47,7 +47,7 @@ export default function SettingsPage() {
 
   // Aperçu de l'apparence du chatbot. Cet état venait de `useIntegration`, qui
   // n'a plus lieu d'être appelé ici depuis que le code d'intégration vit dans
-  // sa propre section — et l'aperçu n'a jamais eu de rapport avec lui.
+  // sa propre section - et l'aperçu n'a jamais eu de rapport avec lui.
   const [devicePreview, setDevicePreview] = useState('desktop')
 
   const {

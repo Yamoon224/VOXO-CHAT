@@ -2,7 +2,7 @@
  * Capacités natives dont le SDK a besoin, exprimées en interfaces.
  *
  * Le core ne fait **jamais** `import` d'un module natif : il reçoit ces
- * adaptateurs. C'est ce qui permet trois choses à la fois — que les tests
+ * adaptateurs. C'est ce qui permet trois choses à la fois - que les tests
  * tournent sans React Native, qu'une application Expo apporte ses propres
  * modules, et qu'une application qui désactive les pièces jointes n'installe
  * aucun sélecteur de fichiers.
@@ -32,7 +32,7 @@ export interface VoxoPickedFile {
 
 export interface VoxoFilePicker {
   /**
-   * Ouvre le sélecteur. Renvoie une liste vide si l'utilisateur annule — une
+   * Ouvre le sélecteur. Renvoie une liste vide si l'utilisateur annule - une
    * annulation n'est pas une erreur.
    *
    * @param limit nombre maximal de fichiers encore acceptés
@@ -52,7 +52,7 @@ export interface VoxoImageCompressor {
 export interface VoxoLinking {
   /**
    * Ouvre une URL déjà filtrée par `safeUrl`. Renvoie `false` si le système n'a
-   * pas su l'ouvrir — ce n'est pas une condition exceptionnelle.
+   * pas su l'ouvrir - ce n'est pas une condition exceptionnelle.
    */
   openUrl(url: string): Promise<boolean>
 }

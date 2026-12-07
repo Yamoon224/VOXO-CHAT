@@ -20,7 +20,7 @@ que le SDK Flutter.
 
 ### Core (utilisable sans l'UI fournie)
 
-- `VoxoController` — état observable (`StateFlow<VoxoUiState>`) : envoi, réception,
+- `VoxoController` - état observable (`StateFlow<VoxoUiState>`) : envoi, réception,
   statut de livraison, renvoi d'un message en échec sans re-téléverser ses pièces
   jointes
 - Configuration distante via `GET /widget/config` (thème, nom, message d'accueil,
@@ -40,8 +40,8 @@ que le SDK Flutter.
 
 ### UI (Jetpack Compose)
 
-- `VoxoChatView` — écran de chat complet
-- `VoxoLauncher` — bouton flottant aux couleurs du chatbot
+- `VoxoChatView` - écran de chat complet
+- `VoxoLauncher` - bouton flottant aux couleurs du chatbot
 - Thème dérivé de la couleur d'accent du tenant, clair et sombre, surchargeable
 - Rendu Markdown restreint au même sous-ensemble que le widget web, avec filtrage
   des schémas d'URL

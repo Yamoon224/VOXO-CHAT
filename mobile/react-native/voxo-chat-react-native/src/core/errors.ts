@@ -5,7 +5,7 @@
  * l'erreur vient du serveur, c'est le champ `error` de l'enveloppe relayé tel
  * quel : le backend le rédige déjà pour l'utilisateur (voir
  * `mobile/CONTRACT.md`). Le SDK ne compose un message que pour ce que le
- * serveur ne peut pas dire — perte de réseau, délai dépassé, validation locale.
+ * serveur ne peut pas dire - perte de réseau, délai dépassé, validation locale.
  */
 import { voxoText, type VoxoLocale } from '../i18n'
 export class VoxoError extends Error {
@@ -61,7 +61,7 @@ export class VoxoError extends Error {
 
   /**
    * Ressource absente. Sur `GET /widget/conversation/:sessionId`, c'est le cas
-   * normal d'une session neuve — à traiter comme « pas d'historique ».
+   * normal d'une session neuve - à traiter comme « pas d'historique ».
    */
   get isNotFound(): boolean {
     return this.statusCode === 404

@@ -111,7 +111,7 @@ export class VoxoConversationSync {
 
   /**
    * Compose le message d'accueil : texte défini par le propriétaire, accompagné
-   * des suggestions de démarrage. Produit **localement** — le serveur ne le
+   * des suggestions de démarrage. Produit **localement** - le serveur ne le
    * connaît pas et ne le renverra jamais dans l'historique.
    */
   async buildWelcomeMessage(chatbot: VoxoChatbotConfig): Promise<VoxoMessage> {

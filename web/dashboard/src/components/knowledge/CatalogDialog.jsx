@@ -82,7 +82,7 @@ export function CatalogDialog({ open, onOpenChange }) {
             setReviewTab('new')
           }} className="w-full rounded-md border p-2">
             {catalog.collections.map(item => (
-              <option key={item.id} value={item.id}>{item.name} — {STATUS_KEYS[item.status] ? t(STATUS_KEYS[item.status]) : item.status}</option>
+              <option key={item.id} value={item.id}>{item.name} - {STATUS_KEYS[item.status] ? t(STATUS_KEYS[item.status]) : item.status}</option>
             ))}
           </select>
         )}

@@ -22,7 +22,7 @@ export interface AttachmentQueueOptions {
 /**
  * File des pièces jointes en attente d'être rattachées à un message.
  *
- * Chaque élément traverse trois états — compression, envoi, prêt — repris de
+ * Chaque élément traverse trois états - compression, envoi, prêt - repris de
  * `widget/src/attachments.js`. Une pièce qui échoue est retirée de la file : le
  * serveur n'a rien à en faire, et l'utilisateur est prévenu par `onError`.
  */
@@ -98,7 +98,7 @@ export class VoxoAttachmentQueue {
   }
 
   /**
-   * Compresse, valide, puis envoie — dans cet ordre : la limite de taille porte
+   * Compresse, valide, puis envoie - dans cet ordre : la limite de taille porte
    * sur ce qui part réellement sur le réseau.
    */
   private async addOne(file: VoxoPickedFile): Promise<void> {

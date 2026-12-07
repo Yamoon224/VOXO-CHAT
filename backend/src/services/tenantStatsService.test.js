@@ -30,7 +30,7 @@ describe('tenantStatsService', () => {
   /**
    * LE point de ce module, et l'exact inverse de `platformStatsService` : là-bas
    * l'ABSENCE de filtre tenant était la propriété à verrouiller, ici c'est sa
-   * PRÉSENCE. Une requête qui l'oublie ne lève aucune erreur — elle sert les
+   * PRÉSENCE. Une requête qui l'oublie ne lève aucune erreur - elle sert les
    * chiffres de tous les clients au client qui regarde.
    */
   describe('isolation multi-tenant', () => {
@@ -102,7 +102,7 @@ describe('tenantStatsService', () => {
 
     /**
      * Le filtre tenant appartient à la condition de JOIN. Déplacé en WHERE, il
-     * éliminerait les lignes où le LEFT JOIN n'a rien trouvé — c'est-à-dire
+     * éliminerait les lignes où le LEFT JOIN n'a rien trouvé - c'est-à-dire
      * exactement les jours vides que `generate_series` vient de fabriquer.
      */
     test('keeps the tenant filter in the JOIN, never in a WHERE', async () => {
@@ -157,7 +157,7 @@ describe('tenantStatsService', () => {
     });
 
     // `null` et non `0` : « aucune paire mesurable » n'est pas « réponse
-    // instantanée ». L'interface affiche « — ».
+    // instantanée ». L'interface affiche « - ».
     test('returns null when no pair is measurable', async () => {
       rows({ median_seconds: null });
 

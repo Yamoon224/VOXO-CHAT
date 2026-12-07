@@ -26,9 +26,9 @@ les événements. Les trois autres SDK transposent ce contrat à l'identique.
 
 ## Architecture : deux couches, toujours
 Chaque SDK est découpé en deux couches qui ne se mélangent jamais :
-- **Core** — REST, WebSocket, session, modèles, validation. **Aucune dépendance à l'UI.** Un
+- **Core** - REST, WebSocket, session, modèles, validation. **Aucune dépendance à l'UI.** Un
   intégrateur doit pouvoir construire son propre écran de chat en n'utilisant que le core.
-- **UI** — l'écran de chat prêt à l'emploi, construit par-dessus le core. Il consomme l'état
+- **UI** - l'écran de chat prêt à l'emploi, construit par-dessus le core. Il consomme l'état
   exposé par le core, il ne parle jamais au réseau directement.
 
 ## Règles de base à ne surtout pas négliger (Clean Code / SOLID)
@@ -48,7 +48,7 @@ Chaque SDK est découpé en deux couches qui ne se mélangent jamais :
 - **Ne jamais poser `Content-Type` à la main sur un envoi multipart** : la bibliothèque HTTP doit
   écrire elle-même le `boundary`.
 - **Les messages d'erreur destinés à l'utilisateur final sont en français**, et le champ `error`
-  renvoyé par le serveur est **relayé tel quel** — il est déjà rédigé pour l'utilisateur. Un SDK
+  renvoyé par le serveur est **relayé tel quel** - il est déjà rédigé pour l'utilisateur. Un SDK
   ne rédige un message que pour ce que le serveur ne peut pas dire : perte de réseau, timeout
   local, validation avant envoi.
 - **`clientMessageId` est un UUID v4 strict.** Le backend rejette tout le reste. C'est ce qui
@@ -83,24 +83,24 @@ Chaque SDK, sur les quatre plateformes, couvre :
 - pièces jointes : sélection, compression d'image, upload, rendu des pièces reçues
 - notation de fin de conversation (1-5 + commentaire) et pouce haut/bas par message
 - identifiant d'application (`X-App-Id`), jeton de notification push (`registerPushToken`), aperçu de
-  saisie vers le conseiller et relecture en lecture seule des conversations archivées (v1.1 — voir
+  saisie vers le conseiller et relecture en lecture seule des conversations archivées (v1.1 - voir
   `CONTRACT.md`)
 - clôture automatique après inactivité
 - persistance de session, restauration au redémarrage, archivage local
 
 ## Où vit la documentation
-Deux publics, deux documents, et surtout **pas de recopie de l'un dans l'autre** — c'est ce qui
+Deux publics, deux documents, et surtout **pas de recopie de l'un dans l'autre** - c'est ce qui
 les ferait diverger à la première évolution du SDK :
-- **README du package** (`mobile/<plateforme>/.../README.md`) — référence développeur. Versionnée
+- **README du package** (`mobile/<plateforme>/.../README.md`) - référence développeur. Versionnée
   avec le code, lue dans l'IDE : API, thème, UI sur mesure, permissions, dépannage, tests.
-- **`/dashboard/integration/<plateforme>`** (`web/dashboard/src/app/dashboard/integration/…/page.js`) —
+- **`/dashboard/integration/<plateforme>`** (`web/dashboard/src/app/dashboard/integration/…/page.js`) -
   destinée au **propriétaire du chatbot**, pas à son développeur : ce que le mobile change pour lui,
   ses identifiants déjà remplis, ce qu'il transmet à son équipe. Elle renvoie au README pour le
   reste. Chaque plateforme livrée obtient sa page sœur sous `/dashboard/integration/` ; les autres
   restent annoncées « Bientôt disponible » dans le menu, **sans code**, tant que leur SDK n'existe
-  pas — même règle que `shared/integration-snippet-mobile.mjs`.
+  pas - même règle que `shared/integration-snippet-mobile.mjs`.
 
-L'onglet Intégration ne porte que l'extrait à copier, plus un encart court vers ce guide — même
+L'onglet Intégration ne porte que l'extrait à copier, plus un encart court vers ce guide - même
 schéma que le guide WordPress. Un nouveau SDK ajoute une section à la page existante ; il ne crée
 pas une page concurrente.
 
@@ -109,7 +109,7 @@ pas une page concurrente.
 - Les métadonnées de package (version, `CHANGELOG.md`, `LICENSE`, `README.md`) sont en place dès
   le départ, pour que la publication ne soit qu'une formalité.
 - La publication sur les registres (pub.dev, npm, Maven Central, SwiftPM/CocoaPods) est une
-  action explicite, déclenchée séparément — jamais un effet de bord d'une tâche.
+  action explicite, déclenchée séparément - jamais un effet de bord d'une tâche.
 - **Statut des plateformes** : Flutter, React Native et Kotlin sont livrés et vérifiés. Swift/iOS
   (`mobile/ios/VoxoChat/`) est **écrit mais jamais compilé** (aucune chaîne Apple disponible lors de
   sa rédaction) : tant qu'il n'a pas été construit et testé sur Mac, il n'a ni extrait

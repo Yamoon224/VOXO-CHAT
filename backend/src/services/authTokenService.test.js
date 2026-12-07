@@ -103,7 +103,7 @@ describe('authTokenService', () => {
       expect(transaction.rollback).toHaveBeenCalled();
     });
 
-    test('rejects a token already consumed — single use', async () => {
+    test('rejects a token already consumed - single use', async () => {
       AuthToken.findOne.mockResolvedValue(activeToken({ consumedAt: new Date() }));
 
       await expect(authTokenService.consume('raw-token', 'password_reset'))

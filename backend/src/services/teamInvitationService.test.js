@@ -154,7 +154,7 @@ describe('teamInvitationService', () => {
       password: 'Secret123!',
     });
 
-    test('marks the new member as verified — the invitation proves ownership', async () => {
+    test('marks the new member as verified - the invitation proves ownership', async () => {
       TeamInvitation.findOne.mockResolvedValue(pendingInvitation());
       User.create.mockResolvedValue({
         firstName: 'Grace',

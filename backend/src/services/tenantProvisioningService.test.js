@@ -38,7 +38,7 @@ describe('tenantProvisioningService', () => {
     sequelize.transaction.mockImplementation((callback) => callback(TX));
   });
 
-  describe('assertAvailability — conflit sur l’email', () => {
+  describe('assertAvailability - conflit sur l’email', () => {
     test('un compte non confirmé est signalé comme tel, pour orienter vers le renvoi', async () => {
       User.findOne.mockResolvedValue({ emailVerifiedAt: null, pendingEmail: null });
 
@@ -85,7 +85,7 @@ describe('tenantProvisioningService', () => {
     });
   });
 
-  describe('assertAvailability — conflit sur le sous-domaine', () => {
+  describe('assertAvailability - conflit sur le sous-domaine', () => {
     test('un sous-domaine pris est refusé', async () => {
       Tenant.findOne.mockResolvedValue({ id: 'tenant-2' });
 
@@ -104,7 +104,7 @@ describe('tenantProvisioningService', () => {
     });
   });
 
-  describe('assertAvailability — conflits multiples', () => {
+  describe('assertAvailability - conflits multiples', () => {
     test('les deux conflits sont renvoyés d’un coup, l’email portant le code', async () => {
       User.findOne.mockResolvedValue({ emailVerifiedAt: new Date(), pendingEmail: null });
       Tenant.findOne.mockResolvedValue({ id: 'tenant-2' });
@@ -176,7 +176,7 @@ describe('tenantProvisioningService', () => {
     });
   });
 
-  describe('registerSchema — normalisation en amont', () => {
+  describe('registerSchema - normalisation en amont', () => {
     const payload = { ...OWNER, confirmPassword: OWNER.password };
 
     test('le sous-domaine est ramené en minuscules', () => {

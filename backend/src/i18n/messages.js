@@ -446,7 +446,7 @@ function hasMessage(code) {
  * « Base de connaissances » »). Les quelques sites qui ont besoin d'une valeur
  * dynamique dans le message construisent donc leur propre paire localisée ici,
  * puis passent `preTranslated: true` à AppError pour que errorHandler renvoie
- * le texte tel quel — tout en gardant un `code` stable, présent dans MESSAGES,
+ * le texte tel quel - tout en gardant un `code` stable, présent dans MESSAGES,
  * pour les clients qui filtrent dessus. C'est la seule dérogation admise au
  * pattern standard `AppError(message, status, { code })` + `translate(code)`.
  */

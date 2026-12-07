@@ -39,14 +39,14 @@ function renderLayout({ title, body, locale = 'fr' }) {
     + body
     + `<hr style="border:none;border-top:1px solid #e5e5e5;margin:32px 0 16px;">`
     + `<p style="font-size:12px;color:#777777;margin:0;">`
-    + `Voxo Chat — ${help} `
+    + `Voxo Chat - ${help} `
     + `<a href="mailto:${supportEmail}" style="color:#3b82f6;">${supportEmail}</a>.</p>`
     + `</div></body></html>`;
 }
 
 function renderTextFooter(locale = 'fr') {
   const help = locale === 'en' ? 'need help? Email us at' : 'besoin d’aide ? Écrivez-nous à';
-  return `\n\nVoxo Chat — ${help} ${config.app.supportEmail}.`;
+  return `\n\nVoxo Chat - ${help} ${config.app.supportEmail}.`;
 }
 
 module.exports = { escapeHtml, renderButton, renderLayout, renderTextFooter };

@@ -9,7 +9,7 @@ import { hasPermission } from '@/lib/admin-permissions.mjs'
  *
  * `ready` reflète `isInitialized` : tant qu'il est faux, l'état vient du
  * localStorage et peut être périmé. RÈGLE : quand `ready` est faux, ne rien
- * afficher — jamais la branche permissive.
+ * afficher - jamais la branche permissive.
  */
 export function useAdminPermissions() {
   const admin = useAdminAuthStore(state => state.admin)

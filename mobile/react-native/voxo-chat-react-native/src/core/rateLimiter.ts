@@ -3,7 +3,7 @@ import { VoxoLimits } from './limits'
 /**
  * Fenêtre glissante côté client, miroir du rate limit serveur.
  *
- * Le but n'est pas de protéger le serveur — il se protège déjà — mais d'éviter
+ * Le but n'est pas de protéger le serveur - il se protège déjà - mais d'éviter
  * un aller-retour perdu d'avance et d'afficher un message utile avant l'envoi.
  *
  * Rappel de `mobile/CONTRACT.md` : le rate limit serveur est indexé sur l'IP.
@@ -21,7 +21,7 @@ export class VoxoRateLimiter {
   ) {}
 
   /**
-   * Consomme un jeton. `false` si le quota de la fenêtre est atteint — dans ce
+   * Consomme un jeton. `false` si le quota de la fenêtre est atteint - dans ce
    * cas rien n'est consommé, un nouvel essai plus tard reste possible.
    */
   tryConsume(): boolean {

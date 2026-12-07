@@ -326,7 +326,7 @@ const n=this.l().filter(e=>e.sessionId!==t),a=(null==(s=e.find(t=>"user"===t.sen
 n.unshift({sessionId:t,title:a.slice(0,80),endedAt:(new Date).toISOString()}),i(`${it}${this.config.tenantId}`,n.slice(0,30))}async Le(){this.closeMenu(),this.Ot=1
 const t=this.l()
 this.he.replaceChildren(),t.length?t.forEach(t=>{const e=document.createElement("button")
-e.type="button",e.className="_14",e.textContent=`${t.title} — ${new Date(t.endedAt).toLocaleDateString(this.config.locale)}`,e.addEventListener("click",()=>this.$e(t.sessionId)),this.he.appendChild(e)}):this.he.textContent=this.t("noHistory")}async $e(t){var i
+e.type="button",e.className="_14",e.textContent=`${t.title} - ${new Date(t.endedAt).toLocaleDateString(this.config.locale)}`,e.addEventListener("click",()=>this.$e(t.sessionId)),this.he.appendChild(e)}):this.he.textContent=this.t("noHistory")}async $e(t){var i
 const s=await this.api.l(t)
 if(!s.success)throw Error(s.error||this.t("historyUnavailable"))
 this.Ot=0,this.ee=s.data.ee||this.ee,this.De=(null==(i=s.data.assignedAgent)?void 0:i.name)||this.De,this.ue(),this.messages=(s.data.messages||[]).map(t=>({id:t.id||e(),sender:"user"===t.role?"user":"agent"===t.role?"agent":"bot",text:t.content,timestamp:t.timestamp,serverId:t.id,attachments:t.attachments||[]})),this.Gt()}getMediaBaseUrl(){return((this.config.apiUrl||"")+"").replace(/\/?api\/?$/,"").replace(/\/+$/,"")}getTenantLogoUrl(){const t=this.getMediaBaseUrl()

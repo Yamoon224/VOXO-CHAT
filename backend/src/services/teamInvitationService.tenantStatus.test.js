@@ -19,7 +19,7 @@ const service = require('./teamInvitationService');
 
 const TENANT_ID = '11111111-1111-4111-8111-111111111111';
 
-describe('teamInvitationService — état de l’entreprise à l’acceptation', () => {
+describe('teamInvitationService - état de l’entreprise à l’acceptation', () => {
   let transaction;
 
   const pendingInvitation = () => ({

@@ -12,7 +12,7 @@ const adminSupportRoutes = require('./adminSupportRoutes');
  *
  * Volontairement sans `extractTenantFromRequest` : ces routes sont transverses
  * aux tenants. L'étanchéité vient de `authenticateAdmin`, appliqué dans chaque
- * sous-routeur, qui exige un jeton portant `scope: 'admin'` — qu'aucune session
+ * sous-routeur, qui exige un jeton portant `scope: 'admin'` - qu'aucune session
  * tenant ne possède.
  */
 const router = express.Router();

@@ -10,7 +10,7 @@ function Row({ label, value }) {
   return (
     <div className="flex items-baseline justify-between gap-4 py-1.5">
       <span className="text-sm text-muted-foreground">{label}</span>
-      <span className="text-sm font-medium text-right break-all">{value ?? '—'}</span>
+      <span className="text-sm font-medium text-right break-all">{value ?? '-'}</span>
     </div>
   )
 }

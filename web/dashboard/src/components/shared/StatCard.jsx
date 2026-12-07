@@ -7,11 +7,11 @@ import { Card, CardContent } from '@/components/ui/card'
 /**
  * Tuile de statistique, en deux apparences.
  *
- * `banner` (défaut) — bandeau plein et coloré. C'est le rendu historique du
+ * `banner` (défaut) - bandeau plein et coloré. C'est le rendu historique du
  * tableau de bord client : il est reproduit à l'identique pour que l'interface
  * vue par les clients ne bouge pas.
  *
- * `plain` — carte claire à grand chiffre, langage visuel de la plateforme
+ * `plain` - carte claire à grand chiffre, langage visuel de la plateforme
  * d'administration : la couleur ne porte plus l'information, elle se réduit à
  * la pastille d'icône.
  *
@@ -41,7 +41,7 @@ const ICON_COLORS = {
 const DEFAULT_COLOR = 'blue'
 
 function formatValue(value, format, locale) {
-  if (value === null || value === undefined) return '—'
+  if (value === null || value === undefined) return '-'
   if (format === 'time') return `${value}s`
   if (format === 'percent') return `${value}%`
   if (format === 'currency') return value

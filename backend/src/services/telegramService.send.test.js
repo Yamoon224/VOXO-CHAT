@@ -31,7 +31,7 @@ function markdownError() {
   });
 }
 
-describe('telegramService sendMessage — adaptation au canal', () => {
+describe('telegramService sendMessage - adaptation au canal', () => {
   beforeEach(() => jest.clearAllMocks());
 
   it('sends source-based suggestions as a reply keyboard', async () => {
@@ -108,7 +108,7 @@ describe('telegramService sendMessage — adaptation au canal', () => {
   });
 });
 
-describe('telegramService sendMessage — fiabilité de livraison', () => {
+describe('telegramService sendMessage - fiabilité de livraison', () => {
   const context = {
     tenantId: 'tenant-1',
     messageId: 'message-1',

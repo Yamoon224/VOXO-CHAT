@@ -20,13 +20,13 @@ class FakeBackend {
   /// Seulement les `POST /widget/message`.
   ///
   /// Utile parce que `init` déclenche aussi config, quick-replies et
-  /// historique — dont certains en arrière-plan : compter toutes les requêtes
+  /// historique - dont certains en arrière-plan : compter toutes les requêtes
   /// rendrait les assertions dépendantes de l'ordonnancement.
   List<http.Request> get sentMessages => requests
       .where((request) => request.url.path.endsWith('/widget/message'))
       .toList();
 
-  /// Quand false, `GET /widget/conversation/:id` répond 404 — le cas normal
+  /// Quand false, `GET /widget/conversation/:id` répond 404 - le cas normal
   /// d'une session neuve.
   bool conversationExists;
 

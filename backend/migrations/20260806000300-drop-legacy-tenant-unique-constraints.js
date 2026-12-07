@@ -4,7 +4,7 @@
 // recréait une contrainte UNIQUE sur `Tenant.domain` et `Tenant.subdomain` sous
 // un nouveau nom suffixé (Tenant_domain_key1, _key2, … ~180 de chaque).
 //
-// Ces contraintes sont globales — sans clause `deleted_at IS NULL` — donc elles
+// Ces contraintes sont globales - sans clause `deleted_at IS NULL` - donc elles
 // annulent l'effet des index partiels de 20260806000200 : un tenant supprimé
 // continuerait de réserver son sous-domaine à vie. Elles pèsent aussi sur
 // chaque INSERT/UPDATE de la table.

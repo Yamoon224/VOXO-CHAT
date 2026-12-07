@@ -13,7 +13,7 @@ const REPO_README =
   'https://github.com/guijo225/voxo-chat/blob/main/mobile/flutter/voxo_chat/README.md'
 
 /**
- * SDK Flutter — la seule plateforme mobile livrée à ce jour.
+ * SDK Flutter - la seule plateforme mobile livrée à ce jour.
  *
  * Page destinée au propriétaire du chatbot, pas à son développeur : elle dit ce
  * qu'il doit décider et ce qu'il transmet. La référence technique complète reste
@@ -32,7 +32,7 @@ export default function FlutterIntegrationPage() {
         <CardHeader>
           <CardTitle className="text-base">Ce que le mobile change</CardTitle>
           <CardDescription>
-            Votre assistant embarqué nativement dans iOS et Android — avec la reprise par un
+            Votre assistant embarqué nativement dans iOS et Android - avec la reprise par un
             conseiller, les pièces jointes et la notation.
           </CardDescription>
         </CardHeader>
@@ -82,13 +82,13 @@ export default function FlutterIntegrationPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <DocCodeBlock code={snippet} label="Flutter — mise en route" language="dart" />
+          <DocCodeBlock code={snippet} label="Flutter - mise en route" language="dart" />
 
           <div className="space-y-1 text-sm">
             <h3 className="font-semibold">Autorisations à prévoir</h3>
             <p className="text-muted-foreground">
               Seulement si vous laissez les pièces jointes actives. Sur iOS, deux descriptions
-              d&apos;usage sont à ajouter dans <code>Info.plist</code> —{' '}
+              d&apos;usage sont à ajouter dans <code>Info.plist</code> -{' '}
               <code>NSPhotoLibraryUsageDescription</code> et <code>NSCameraUsageDescription</code>.
               Sur Android, rien à déclarer.
             </p>
@@ -107,7 +107,7 @@ export default function FlutterIntegrationPage() {
             <a className="underline" href={REPO_README} target="_blank" rel="noopener noreferrer">
               Référence complète du SDK Flutter
             </a>{' '}
-            — API, thème, interface sur mesure, tests.
+            - API, thème, interface sur mesure, tests.
           </p>
         </CardContent>
       </SurfaceCard>

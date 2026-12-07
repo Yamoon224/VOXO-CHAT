@@ -93,7 +93,7 @@ export function AdminSidebar({ admin, sidebarOpen, setSidebarOpen }) {
                 {admin?.firstName} {admin?.lastName}
               </p>
               <Badge variant="secondary" className="mt-1 text-xs">
-                {admin?.role?.name || '—'}
+                {admin?.role?.name || '-'}
               </Badge>
             </div>
           </div>

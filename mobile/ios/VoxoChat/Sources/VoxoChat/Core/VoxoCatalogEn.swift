@@ -1,4 +1,4 @@
-// Catalogue anglais — voir VoxoCatalogFr pour la règle de parité.
+// Catalogue anglais - voir VoxoCatalogFr pour la règle de parité.
 let voxoCatalogEn: [String: String] = [
     "openChat": "Open chat",
     "close": "Close",

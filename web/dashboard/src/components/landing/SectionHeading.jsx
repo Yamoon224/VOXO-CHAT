@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils';
 
 /**
  * En-tête de section : deux lignes de **même serif et même taille**, la seconde
- * en gris. C'est le motif typographique dominant du design de référence — ne pas
+ * en gris. C'est le motif typographique dominant du design de référence - ne pas
  * réduire l'accent à un sous-titre plus petit.
  */
 export function SectionHeading({

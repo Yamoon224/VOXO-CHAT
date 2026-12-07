@@ -10,7 +10,7 @@ class VoxoExampleApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'VOXO Chat — démo',
+        title: 'VOXO Chat - démo',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(colorSchemeSeed: const Color(0xff3b82f6)),
         darkTheme: ThemeData(
@@ -24,7 +24,7 @@ class VoxoExampleApp extends StatelessWidget {
 /// Écran d'accueil de la démo : on saisit l'adresse du backend et le tenant,
 /// puis on ouvre le chat.
 ///
-/// Une vraie application ne demanderait rien de tout ça — elle câblerait
+/// Une vraie application ne demanderait rien de tout ça - elle câblerait
 /// `apiUrl` et `tenantId` en dur ou via sa configuration d'environnement.
 class HomePage extends StatefulWidget {
   const HomePage({super.key});

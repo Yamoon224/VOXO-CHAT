@@ -25,7 +25,7 @@ const verificationParams = {
 const failureLogs = errorSpy =>
   errorSpy.mock.calls.map(([line]) => JSON.parse(line)).filter(e => e.eventType === 'email.failed');
 
-describe('emailService — journalisation des échecs', () => {
+describe('emailService - journalisation des échecs', () => {
   let send;
   let errorSpy;
 

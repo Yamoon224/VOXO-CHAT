@@ -21,7 +21,7 @@ import 'voxo_typing_sender.dart';
 /// responsabilité en soi : la rassembler ici garde le controller concentré sur
 /// ce qu'il expose plutôt que sur la façon dont il est monté.
 ///
-/// Les rappels viennent du controller — c'est lui qui sait notifier ses
+/// Les rappels viennent du controller - c'est lui qui sait notifier ses
 /// auditeurs et remonter une erreur à l'utilisateur.
 class VoxoControllerDeps {
   VoxoControllerDeps({

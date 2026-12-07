@@ -12,7 +12,7 @@ struct VoxoBlock: Equatable {
 }
 
 /// Découpe un message en blocs : paragraphes, listes (à puces ou numérotées) et blocs de
-/// code. Volontairement minimal — pas de titres, tableaux ni HTML. Au-delà de `maxLength`,
+/// code. Volontairement minimal - pas de titres, tableaux ni HTML. Au-delà de `maxLength`,
 /// le texte reste brut (garde-fou de performance).
 enum VoxoBlockParser {
     static let maxLength = 8000

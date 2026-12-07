@@ -9,7 +9,7 @@ const CONFIG_ROWS = [
   ['URL', 'https://api.ma-boutique.com/v1/orders/{order_id}/status'],
   ['En-têtes', '{ "Authorization": "Bearer {{secret}}" }'],
   ['Secret', 'la clé API en lecture seule dédiée à cette intégration'],
-  ['Délai / Statut', '5000 ms — active'],
+  ['Délai / Statut', '5000 ms - active'],
 ]
 
 const PARAMETERS_SCHEMA_EXAMPLE = `{

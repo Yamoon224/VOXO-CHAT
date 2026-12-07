@@ -14,7 +14,7 @@ import { useTranslations } from 'next-intl'
 
 // Notifications push des applications mobiles. Les identifiants d'envoi (compte de service FCM,
 // clé APNs) sont ceux de l'application du client, pas ceux de VOXO : ils sont chiffrés côté serveur
-// et ne sont JAMAIS renvoyés — les champs secrets sont en écriture seule.
+// et ne sont JAMAIS renvoyés - les champs secrets sont en écriture seule.
 const EMPTY_APNS = { keyId: '', teamId: '', bundleId: '', sandbox: false, privateKey: '' }
 
 export function MobilePushCard({ readOnly = true }) {

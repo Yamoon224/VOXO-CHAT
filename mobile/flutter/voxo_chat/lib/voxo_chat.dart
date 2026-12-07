@@ -1,7 +1,7 @@
 /// SDK d'intégration VOXO Chat pour Flutter.
 ///
 /// Deux couches, séparées à dessein :
-/// - le **core** ([VoxoController] et ce qu'il expose) — réseau, session,
+/// - le **core** ([VoxoController] et ce qu'il expose) - réseau, session,
 ///   état ; utilisable seul pour construire son propre écran de chat ;
 /// - l'**UI** prête à l'emploi, construite par-dessus.
 ///

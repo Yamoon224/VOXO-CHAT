@@ -22,7 +22,7 @@ const TENANT_ID = '11111111-1111-4111-8111-111111111111';
 const OTHER_TENANT_ID = '22222222-2222-4222-8222-222222222222';
 const EMAIL = 'invitee@example.com';
 
-describe('teamInvitationService — disponibilité de l’email', () => {
+describe('teamInvitationService - disponibilité de l’email', () => {
   const tenant = { id: TENANT_ID, name: 'Acme' };
   const actor = { id: 'owner-1', role: 'owner', firstName: 'Ada', lastName: 'Lovelace' };
   let transaction;

@@ -27,7 +27,7 @@ export function PendingInvitations({ actorRole, invitations, loading, onResend, 
                 {expired ? t('invitationExpired') : t('invitationExpiresOn', { date: formatDateShort(invitation.expiresAt, locale) })}
               </div>
               {/* Accès en lecture seule : pour les changer, révoquer puis
-                  réinviter — une invitation en attente ne s'édite pas. */}
+                  réinviter - une invitation en attente ne s'édite pas. */}
               <div className="mt-2">
                 <PermissionsSummary permissions={invitation.permissions} />
               </div>

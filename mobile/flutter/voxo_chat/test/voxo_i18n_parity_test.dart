@@ -6,7 +6,7 @@ import 'package:voxo_chat/voxo_chat.dart';
 /// (`mobile/react-native/voxo-chat-react-native/src/i18n.ts`) et ce SDK
 /// Flutter (`lib/src/voxo_i18n.dart`). Recopié ici en dur plutôt qu'importé :
 /// les trois packages n'ont pas de dépendance commune, et c'est justement la
-/// dérive silencieuse entre eux que ce test doit attraper — si l'un des
+/// dérive silencieuse entre eux que ce test doit attraper - si l'un des
 /// fichiers change une formulation sans répercuter les deux autres, ce test
 /// casse et le signale.
 ///

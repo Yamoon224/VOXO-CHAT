@@ -105,7 +105,7 @@ module.exports = {
     topK: Math.max(1, parseInt(process.env.RAG_TOP_K, 10) || 5),
   },
   agentAction: {
-    // Clé hexadécimale 32 octets (64 caractères) — générer avec `openssl rand -hex 32`.
+    // Clé hexadécimale 32 octets (64 caractères) - générer avec `openssl rand -hex 32`.
     encryptionKey: process.env.AGENT_ACTION_ENCRYPTION_KEY,
     maxToolIterations: Math.max(1, parseInt(process.env.AGENT_ACTION_MAX_ITERATIONS, 10) || 2),
     maxTokensPerTurn: agentMaxTokensPerTurn,

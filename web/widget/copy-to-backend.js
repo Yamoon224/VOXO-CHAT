@@ -62,7 +62,7 @@ if (gzipSize > MAX_GZIP_BYTES) {
 if (overruns.length > 0) {
     console.error(`\n❌ Budget du bundle dépassé : ${overruns.join(', ')}`);
     console.error('   Allégez le widget ou révisez le budget dans copy-to-backend.js,');
-    console.error('   widget/README.md et WIDGET.md — les trois doivent rester alignés.');
+    console.error('   widget/README.md et WIDGET.md - les trois doivent rester alignés.');
     process.exit(1);
 }
 

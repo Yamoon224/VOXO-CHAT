@@ -126,7 +126,7 @@ export function Sidebar({ tenant, sidebarOpen, setSidebarOpen }) {
               <span className="flex-shrink-0 text-xs text-muted-foreground">
                 {quota
                   ? `${quota.messages.used} / ${quota.messages.unlimited ? '∞' : quota.messages.limit}`
-                  : '—'}
+                  : '-'}
               </span>
             </div>
             {quota && !quota.messages.unlimited && (

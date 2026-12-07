@@ -10,8 +10,8 @@ import 'voxo_limits.dart';
 import 'voxo_socket.dart';
 import '../voxo_i18n.dart';
 
-/// Branche les signaux extérieurs — flux temps réel, inactivité, santé du
-/// service — sur l'état de la conversation.
+/// Branche les signaux extérieurs - flux temps réel, inactivité, santé du
+/// service - sur l'état de la conversation.
 ///
 /// Le controller expose une API publique ; ce binder traduit ce qui arrive tout
 /// seul. Il ne décide de rien : il applique et prévient via ses rappels.
@@ -49,7 +49,7 @@ class VoxoRealtimeBinder {
   int get reminderCount => _inactivity?.reminderCount ?? 0;
 
   /// Branche le flux temps réel, et la surveillance d'inactivité si
-  /// [enableInactivity] — l'application hôte peut préférer gérer elle-même le
+  /// [enableInactivity] - l'application hôte peut préférer gérer elle-même le
   /// cycle de vie de la conversation.
   void start({int reminderCount = 0, bool enableInactivity = true}) {
     _subscription ??= _sync.events.listen(_onEvent);

@@ -53,9 +53,9 @@ export function BillingTab({ billing }) {
         <CardHeader><CardTitle>{t('currentPlan')}</CardTitle><CardDescription>{t('usageRealtime')}</CardDescription></CardHeader>
         <CardContent>
           <label className="mb-4 block text-sm font-medium">{t('displayCurrency')} <select className="ml-2 rounded border px-2 py-1" value={billing.currency} onChange={(event) => billing.updateCurrency(event.target.value)}><option value="EUR">Euro (€)</option><option value="USD">Dollar ($)</option><option value="XOF">FCFA</option></select></label>
-          <p className="text-lg font-semibold">{billing.quota?.planLabel || '—'}</p>
+          <p className="text-lg font-semibold">{billing.quota?.planLabel || '-'}</p>
           <p className="text-sm text-muted-foreground">
-            {billing.quota ? t('messagesThisMonth', { used: billing.quota.messages.used, limit: billing.quota.messages.unlimited ? '∞' : billing.quota.messages.limit }) : '—'}
+            {billing.quota ? t('messagesThisMonth', { used: billing.quota.messages.used, limit: billing.quota.messages.unlimited ? '∞' : billing.quota.messages.limit }) : '-'}
           </p>
           {billing.pendingRequest && <p className="mt-3 text-sm text-amber-700">{t('pendingRequest', { plan: billing.pendingRequest.requestedPlan })}</p>}
         </CardContent>

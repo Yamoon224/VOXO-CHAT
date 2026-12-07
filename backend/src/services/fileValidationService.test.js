@@ -44,7 +44,7 @@ describe('safeFilename', () => {
   });
 });
 
-describe('validateUpload — formats acceptés', () => {
+describe('validateUpload - formats acceptés', () => {
   test.each([
     ['doc.pdf', PDF, 'knowledge', 'document'],
     ['note.docx', DOCX, 'knowledge', 'document'],
@@ -60,7 +60,7 @@ describe('validateUpload — formats acceptés', () => {
   });
 });
 
-describe('validateUpload — rejets', () => {
+describe('validateUpload - rejets', () => {
   test('refuse une image renommée en .pdf (signature incohérente)', () => {
     expectRejection(() => validateUpload(JPEG, 'faux.pdf', 'application/pdf'), 'FILE_SIGNATURE_MISMATCH');
   });

@@ -42,7 +42,7 @@ describe('adminTenantStatusService', () => {
     emailService.sendBestEffort.mockResolvedValue(true);
   });
 
-  describe('setStatus — blocage', () => {
+  describe('setStatus - blocage', () => {
     test('disconnects external channels before deactivating', async () => {
       const tenant = buildTenant();
       tenantService.findTenantOrFail.mockResolvedValue(tenant);
@@ -110,7 +110,7 @@ describe('adminTenantStatusService', () => {
     });
   });
 
-  describe('setStatus — déblocage', () => {
+  describe('setStatus - déblocage', () => {
     test('reactivates without touching external channels', async () => {
       const tenant = buildTenant({ isActive: false });
       tenantService.findTenantOrFail.mockResolvedValue(tenant);

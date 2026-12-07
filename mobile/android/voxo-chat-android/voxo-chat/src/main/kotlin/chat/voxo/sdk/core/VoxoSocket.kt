@@ -120,7 +120,7 @@ internal class VoxoSocket(
 
     /**
      * Seule trame montante du socket : l'aperçu de saisie (voir CONTRACT.md). `false` si le socket n'est pas
-     * ouvert — le texte est alors simplement perdu, il ne sera pas rejoué.
+     * ouvert - le texte est alors simplement perdu, il ne sera pas rejoué.
      */
     fun sendTyping(text: String): Boolean {
         val current = socket ?: return false

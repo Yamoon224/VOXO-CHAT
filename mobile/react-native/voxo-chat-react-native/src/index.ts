@@ -2,7 +2,7 @@
  * SDK d'intégration VOXO Chat pour React Native.
  *
  * Deux couches, séparées à dessein :
- * - le **core** (`VoxoClient` et ce qu'il expose) — TypeScript pur, sans React
+ * - le **core** (`VoxoClient` et ce qu'il expose) - TypeScript pur, sans React
  *   ni module natif ; utilisable seul pour construire son propre écran de chat ;
  * - l'**UI** prête à l'emploi, construite par-dessus.
  *

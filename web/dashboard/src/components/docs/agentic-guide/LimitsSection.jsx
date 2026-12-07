@@ -32,7 +32,7 @@ export function LimitsSection() {
 
       <p>
         Si un plafond est atteint en cours de réponse, le chatbot est simplement forcé de conclure par une
-        réponse texte sans nouvel appel — le visiteur reçoit toujours une réponse, potentiellement moins
+        réponse texte sans nouvel appel - le visiteur reçoit toujours une réponse, potentiellement moins
         précise que si l&apos;action avait pu aller au bout.
       </p>
     </DocSection>

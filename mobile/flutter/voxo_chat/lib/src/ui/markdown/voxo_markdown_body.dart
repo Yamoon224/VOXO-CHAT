@@ -8,8 +8,8 @@ import 'voxo_safe_url.dart';
 
 /// Affiche le contenu d'un message.
 ///
-/// En Markdown, seul le sous-ensemble du widget web est reconnu — gras,
-/// italique, code, liens, listes, blocs de code — pour que la même réponse
+/// En Markdown, seul le sous-ensemble du widget web est reconnu - gras,
+/// italique, code, liens, listes, blocs de code - pour que la même réponse
 /// s'affiche pareil sur le web et sur mobile. En mode texte, seules les URL
 /// sont rendues cliquables.
 class VoxoMarkdownBody extends StatefulWidget {

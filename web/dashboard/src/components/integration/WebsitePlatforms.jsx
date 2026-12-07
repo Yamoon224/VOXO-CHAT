@@ -10,7 +10,7 @@ import { SurfaceCard } from '@/components/shared/SurfaceCard'
  * Statuts repris tels quels de l'ancien onglet.
  *
  * `pending` signale une plateforme dont l'installation n'a pas encore été
- * validée en conditions réelles — ce n'est pas la même chose que « ne marche
+ * validée en conditions réelles - ce n'est pas la même chose que « ne marche
  * pas », et pas la même chose non plus qu'une plateforme vérifiée.
  */
 const PLATFORMS = [

@@ -661,7 +661,7 @@ router.use((error, req, res, _next) => {
   // Une AppError porte déjà un statut, un code et un message français destiné
   // à l'utilisateur : on la relaie telle quelle.
   // Attention : `AppError.status` vaut 'fail'/'error', ce n'est pas un code
-  // HTTP — c'est `statusCode` qu'il faut lire.
+  // HTTP - c'est `statusCode` qu'il faut lire.
   if (error.isOperational && Number.isInteger(error.statusCode)) {
     return res.status(error.statusCode).json({
       success: false,

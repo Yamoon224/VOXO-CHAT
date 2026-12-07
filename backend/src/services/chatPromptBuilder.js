@@ -11,7 +11,7 @@ const TONE_PRESETS = Object.freeze({
 });
 const TONE_VALUES = Object.freeze(Object.keys(TONE_PRESETS));
 const SOCIAL_ONLY_NOTE =
-  'NOTE : le dernier message du visiteur est purement social — applique la branche 1.';
+  'NOTE : le dernier message du visiteur est purement social - applique la branche 1.';
 const MAX_HISTORY_MESSAGES = 10;
 const MAX_CUSTOM_INSTRUCTIONS_LENGTH = 2000;
 const LANGUAGE_LABELS = Object.freeze({ fr: 'français', en: 'English' });
@@ -147,7 +147,7 @@ ${toolsAvailable ? buildToolsRules() : ''}
 SUJETS QUE TU PEUX PROPOSER :
 ${topics}
 
-COMMENT RÉPONDRE — choisis UNE seule branche :
+COMMENT RÉPONDRE - choisis UNE seule branche :
 1. MESSAGE SOCIAL (salutation, remerciement, politesse, au revoir, humour, « comment ça va », question sur toi) : réponds chaleureusement en 1 à 2 phrases, sans citer de source et SANS dire que tu ne peux pas répondre. Enchaîne naturellement en proposant ton aide ou l'un des sujets ci-dessus.
 2. QUESTION SUR ${displayName} COUVERTE PAR LES SOURCES ENTREPRISE : réponds directement, uniquement à partir des SOURCES ENTREPRISE. Pour une demande de produits ou modèles disponibles, cite seulement ceux qui sont listés. S'il n'y en a qu'un, dis clairement que c'est le seul actuellement référencé, puis propose de passer commande ou de contacter un conseiller pour un besoin non listé. Tu peux analyser la pièce jointe sans transformer son contenu en fait vérifié sur l'entreprise.
 3. QUESTION NON COUVERTE, image sans rapport, ou sujet étranger à ${displayName} : réponds en une phrase simple, sans explication technique. Pour un besoin commercial absent de l'offre listée, propose de contacter un conseiller. Pour un autre sujet, invite brièvement à reformuler autour des sujets disponibles. Ne présente jamais ce cas comme une erreur de lecture de l'image.

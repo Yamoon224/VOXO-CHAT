@@ -6,7 +6,7 @@ import '../voxo_i18n.dart';
 /// l'erreur vient du serveur, c'est le champ `error` de l'enveloppe relayé tel
 /// quel : le backend le rédige déjà pour l'utilisateur (voir
 /// `mobile/CONTRACT.md`). Le SDK ne compose un message que pour ce que le
-/// serveur ne peut pas dire — perte de réseau, délai dépassé, validation locale.
+/// serveur ne peut pas dire - perte de réseau, délai dépassé, validation locale.
 class VoxoException implements Exception {
   const VoxoException(this.message, {this.code, this.statusCode});
 
@@ -47,7 +47,7 @@ class VoxoException implements Exception {
   bool get isQuotaExceeded => code == 'QUOTA_EXCEEDED';
 
   /// Ressource absente. Sur `GET /widget/conversation/:sessionId`, c'est le cas
-  /// normal d'une session neuve — à traiter comme « pas d'historique ».
+  /// normal d'une session neuve - à traiter comme « pas d'historique ».
   bool get isNotFound => statusCode == 404;
 
   /// Le réseau a fait défaut : un retour de connexion peut suffire à réussir.

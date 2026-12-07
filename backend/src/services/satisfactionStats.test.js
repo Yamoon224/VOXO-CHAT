@@ -85,7 +85,7 @@ describe('satisfactionStats.averageRating', () => {
   });
 });
 
-describe('satisfactionStats — fragment SQL', () => {
+describe('satisfactionStats - fragment SQL', () => {
   /**
    * Le filtre doit porter sur la valeur extraite. `IS NOT NULL` sur
    * `metadata->'feedbackSentiment'` ne détecte pas un JSON `null`, et

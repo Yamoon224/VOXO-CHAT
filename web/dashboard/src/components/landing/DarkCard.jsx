@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 
-/** Carte sombre pleine du design de référence — pas de verre, pas de flou. */
+/** Carte sombre pleine du design de référence - pas de verre, pas de flou. */
 export function DarkCard({ as: Tag = 'div', className, children, ...props }) {
   return (
     <Tag

@@ -32,13 +32,13 @@ dependencies {
 
 Votre projet doit déclarer les plugins `org.jetbrains.kotlin.plugin.compose` et
 `org.jetbrains.kotlin.plugin.serialization` à la même version de Kotlin que le SDK
-(2.2.20) — voir [`build.gradle.kts`](build.gradle.kts). La publication sur Maven
+(2.2.20) - voir [`build.gradle.kts`](build.gradle.kts). La publication sur Maven
 Central est une action explicite et séparée : elle n'a pas encore eu lieu.
 
 ## Démarrage
 
 `apiUrl` et `tenantId` se trouvent dans l'onglet **Intégration** de votre dashboard
-VOXO. Le `tenantId` n'est pas un secret — il est déjà public dans le `<script>` du
+VOXO. Le `tenantId` n'est pas un secret - il est déjà public dans le `<script>` du
 widget web.
 
 ```kotlin
@@ -60,7 +60,7 @@ saisie en amont.
 
 Un `VoxoController` porte une conversation. Gardez-le vivant tant que l'utilisateur
 peut y revenir (typiquement dans un `ViewModel` ou un conteneur d'injection) et
-appelez `dispose()` quand vous en avez fini — c'est ce qui ferme le WebSocket.
+appelez `dispose()` quand vous en avez fini - c'est ce qui ferme le WebSocket.
 Appelez-le depuis le **thread principal**.
 
 ### Langue (FR/EN)
@@ -76,7 +76,7 @@ sélecteur FR/EN dans l'en-tête de `VoxoChatView`.
 
 Le SDK envoie le *package name* de votre application (`X-App-Id` en REST, `appId` sur le WebSocket) : il le détecte
 seul. Le propriétaire du chatbot peut ainsi limiter les applications autorisées depuis son dashboard. C'est un
-garde-fou contre l'usage involontaire, **pas** une authentification — l'en-tête est déclaratif. Pour forcer une
+garde-fou contre l'usage involontaire, **pas** une authentification - l'en-tête est déclaratif. Pour forcer une
 autre valeur : `VoxoConfig(…, appId = "com.exemple.app")`.
 
 ### Notifications push
@@ -91,8 +91,8 @@ FirebaseMessaging.getInstance().token.addOnSuccessListener { token ->
 // À la déconnexion de l'utilisateur : voxo.unregisterPushToken()
 ```
 
-Le jeton est lié à la conversation courante et relié automatiquement à chaque nouvelle session. Sans effet — et sans
-erreur — si le propriétaire n'a pas activé les notifications mobiles. Le serveur n'envoie une notification que si
+Le jeton est lié à la conversation courante et relié automatiquement à chaque nouvelle session. Sans effet - et sans
+erreur - si le propriétaire n'a pas activé les notifications mobiles. Le serveur n'envoie une notification que si
 l'application n'a **pas** de connexion temps réel ouverte. Votre `FirebaseMessagingService` affiche la notification
 (titre = nom du conseiller, `data["type"] == "voxo.agent_message"`, `data["sessionId"]`) ; un toucher ouvre
 `VoxoChatView`, qui recharge l'historique.
@@ -107,7 +107,7 @@ appelez `voxo.notifyTyping(texte)` à chaque modification. Pour le désactiver c
 ### Historique des conversations
 
 `VoxoChatView` propose, dans le menu ⋮ de l'en-tête, la liste des conversations terminées (30 jours, 30 au plus) et leur
-relecture **en lecture seule** — la conversation active n'est pas modifiée. Pour une UI sur mesure :
+relecture **en lecture seule** - la conversation active n'est pas modifiée. Pour une UI sur mesure :
 `voxo.history()` puis `voxo.archivedConversation(sessionId)`. Une conversation purgée côté serveur donne
 `HISTORY_UNAVAILABLE`.
 
@@ -187,11 +187,11 @@ ne demande aucune permission de stockage : rien d'autre à déclarer.
 
 Un backend VOXO lancé sur votre machine est servi en HTTP simple :
 
-- **Émulateur Android** : `localhost` désigne l'émulateur. Utilisez `10.0.2.2` —
+- **Émulateur Android** : `localhost` désigne l'émulateur. Utilisez `10.0.2.2` -
   `http://10.0.2.2:3000/api`.
 - **HTTP en clair** : bloqué depuis Android 9. Ajoutez
   `android:usesCleartextTraffic="true"` dans le manifeste d'un build de **debug**
-  uniquement (`src/debug/AndroidManifest.xml`) — jamais dans le manifeste principal.
+  uniquement (`src/debug/AndroidManifest.xml`) - jamais dans le manifeste principal.
 
 ## Ce que le SDK fait pour vous
 
@@ -206,7 +206,7 @@ Un backend VOXO lancé sur votre machine est servi en HTTP simple :
   des tailles avant tout appel réseau
 - Rate limiting client aligné sur le serveur, relances puis clôture automatique après
   inactivité
-- Messages d'erreur FR/EN — ceux du SDK via `VoxoI18n`, ceux du backend relayés tels
+- Messages d'erreur FR/EN - ceux du SDK via `VoxoI18n`, ceux du backend relayés tels
   quels
 
 ## Limites imposées par le serveur
@@ -245,4 +245,4 @@ adb shell am start -n chat.voxo.example/.MainActivity --es tenantId <uuid>
 
 ## Licence
 
-Logiciel propriétaire, tous droits réservés — voir [`LICENSE`](LICENSE). Son usage est réservé aux clients VOXO Chat dans le cadre de leur contrat ; la publication sur un registre public est exclue.
+Logiciel propriétaire, tous droits réservés - voir [`LICENSE`](LICENSE). Son usage est réservé aux clients VOXO Chat dans le cadre de leur contrat ; la publication sur un registre public est exclue.

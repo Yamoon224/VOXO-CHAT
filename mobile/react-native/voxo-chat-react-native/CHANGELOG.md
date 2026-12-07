@@ -28,7 +28,7 @@ décrit dans `mobile/CONTRACT.md`. Contrat public aligné sur le SDK Flutter.
 
 ### Core (TypeScript pur, sans React ni module natif)
 
-- `VoxoClient` — état observable de la conversation : envoi, réception, statut de
+- `VoxoClient` - état observable de la conversation : envoi, réception, statut de
   livraison, renvoi d'un message en échec sans re-téléverser ses pièces jointes
 - Configuration distante via `GET /widget/config` et suggestions de démarrage via
   `GET /widget/quick-replies`
@@ -46,10 +46,10 @@ décrit dans `mobile/CONTRACT.md`. Contrat public aligné sur le SDK Flutter.
 
 ### React et UI
 
-- `VoxoProvider` — met le client à disposition et le branche sur `AppState` :
+- `VoxoProvider` - met le client à disposition et le branche sur `AppState` :
   reconnexion et resynchronisation au retour au premier plan
-- `useVoxo` / `useVoxoSnapshot` — abonnement via `useSyncExternalStore`
-- `VoxoChatView` — écran de chat complet ; `VoxoLauncher` — bulle flottante
+- `useVoxo` / `useVoxoSnapshot` - abonnement via `useSyncExternalStore`
+- `VoxoChatView` - écran de chat complet ; `VoxoLauncher` - bulle flottante
 - Thème dérivé de la couleur d'accent du tenant, clair et sombre, surchargeable
 - Rendu Markdown restreint au même sous-ensemble que le widget web, avec filtrage
   des schémas d'URL

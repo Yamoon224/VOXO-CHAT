@@ -142,7 +142,7 @@ class VoxoSocket {
   }
 
   /// Seule trame montante : l'aperçu de saisie (voir `CONTRACT.md`). `false` si
-  /// le socket n'est pas ouvert — le texte est alors perdu, jamais rejoué.
+  /// le socket n'est pas ouvert - le texte est alors perdu, jamais rejoué.
   bool sendTyping(String text) {
     final channel = _channel;
     if (channel == null || !_isOpen) return false;

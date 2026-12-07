@@ -11,7 +11,7 @@ import '../../voxo_i18n.dart';
 /// Pièces jointes préparées mais pas encore rattachées à un message.
 ///
 /// L'état d'envoi est visible : tant qu'une pièce tourne, le message ne peut
-/// pas partir — son identifiant serveur n'existe pas encore.
+/// pas partir - son identifiant serveur n'existe pas encore.
 class VoxoPendingAttachments extends StatelessWidget {
   const VoxoPendingAttachments({
     required this.queue,

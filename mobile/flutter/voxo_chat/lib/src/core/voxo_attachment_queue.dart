@@ -11,7 +11,7 @@ import 'voxo_uuid.dart';
 
 /// File des pièces jointes en attente d'être rattachées à un message.
 ///
-/// Chaque élément traverse trois états — compression, envoi, prêt — repris de
+/// Chaque élément traverse trois états - compression, envoi, prêt - repris de
 /// `widget/src/attachments.js`. Une pièce qui échoue est retirée de la file : le
 /// serveur n'a rien à en faire, et l'utilisateur est prévenu par [onError].
 class VoxoAttachmentQueue {
@@ -57,7 +57,7 @@ class VoxoAttachmentQueue {
 
   int get remainingSlots => maxFiles - _items.length;
 
-  /// Ajoute des fichiers : compression, validation, puis envoi, dans cet ordre —
+  /// Ajoute des fichiers : compression, validation, puis envoi, dans cet ordre -
   /// la limite de taille porte sur ce qui part réellement sur le réseau.
   Future<void> addAll(List<String> paths) async {
     if (paths.isEmpty) return;

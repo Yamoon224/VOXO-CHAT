@@ -60,7 +60,7 @@ function formatSize(bytes) {
 }
 
 /**
- * Valide un fichier déjà compressé. Retourne { valid, error } — le message
+ * Valide un fichier déjà compressé. Retourne { valid, error } - le message
  * d'erreur est destiné à l'utilisateur final, donc en français.
  */
 export function validateFile(file, context = 'knowledge') {
@@ -111,7 +111,7 @@ function withExtension(filename, extension) {
  * Réduit une image côté navigateur avant l'envoi : au plus 2048 px sur le plus
  * grand côté, ré-encodée en WebP (repli JPEG si le navigateur ne sait pas
  * produire de WebP). Le fichier d'origine est conservé si la compression ne
- * fait rien gagner, si le format n'est pas une image, ou en cas d'échec —
+ * fait rien gagner, si le format n'est pas une image, ou en cas d'échec -
  * la validation de taille s'applique ensuite au résultat.
  */
 export async function compressImage(file, options = {}) {

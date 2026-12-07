@@ -171,7 +171,7 @@ export class VoxoSocket {
 
   /**
    * Seule trame montante du socket : l'aperçu de saisie (voir `CONTRACT.md`).
-   * `false` si le socket n'est pas ouvert — le texte est alors perdu, il ne
+   * `false` si le socket n'est pas ouvert - le texte est alors perdu, il ne
    * sera pas rejoué.
    */
   sendTyping(text: string): boolean {

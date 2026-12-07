@@ -13,15 +13,15 @@ export function TestSection() {
   return (
     <DocSection id="tester" title="Tester avant d'activer">
       <p>
-        Le bouton <strong>&laquo; Tester &raquo;</strong> déclenche un appel réel vers votre endpoint — ce n&apos;est
-        pas une simulation — et affiche la réponse brute. C&apos;est le meilleur moyen de vérifier que
+        Le bouton <strong>&laquo; Tester &raquo;</strong> déclenche un appel réel vers votre endpoint - ce n&apos;est
+        pas une simulation - et affiche la réponse brute. C&apos;est le meilleur moyen de vérifier que
         l&apos;URL, l&apos;authentification et le format de réponse sont corrects avant d&apos;exposer l&apos;action aux
         visiteurs de votre site.
       </p>
 
       <DocCallout variant="warning" title="Le test n'envoie aucun paramètre">
         Ce bouton appelle votre action sans argument. Si l&apos;action a des paramètres obligatoires, le test
-        peut renvoyer une erreur côté de votre API — cela ne veut pas forcément dire que la configuration
+        peut renvoyer une erreur côté de votre API - cela ne veut pas forcément dire que la configuration
         est fausse. Vérifiez surtout que l&apos;appel atteint bien votre serveur et que l&apos;authentification
         passe.
       </DocCallout>

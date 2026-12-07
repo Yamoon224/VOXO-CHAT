@@ -26,7 +26,7 @@ const parametersSchemaJoi = Joi.object({
 });
 
 // Pas de `.default({})` ici : ce schéma est réutilisé tel quel pour la mise à
-// jour partielle, où une clé absente doit rester absente du payload validé —
+// jour partielle, où une clé absente doit rester absente du payload validé -
 // un défaut au niveau du champ la ferait apparaître à chaque update et
 // écraserait silencieusement les en-têtes déjà enregistrés. Le défaut « objet
 // vide » à la création est appliqué côté service (`agentActionService.create`).

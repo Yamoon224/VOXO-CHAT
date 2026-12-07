@@ -10,8 +10,8 @@ import { useTranslations, useLocale } from 'next-intl'
 /**
  * Raccourcis vers les trois gestes de démarrage.
  *
- * La pastille d'icône garde une couleur — elle identifie l'action d'un coup
- * d'œil — mais le bloc entier ne se peint plus en bleu, orange ou violet :
+ * La pastille d'icône garde une couleur - elle identifie l'action d'un coup
+ * d'œil - mais le bloc entier ne se peint plus en bleu, orange ou violet :
  * trois panneaux colorés pour trois liens noyaient le reste de la page.
  */
 const ACTIONS = [

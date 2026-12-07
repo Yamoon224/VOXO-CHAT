@@ -16,7 +16,7 @@ import 'widgets/voxo_rating_sheet.dart';
 /// core. Une application qui veut sa propre interface peut ignorer cet écran et
 /// s'abonner directement au controller.
 ///
-/// L'appelant reste propriétaire du controller — le disposer ici casserait un
+/// L'appelant reste propriétaire du controller - le disposer ici casserait un
 /// controller partagé entre plusieurs écrans.
 class VoxoChatView extends StatefulWidget {
   const VoxoChatView({

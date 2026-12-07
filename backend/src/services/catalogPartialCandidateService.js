@@ -6,7 +6,7 @@ function hasUsefulData(candidate = {}) {
 }
 
 function provisionalTitle(pageNumber, index) {
-  return `Produit à vérifier — page ${pageNumber || 1} — n°${index + 1}`;
+  return `Produit à vérifier - page ${pageNumber || 1} - n°${index + 1}`;
 }
 
 function missingFields(candidate = {}, hasAsset = Boolean(candidate.assetBuffer)) {

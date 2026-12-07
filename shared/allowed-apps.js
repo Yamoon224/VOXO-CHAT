@@ -1,4 +1,4 @@
-// Identifiants d'application autorisés pour le mobile — pendant de allowed-domains.js.
+// Identifiants d'application autorisés pour le mobile - pendant de allowed-domains.js.
 // Voir mobile/CONTRACT.md, « Identifiant d'application ». Aucune API Node : ce module est
 // aussi importé par le dashboard.
 

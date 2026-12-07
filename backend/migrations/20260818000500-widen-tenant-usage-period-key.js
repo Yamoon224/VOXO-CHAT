@@ -3,7 +3,7 @@
 /**
  * Le quota journalier utilise une clé de période « YYYY-MM-DD » (10 caractères).
  * La colonne est en varchar(7) : Postgres REJETTE la valeur, il ne la tronque
- * pas — sans cet élargissement, tout comptage journalier échoue en écriture.
+ * pas - sans cet élargissement, tout comptage journalier échoue en écriture.
  *
  * Les clés mensuelles existantes (« YYYY-MM ») restent valides : on élargit
  * sans rien réécrire.

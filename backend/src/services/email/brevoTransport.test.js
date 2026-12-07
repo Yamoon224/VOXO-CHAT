@@ -77,7 +77,7 @@ describe('brevoTransport', () => {
       .rejects.toMatchObject({ statusCode: 502, code: 'EMAIL_SEND_FAILED' });
   });
 
-  test('never leaks the request body — which carries the reset link — into the error', async () => {
+  test('never leaks the request body - which carries the reset link - into the error', async () => {
     global.fetch.mockResolvedValue({
       ok: false,
       status: 500,

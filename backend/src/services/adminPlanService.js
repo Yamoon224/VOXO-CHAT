@@ -8,8 +8,8 @@ const EDITABLE_LIMITS = ['messagesPerMonth', 'messagesPerDay', 'maxUsers', 'acti
  * Édition des forfaits par un administrateur de la plateforme.
  *
  * On ne crée ni ne supprime de forfait : les quatre paliers correspondent aux
- * valeurs de l'ENUM `Tenant.subscription_plan`. Seuls leurs paramètres — prix,
- * limites, caractéristiques — sont modifiables.
+ * valeurs de l'ENUM `Tenant.subscription_plan`. Seuls leurs paramètres - prix,
+ * limites, caractéristiques - sont modifiables.
  */
 class AdminPlanService {
   async listPlans({ includeArchived = false } = {}) {

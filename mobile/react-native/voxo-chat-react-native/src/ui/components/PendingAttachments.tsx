@@ -17,7 +17,7 @@ export interface PendingAttachmentsProps {
  * Pièces jointes préparées mais pas encore rattachées à un message.
  *
  * L'état d'envoi est visible : tant qu'une pièce monte, le message ne peut pas
- * partir — son identifiant serveur n'existe pas encore.
+ * partir - son identifiant serveur n'existe pas encore.
  */
 export function PendingAttachments({
   attachments,
