@@ -18,6 +18,10 @@ export function ChannelsTab({ tenant }) {
     loading,
     telegramStatus,
     whatsappStatus,
+    messengerStatus,
+    testMessengerConnection,
+    registerMessenger,
+    disconnectMessenger,
     testTelegramConnection,
     registerTelegram,
     disconnectTelegram,
@@ -29,6 +33,7 @@ export function ChannelsTab({ tenant }) {
   const activeChannelsCount = [
     telegramStatus.webhookActive,
     whatsappStatus.webhookActive,
+    messengerStatus.webhookActive,
   ].filter(Boolean).length
 
   return (
@@ -51,7 +56,13 @@ export function ChannelsTab({ tenant }) {
         onDisconnect={disconnectWhatsApp}
       />
 
-      <MessengerChannelCard />
+      <MessengerChannelCard
+        status={messengerStatus}
+        loading={loading}
+        onTest={testMessengerConnection}
+        onRegister={registerMessenger}
+        onDisconnect={disconnectMessenger}
+      />
     </div>
   )
 }

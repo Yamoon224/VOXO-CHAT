@@ -3,6 +3,9 @@ import { Database, FileSpreadsheet, Leaf, NotebookText, Table2 } from 'lucide-re
 // Champs de saisie : [clé, section d'API, placeholder, requis, secret]
 const field = (key, section, placeholder = '', { required = true, secret = false } = {}) => ({ key, section, placeholder, required, secret })
 
+// Types dont la connexion passe par TLS : l'utilisateur peut assouplir la vérification du certificat.
+export const TLS_TYPES = ['postgres', 'mysql', 'mongodb']
+
 export const TYPES = {
   postgres: { label: 'PostgreSQL', icon: Database, fields: [field('host', 'config', 'db.example.com'), field('port', 'config', '5432', { required: false }), field('database', 'config', 'shop'), field('schema', 'config', 'public', { required: false }), field('user', 'credentials', 'readonly_user'), field('password', 'credentials', '', { secret: true })] },
   mysql: { label: 'MySQL / MariaDB', icon: Database, fields: [field('host', 'config', 'db.example.com'), field('port', 'config', '3306', { required: false }), field('database', 'config', 'shop'), field('user', 'credentials', 'readonly_user'), field('password', 'credentials', '', { secret: true })] },

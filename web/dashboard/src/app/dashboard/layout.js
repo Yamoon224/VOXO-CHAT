@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { useAuth, useAuthGuard } from '@/hooks/use-auth'
 import { useToast } from '@/hooks/use-toast'
@@ -15,6 +15,16 @@ import { useLocale, useTranslations } from 'next-intl'
 
 export default function DashboardLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  // Menu réduit en icônes (grand écran) : le choix est mémorisé sur cet appareil.
+  const [collapsed, setCollapsed] = useState(false)
+  useEffect(() => {
+    try { if (window.localStorage.getItem('voxo.sidebar') === 'collapsed') setCollapsed(true) } catch { /* stockage indisponible */ }
+  }, [])
+  const toggleCollapsed = () => setCollapsed(current => {
+    const next = !current
+    try { window.localStorage.setItem('voxo.sidebar', next ? 'collapsed' : 'expanded') } catch { /* stockage indisponible */ }
+    return next
+  })
   const router = useRouter()
   const pathname = usePathname()
   const { toast } = useToast()
@@ -55,10 +65,12 @@ export default function DashboardLayout({ children }) {
         tenant={tenant}
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
+        collapsed={collapsed}
+        onToggleCollapsed={toggleCollapsed}
       />
 
       {/* Content area */}
-      <div className={`lg:pl-64 flex flex-col flex-1 ${fullBleed ? 'min-h-0' : 'min-h-screen'}`}>
+      <div className={`${collapsed ? 'lg:pl-[6.25rem]' : 'lg:pl-[17.75rem]'} transition-[padding] duration-300 ease-out flex flex-col flex-1 ${fullBleed ? 'min-h-0' : 'min-h-screen'}`}>
         <Header
           user={user}
           setSidebarOpen={setSidebarOpen}

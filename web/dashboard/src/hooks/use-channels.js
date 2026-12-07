@@ -2,7 +2,7 @@ import { useState, useCallback, useEffect } from 'react'
 import { useTranslations } from 'next-intl'
 import { useToast } from '@/hooks/use-toast'
 import { webhookAPI } from '@/lib/api'
-import { mergeTelegramStatus, mergeWhatsAppStatus } from '@/lib/channel-status.mjs'
+import { mergeMessengerStatus, mergeTelegramStatus, mergeWhatsAppStatus } from '@/lib/channel-status.mjs'
 
 export function useChannels(tenant) {
   const t = useTranslations('Channels')
@@ -15,6 +15,9 @@ export function useChannels(tenant) {
   const [whatsappStatus, setWhatsappStatus] = useState(
     mergeWhatsAppStatus({}, tenant?.settings?.channels?.whatsapp)
   )
+  const [messengerStatus, setMessengerStatus] = useState(
+    mergeMessengerStatus({}, tenant?.settings?.channels?.messenger)
+  )
 
   const refreshChannelStatus = useCallback(async () => {
     if (!tenant?.id) return
@@ -24,6 +27,7 @@ export function useChannels(tenant) {
       if (response.success) {
         setTelegramStatus((prev) => mergeTelegramStatus(prev, response.data?.telegram))
         setWhatsappStatus((prev) => mergeWhatsAppStatus(prev, response.data?.whatsapp))
+        setMessengerStatus((prev) => mergeMessengerStatus(prev, response.data?.messenger))
         return { success: true, data: response.data }
       }
     } catch (error) {
@@ -224,8 +228,75 @@ export function useChannels(tenant) {
     }
   }, [tenant?.id, toast, t])
 
+  const testMessengerConnection = useCallback(async (settings) => {
+    if (!tenant?.id) return
+    try {
+      setLoading(true)
+      const response = await webhookAPI.testMessenger(tenant.id, settings)
+      if (response.success) {
+        toast.success(t('toastMessengerVerified'))
+        setMessengerStatus((prev) => mergeMessengerStatus(prev, { ...response.data?.channel, lastError: null }))
+        return { success: true }
+      }
+    } catch (error) {
+      toast.error(error.message || t('toastMessengerVerificationFailed'))
+      setMessengerStatus((prev) => mergeMessengerStatus(prev, { lastError: error.message }))
+      return { success: false, error: error.message }
+    } finally {
+      setLoading(false)
+    }
+  }, [tenant?.id, toast, t])
+
+  const registerMessenger = useCallback(async (settings) => {
+    if (!tenant?.id) return
+    try {
+      setLoading(true)
+      const response = await webhookAPI.registerMessenger(tenant.id, settings)
+      if (response.success) {
+        const channel = response.data?.channel || {}
+        toast.success(channel.pageSubscribed === false ? t('toastMessengerSavedNoSubscription') : t('toastMessengerActivated'))
+        setMessengerStatus((prev) => mergeMessengerStatus(prev, {
+          ...channel,
+          webhookActive: true,
+          webhookUrl: response.webhookUrl,
+          verifyToken: response.verifyToken,
+        }))
+        return { success: true, data: response.data }
+      }
+    } catch (error) {
+      toast.error(error.message || t('toastMessengerActivationFailed'))
+      setMessengerStatus((prev) => mergeMessengerStatus(prev, { webhookActive: false, lastError: error.message }))
+      return { success: false, error: error.message }
+    } finally {
+      setLoading(false)
+    }
+  }, [tenant?.id, toast, t])
+
+  const disconnectMessenger = useCallback(async () => {
+    if (!tenant?.id) return
+    try {
+      setLoading(true)
+      const response = await webhookAPI.deleteMessenger(tenant.id)
+      if (response.success) {
+        toast.success(t('toastMessengerDeactivated'))
+        setMessengerStatus((prev) => mergeMessengerStatus(prev, { webhookActive: false, pageSubscribed: false, lastError: null }))
+        return { success: true }
+      }
+    } catch (error) {
+      toast.error(error.message || t('toastMessengerDeactivationFailed'))
+      setMessengerStatus((prev) => mergeMessengerStatus(prev, { lastError: error.message }))
+      return { success: false, error: error.message }
+    } finally {
+      setLoading(false)
+    }
+  }, [tenant?.id, toast, t])
+
   return {
     loading,
+    messengerStatus,
+    testMessengerConnection,
+    registerMessenger,
+    disconnectMessenger,
     telegramStatus,
     whatsappStatus,
     setTelegramStatus,

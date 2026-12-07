@@ -28,7 +28,7 @@ class AdminTenantStatusService {
     const settings = this.cloneSettings(tenant.settings);
     if (!settings.channels) return settings;
 
-    ['telegram', 'whatsapp'].forEach((channel) => {
+    ['telegram', 'whatsapp', 'messenger'].forEach((channel) => {
       if (settings.channels[channel]) settings.channels[channel].webhookActive = false;
     });
     return settings;

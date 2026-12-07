@@ -11,6 +11,7 @@ const {
 } = require('../models');
 const storageService = require('./storageService');
 const telegramService = require('./telegramService');
+const messengerService = require('./messengerService');
 const { logChannelEvent } = require('../utils/channelLogger');
 
 const EXTERNAL_CLEANUP_TIMEOUT_MS = 10000;
@@ -50,11 +51,24 @@ class TenantDeletionService {
     });
   }
 
+  async disconnectMessenger(tenantId, settings = {}) {
+    if (!settings.pageId || !settings.webhookActive) return;
+    if (settings.accessToken) {
+      await this.withTimeout(messengerService.unsubscribePage(settings.pageId, settings.accessToken), 'Messenger page cleanup');
+    }
+    logChannelEvent('info', 'tenant.deletion_channel_disconnected', {
+      tenantId,
+      channel: 'messenger',
+      pageId: settings.pageId,
+    });
+  }
+
   async cleanupExternalChannels(tenant) {
     const channels = tenant.settings?.channels || {};
     const cleanups = [
       ['telegram', this.disconnectTelegram(tenant.id, channels.telegram)],
       ['whatsapp', this.disconnectWhatsApp(tenant.id, channels.whatsapp)],
+      ['messenger', this.disconnectMessenger(tenant.id, channels.messenger)],
     ];
     const results = await Promise.allSettled(cleanups.map(([, cleanup]) => cleanup));
 

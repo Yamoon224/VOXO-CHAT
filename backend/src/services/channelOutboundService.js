@@ -1,5 +1,6 @@
 const whatsappService = require('./whatsappService');
 const telegramService = require('./telegramService');
+const messengerService = require('./messengerService');
 const { AppError } = require('../middleware/errorMiddleware');
 const storageService = require('./storageService');
 
@@ -23,11 +24,20 @@ async function sendWhatsApp(tenant, destination, content, attachment) {
   return attachment.category === 'image' ? whatsappService.sendImage(settings.phoneNumberId, settings.accessToken, destination, url, content) : whatsappService.sendDocument(settings.phoneNumberId, settings.accessToken, destination, url, attachment.originalName, content);
 }
 
+async function sendMessenger(tenant, destination, content, attachment) {
+  const settings = tenant.settings?.channels?.messenger || {};
+  if (!settings.accessToken) throw new AppError('Messenger n’est pas configuré', 409, { code: 'CHANNEL_NOT_CONFIGURED' });
+  if (!attachment) return messengerService.sendMessage(settings.accessToken, destination, content);
+  const url = await storageService.createSignedUrl(attachment.storageKey, tenant.id);
+  return attachment.category === 'image' ? messengerService.sendImage(settings.accessToken, destination, url, content) : messengerService.sendDocument(settings.accessToken, destination, url, attachment.originalName, content);
+}
+
 async function sendChannelMessage(tenant, conversation, content, attachments = []) {
   if (conversation.channel === 'web') return;
   const destination = resolveDestination(conversation);
   if (!destination) throw new AppError('Le destinataire du canal est introuvable', 409, { code: 'CHANNEL_DESTINATION_MISSING' });
   if (conversation.channel === 'telegram') return sendTelegram(tenant, destination, content, attachments[0]);
+  if (conversation.channel === 'messenger') return sendMessenger(tenant, destination, content, attachments[0]);
   return sendWhatsApp(tenant, destination, content, attachments[0]);
 }
 

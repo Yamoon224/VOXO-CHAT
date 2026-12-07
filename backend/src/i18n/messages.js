@@ -298,6 +298,7 @@ const MESSAGES = Object.freeze({
   TELEGRAM_TOKEN_REQUIRED: { fr: 'Le token du bot Telegram est requis', en: 'The Telegram bot token is required' },
   URL_PROCESSING_FAILED: { fr: "Le traitement de l'URL a échoué", en: 'URL processing failed' },
   WHATSAPP_ACCESS_TOKEN_REQUIRED: { fr: 'Le jeton d’accès WhatsApp est requis', en: 'The WhatsApp access token is required' },
+  MESSENGER_ACCESS_TOKEN_REQUIRED: { fr: 'Le jeton d’accès de la Page Messenger est requis', en: 'The Messenger Page access token is required' },
   WIDGET_MESSAGE_INVALID: { fr: 'Le message est invalide', en: 'The message is invalid' },
   WIDGET_SESSION_INVALID: { fr: 'Session invalide', en: 'Invalid session' },
 

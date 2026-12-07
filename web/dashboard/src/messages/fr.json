@@ -18,6 +18,8 @@
     "logout": "Se déconnecter"
   },
   "Palette": {
+    "collapseSidebar": "Réduire le menu",
+    "expandSidebar": "Déplier le menu",
     "title": "Navigation rapide",
     "hint": "Tapez le nom d'une page puis Entrée pour y aller.",
     "placeholder": "Aller à une page…",
@@ -1013,7 +1015,21 @@
     "toastWhatsappConfigSaved": "Configuration WhatsApp Meta enregistrée",
     "toastWhatsappActivationFailed": "Échec de l’activation WhatsApp",
     "toastWhatsappDeactivated": "Intégration WhatsApp désactivée",
-    "toastWhatsappDeactivationFailed": "Échec de la désactivation WhatsApp"
+    "toastWhatsappDeactivationFailed": "Échec de la désactivation WhatsApp",
+    "messengerTitle": "Facebook Messenger",
+    "messengerDescription": "Répondez aux messages de votre Page Facebook",
+    "pageAccessToken": "Jeton d’accès de la Page",
+    "messengerPageHint": "Jeton de Page généré dans votre application Meta (permission pages_messaging).",
+    "messengerSetupHint": "Après l’enregistrement, copiez l’URL et le jeton de vérification dans le webhook Messenger de votre application Meta, puis abonnez la Page au champ",
+    "messengerNotSubscribed": "Page non abonnée automatiquement : abonnez-la dans Meta (champ messages).",
+    "pageLabel": "Page",
+    "toastMessengerVerified": "Page Messenger vérifiée",
+    "toastMessengerVerificationFailed": "Échec de la vérification de la Page",
+    "toastMessengerActivated": "Canal Messenger activé",
+    "toastMessengerSavedNoSubscription": "Configuration enregistrée, abonnement de la Page à faire dans Meta",
+    "toastMessengerActivationFailed": "Échec de l’activation de Messenger",
+    "toastMessengerDeactivated": "Canal Messenger désactivé",
+    "toastMessengerDeactivationFailed": "Échec de la désactivation de Messenger"
   },
   "Dashboard": {
     "recentConversations": "Conversations récentes", "viewAll": "Voir toutes", "noneYet": "Aucune conversation pour le moment.",
@@ -1140,6 +1156,11 @@
       "field_database": "Base de données",
       "field_schema": "Schéma",
       "field_authSource": "Base d’authentification",
+      "field_tls": "Connexion sécurisée (TLS)",
+      "tls_verify": "Certificat vérifié (recommandé)",
+      "tls_selfsigned": "Certificat auto-signé accepté",
+      "tls_off": "Sans chiffrement (base locale)",
+      "tls_warning": "À réserver aux bases de confiance ou locales : la connexion n’est plus protégée contre l’usurpation.",
       "field_user": "Utilisateur",
       "field_password": "Mot de passe",
       "field_baseId": "ID de la base Airtable",

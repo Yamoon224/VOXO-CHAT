@@ -26,6 +26,7 @@ function normalizeConfig(type, config = {}) {
       ...(type === 'postgres' && { schema: String(config.schema || 'public') }),
       ...(type === 'mongodb' && config.authSource && { authSource: String(config.authSource) }),
       ...(config.ssl === false && { ssl: false }),
+      ...(config.ssl !== false && config.sslRejectUnauthorized === false && { sslRejectUnauthorized: false }),
     };
   }
   if (type === 'airtable') {

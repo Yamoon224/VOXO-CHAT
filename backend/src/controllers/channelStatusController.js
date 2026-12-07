@@ -4,10 +4,9 @@ async function getChannelsStatus(req, res) {
   try {
     const tenant = req.tenant;
 
-    return res.json({
-      success: true,
-      data: channelSettingsService.sanitizeChannelStatus(tenant.settings?.channels || {}),
-    });
+    const data = channelSettingsService.sanitizeChannelStatus(tenant.settings?.channels || {});
+    data.messenger.webhookUrl = channelSettingsService.getWebhookUrl(req, 'messenger', tenant.id);
+    return res.json({ success: true, data });
   } catch (error) {
     return res.status(400).json({
       success: false,

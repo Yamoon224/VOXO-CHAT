@@ -97,7 +97,7 @@ const Conversation = sequelize.define('Conversation', {
   priorityReason: { type: DataTypes.STRING(500), allowNull: true, field: 'priority_reason' },
   priorityUpdatedAt: { type: DataTypes.DATE, allowNull: true, field: 'priority_updated_at' },
   channel: {
-    type: DataTypes.ENUM('web', 'telegram', 'whatsapp'),
+    type: DataTypes.ENUM('web', 'telegram', 'whatsapp', 'messenger'),
     defaultValue: 'web',
   },
   externalUserId: {

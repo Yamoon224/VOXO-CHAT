@@ -16,6 +16,7 @@ async function connect(connector, credentials) {
     authSource: authSource || database,
     directConnection: true,
     tls: ssl !== false,
+    ...(connector.config.sslRejectUnauthorized === false && { tlsAllowInvalidCertificates: true }),
     serverSelectionTimeoutMS: TIMEOUT_MS,
     connectTimeoutMS: TIMEOUT_MS,
     appName: 'voxo-chat-readonly',

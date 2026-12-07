@@ -18,6 +18,8 @@
     "logout": "Sign out"
   },
   "Palette": {
+    "collapseSidebar": "Collapse menu",
+    "expandSidebar": "Expand menu",
     "title": "Quick navigation",
     "hint": "Type a page name then press Enter to go there.",
     "placeholder": "Go to a page…",
@@ -1013,7 +1015,21 @@
     "toastWhatsappConfigSaved": "WhatsApp Meta configuration saved",
     "toastWhatsappActivationFailed": "WhatsApp activation failed",
     "toastWhatsappDeactivated": "WhatsApp integration deactivated",
-    "toastWhatsappDeactivationFailed": "WhatsApp deactivation failed"
+    "toastWhatsappDeactivationFailed": "WhatsApp deactivation failed",
+    "messengerTitle": "Facebook Messenger",
+    "messengerDescription": "Answer messages sent to your Facebook Page",
+    "pageAccessToken": "Page access token",
+    "messengerPageHint": "Page token generated in your Meta app (pages_messaging permission).",
+    "messengerSetupHint": "After saving, copy the URL and verification token into your Meta app's Messenger webhook, then subscribe the Page to the",
+    "messengerNotSubscribed": "Page was not subscribed automatically: subscribe it in Meta (messages field).",
+    "pageLabel": "Page",
+    "toastMessengerVerified": "Messenger Page verified",
+    "toastMessengerVerificationFailed": "Page verification failed",
+    "toastMessengerActivated": "Messenger channel activated",
+    "toastMessengerSavedNoSubscription": "Configuration saved, subscribe the Page in Meta",
+    "toastMessengerActivationFailed": "Messenger activation failed",
+    "toastMessengerDeactivated": "Messenger channel deactivated",
+    "toastMessengerDeactivationFailed": "Messenger deactivation failed"
   },
   "Dashboard": {
     "recentConversations": "Recent conversations", "viewAll": "View all", "noneYet": "No conversations yet.",
@@ -1140,6 +1156,11 @@
       "field_database": "Database",
       "field_schema": "Schema",
       "field_authSource": "Authentication database",
+      "field_tls": "Secure connection (TLS)",
+      "tls_verify": "Verified certificate (recommended)",
+      "tls_selfsigned": "Self-signed certificate accepted",
+      "tls_off": "No encryption (local database)",
+      "tls_warning": "Only for trusted or local databases: the connection is no longer protected against impersonation.",
       "field_user": "User",
       "field_password": "Password",
       "field_baseId": "Airtable base ID",

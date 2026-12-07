@@ -8,6 +8,7 @@ import {
   Download,
   Star,
   Globe,
+  MessageCircle,
   Send
 } from 'lucide-react'
 import {
@@ -76,6 +77,13 @@ export function ConversationsTable({
           <div className="flex items-center space-x-1 text-green-600">
             <MessageSquare className="h-4 w-4" />
             <span className="text-xs font-medium">WhatsApp</span>
+          </div>
+        )
+      case 'messenger':
+        return (
+          <div className="flex items-center space-x-1 text-[#0084ff]">
+            <MessageCircle className="h-4 w-4" />
+            <span className="text-xs font-medium">Messenger</span>
           </div>
         )
       default:

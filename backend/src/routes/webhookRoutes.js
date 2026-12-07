@@ -104,4 +104,47 @@ router.post('/whatsapp/:tenantId/register', ...managedTenant, webhookController.
  */
 router.delete('/whatsapp/:tenantId/webhook', ...managedTenant, webhookController.deleteWhatsAppWebhook);
 
+/**
+ * @swagger
+ * /api/webhooks/messenger/{tenantId}:
+ *   post:
+ *     summary: Réception des évènements Facebook Messenger pour un tenant spécifique
+ *     tags: [Webhooks]
+ */
+router.post('/messenger/:tenantId', resolveInboundTenant, webhookController.handleMessengerWebhook);
+router.get('/messenger/:tenantId', resolveInboundTenant, webhookController.verifyMessengerWebhook);
+
+/**
+ * @swagger
+ * /api/webhooks/messenger/{tenantId}/test:
+ *   post:
+ *     summary: Tester la connexion à la Page Facebook
+ *     tags: [Webhooks]
+ *     security:
+ *       - bearerAuth: []
+ */
+router.post('/messenger/:tenantId/test', ...managedTenant, webhookController.testMessengerConnection);
+
+/**
+ * @swagger
+ * /api/webhooks/messenger/{tenantId}/register:
+ *   post:
+ *     summary: Enregistrer la configuration Messenger
+ *     tags: [Webhooks]
+ *     security:
+ *       - bearerAuth: []
+ */
+router.post('/messenger/:tenantId/register', ...managedTenant, webhookController.registerMessengerWebhook);
+
+/**
+ * @swagger
+ * /api/webhooks/messenger/{tenantId}/webhook:
+ *   delete:
+ *     summary: Désactiver le canal Messenger
+ *     tags: [Webhooks]
+ *     security:
+ *       - bearerAuth: []
+ */
+router.delete('/messenger/:tenantId/webhook', ...managedTenant, webhookController.deleteMessengerWebhook);
+
 module.exports = router;

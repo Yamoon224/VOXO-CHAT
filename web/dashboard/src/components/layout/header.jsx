@@ -43,7 +43,8 @@ export function Header({ user, setSidebarOpen, handleLogout }) {
   const { setContainer } = useHeaderSlot()
 
   return (
-    <div className="sticky top-0 z-30 border-b bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70">
+    <div className="sticky top-0 z-30 px-3 pt-3 lg:pl-0">
+      <div className="rounded-2xl border border-border/80 bg-white/85 shadow-[0_1px_3px_rgba(16,24,40,0.06)] backdrop-blur supports-[backdrop-filter]:bg-white/75">
       {/* `flex-wrap` + hauteur minimale : sur petit écran les contrôles passent
           à la ligne au lieu de déborder. */}
       <div className="flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2 px-4 sm:px-6 lg:px-8">
@@ -120,6 +121,7 @@ export function Header({ user, setSidebarOpen, handleLogout }) {
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
+      </div>
       </div>
     </div>
   )

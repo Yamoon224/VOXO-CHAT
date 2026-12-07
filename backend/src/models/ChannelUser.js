@@ -20,7 +20,7 @@ const ChannelUser = sequelize.define('ChannelUser', {
     type: DataTypes.STRING(32),
     allowNull: false,
     validate: {
-      isIn: [['web', 'telegram', 'whatsapp']],
+      isIn: [['web', 'telegram', 'whatsapp', 'messenger']],
     },
   },
   externalUserId: {

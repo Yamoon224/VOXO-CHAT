@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Alert } from '@/components/ui/alert'
 import { cn } from '@/lib/utils'
-import { TYPES, TYPE_ORDER } from './constants'
+import { TLS_TYPES, TYPES, TYPE_ORDER } from './constants'
 
 const EMPTY = { type: 'postgres', name: '', description: '', config: {}, credentials: {} }
 
@@ -15,6 +15,10 @@ function toPayload(form) {
   const config = { ...form.config }
   if (form.type === 'notion') config.databaseIds = String(config.databaseIds || '').split(/[,\s]+/).filter(Boolean)
   if (config.port) config.port = Number(config.port)
+  // 'verify' (défaut) : certificat vérifié. 'selfsigned' : chiffré mais certificat non vérifié. 'off' : sans TLS.
+  if (config.tls === 'off') config.ssl = false
+  if (config.tls === 'selfsigned') config.sslRejectUnauthorized = false
+  delete config.tls
   for (const key of Object.keys(config)) if (config[key] === '' || config[key] === undefined) delete config[key]
   return { ...form, config }
 }
@@ -56,6 +60,14 @@ export function NewConnectorForm({ busy, onCreate }) {
         <span className="flex items-center gap-1">{t(`field_${item.key}`)}{item.secret && <Lock className="h-3 w-3 text-muted-foreground" />}{!item.required && <span className="font-normal text-muted-foreground">({t('optional')})</span>}</span>
         <Input required={item.required} type={item.secret ? 'password' : 'text'} autoComplete="off" placeholder={item.placeholder} value={form[item.section][item.key] ?? ''} onChange={event => setField(item.section, item.key, event.target.value)} />
       </label>)}
+      {TLS_TYPES.includes(form.type) && <label className="space-y-1 text-xs font-medium md:col-span-2">{t('field_tls')}
+        <select className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm" value={form.config.tls || 'verify'} onChange={event => setField('config', 'tls', event.target.value)}>
+          <option value="verify">{t('tls_verify')}</option>
+          <option value="selfsigned">{t('tls_selfsigned')}</option>
+          <option value="off">{t('tls_off')}</option>
+        </select>
+        {(form.config.tls === 'selfsigned' || form.config.tls === 'off') && <span className="block font-normal text-amber-700">{t('tls_warning')}</span>}
+      </label>}
     </div>
 
     <Alert variant="nutshell" className="text-xs">{t('createHint')}</Alert>

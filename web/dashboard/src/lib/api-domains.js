@@ -140,4 +140,7 @@ export const webhookAPI = {
       settings
   ),
   deleteWhatsApp: (id) => apiClient.delete(`/webhooks/whatsapp/${id}/webhook`),
+  testMessenger: (id, settings) => apiClient.post(`/webhooks/messenger/${id}/test`, settings),
+  registerMessenger: (id, settings) => apiClient.post(`/webhooks/messenger/${id}/register`, settings),
+  deleteMessenger: (id) => apiClient.delete(`/webhooks/messenger/${id}/webhook`),
 }

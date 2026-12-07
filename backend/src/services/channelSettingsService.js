@@ -34,6 +34,7 @@ function getWebhookUrl(req, channel, tenantId) {
 function sanitizeChannelStatus(settings = {}) {
   const telegram = settings.telegram || {};
   const whatsapp = settings.whatsapp || {};
+  const messenger = settings.messenger || {};
 
   return {
     telegram: {
@@ -57,6 +58,19 @@ function sanitizeChannelStatus(settings = {}) {
       lastWebhookAt: whatsapp.lastWebhookAt || null,
       lastError: whatsapp.lastError || null,
       updatedAt: whatsapp.updatedAt || null,
+    },
+    messenger: {
+      provider: messenger.provider || 'meta',
+      pageId: messenger.pageId || null,
+      pageName: messenger.pageName || null,
+      accessTokenConfigured: Boolean(messenger.accessToken),
+      verifyToken: messenger.verifyToken || null,
+      webhookActive: Boolean(messenger.webhookActive),
+      pageSubscribed: Boolean(messenger.pageSubscribed),
+      lastTestedAt: messenger.lastTestedAt || null,
+      lastWebhookAt: messenger.lastWebhookAt || null,
+      lastError: messenger.lastError || null,
+      updatedAt: messenger.updatedAt || null,
     },
   };
 }

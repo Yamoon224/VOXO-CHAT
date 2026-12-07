@@ -18,6 +18,24 @@ export const defaultWhatsAppStatus = {
   lastError: null,
 }
 
+export const defaultMessengerStatus = {
+  provider: 'meta',
+  pageId: '',
+  pageName: null,
+  webhookActive: false,
+  pageSubscribed: false,
+  lastError: null,
+}
+
+export function mergeMessengerStatus(previous = {}, next = {}) {
+  return {
+    ...defaultMessengerStatus,
+    ...previous,
+    ...next,
+    pageId: next.pageId || previous.pageId || '',
+  }
+}
+
 export function mergeTelegramStatus(previous = {}, next = {}) {
   return {
     ...defaultTelegramStatus,

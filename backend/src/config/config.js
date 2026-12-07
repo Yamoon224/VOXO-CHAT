@@ -198,6 +198,11 @@ module.exports = {
     apiVersion: process.env.WHATSAPP_GRAPH_API_VERSION || 'v22.0',
     timeoutMs: parseInt(process.env.WHATSAPP_TIMEOUT_MS, 10) || 10000
   },
+  messenger: {
+    graphApiUrl: process.env.MESSENGER_GRAPH_API_URL || process.env.WHATSAPP_GRAPH_API_URL || 'https://graph.facebook.com',
+    apiVersion: process.env.MESSENGER_GRAPH_API_VERSION || process.env.WHATSAPP_GRAPH_API_VERSION || 'v22.0',
+    timeoutMs: parseInt(process.env.MESSENGER_TIMEOUT_MS, 10) || 10000
+  },
   upload: {
     // Les règles détaillées (extensions, catégories) vivent dans
     // config/fileUploads.js, qui fait autorité. Ce champ n'est conservé que

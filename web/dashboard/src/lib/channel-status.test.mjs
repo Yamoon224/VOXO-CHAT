@@ -52,3 +52,11 @@ test('mergeWhatsAppStatus refreshes Meta phone data from the API payload', () =>
   assert.equal(result.displayPhoneNumber, '+225 01 02 03 04 05')
   assert.equal(result.webhookActive, true)
 })
+
+import { mergeMessengerStatus } from './channel-status.mjs'
+test('mergeMessengerStatus keeps the Page id and never drops it with an empty update', () => {
+  const merged = mergeMessengerStatus({ pageId: 'p1', pageName: 'Ma Page' }, { webhookActive: true, pageId: '' })
+  assert.equal(merged.pageId, 'p1')
+  assert.equal(merged.webhookActive, true)
+  assert.equal(merged.provider, 'meta')
+})

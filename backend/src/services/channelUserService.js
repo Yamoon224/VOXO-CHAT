@@ -1,7 +1,7 @@
 const { UniqueConstraintError } = require('sequelize');
 const { ChannelUser } = require('../models');
 
-const SUPPORTED_CHANNELS = new Set(['web', 'telegram', 'whatsapp']);
+const SUPPORTED_CHANNELS = new Set(['web', 'telegram', 'whatsapp', 'messenger']);
 
 function mappingWhere({ tenantId, channel, externalUserId }) {
   if (!tenantId) {
