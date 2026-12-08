@@ -1,11 +1,12 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowUp, Bot, History, RotateCcw, Sparkles } from 'lucide-react'
+import { ArrowUp, Bot, History, RotateCcw, Sparkles, User } from 'lucide-react'
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { chatAPI, tenantAPI } from '@/lib/api'
 import { useToast } from '@/hooks/use-toast'
+import { useAuth } from '@/hooks/use-auth'
 import { Button } from '@/components/ui/button'
 import { SurfaceCard } from '@/components/shared/SurfaceCard'
 import { ChartView } from './ChartView'
@@ -16,9 +17,10 @@ import { SearchSelect } from '@/components/ui/select'
 const newSessionId = () => `dash-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
 const SUGGESTIONS = ['suggestCapabilities', 'suggestData', 'suggestChart', 'suggestSummary']
 
-function Avatar({ assistant }) {
+function Avatar({ assistant, user }) {
+  const initials = `${user?.firstName?.[0] || ''}${user?.lastName?.[0] || ''}`.toUpperCase()
   return <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${assistant ? 'bg-gradient-to-br from-primary to-indigo-500 text-white' : 'bg-secondary text-muted-foreground'}`}>
-    {assistant ? <Sparkles className="h-4 w-4" /> : <span className="text-xs font-semibold">Vous</span>}
+    {assistant ? <Sparkles className="h-4 w-4" /> : (initials ? <span className="text-xs font-semibold">{initials}</span> : <User className="h-4 w-4" />)}
   </span>
 }
 
@@ -28,6 +30,7 @@ const MAX_STORED = 60
 export function ChatPlayground() {
   const t = useTranslations('ChatPage')
   const locale = useLocale()
+  const { user } = useAuth()
   const { toast } = useToast()
   const [agents, setAgents] = useState([])
   const [agent, setAgent] = useState('')
@@ -193,7 +196,7 @@ export function ChatPlayground() {
 
           {messages.map((m, i) => (
             <div key={i} className={`animate-rise flex gap-3 ${m.role === 'user' ? 'flex-row-reverse' : ''}`}>
-              <Avatar assistant={m.role === 'assistant'} />
+              <Avatar assistant={m.role === 'assistant'} user={user} />
               <div className={`max-w-[85%] rounded-md px-4 py-2.5 text-sm leading-relaxed ${m.role === 'user' ? 'rounded-tr-md bg-primary text-primary-foreground' : 'rounded-tl-md border bg-card shadow-sm'}`}>
                 {m.role === 'user' ? <p className="whitespace-pre-wrap break-words">{m.content}</p> : <MessageBody text={m.content} />}
                 {m.charts?.map((chart, index) => <ChartView key={index} chart={chart} />)}

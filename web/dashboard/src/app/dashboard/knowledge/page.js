@@ -2,8 +2,9 @@
 'use client'
 
 import { useState } from 'react'
-import { Plus, PackagePlus } from 'lucide-react'
+import { Plus, PackagePlus, ChevronsLeft, ChevronsRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 
 import { useKnowledgeUI } from '@/hooks/use-knowledge-ui'
 import { usePermissions } from '@/hooks/use-permissions'
@@ -31,6 +32,8 @@ export default function KnowledgePage() {
     stats,
     currentPage,
     totalPages,
+    pageSize,
+    changePageSize,
     filters,
     loading,
     searchLoading,
@@ -141,12 +144,33 @@ export default function KnowledgePage() {
       )}
 
       {/* Pagination */}
-      {totalPages > 1 && (
+      {knowledge.length > 0 && (
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-gray-600">
-            {t('pageOf', { current: currentPage, total: totalPages })}
-          </p>
+          <div className="flex items-center gap-4">
+            <p className="text-sm text-gray-600">
+              {t('pageOf', { current: currentPage, total: totalPages })}
+            </p>
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-gray-600">{t('perPage')}</span>
+              <Select value={String(pageSize)} onValueChange={changePageSize}>
+                <SelectTrigger className="h-8 w-20"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {[15, 30, 50, 100].map(size => <SelectItem key={size} value={String(size)}>{size}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
           <div className="flex gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => changePage(1)}
+              disabled={currentPage === 1}
+              aria-label={t('firstPage')}
+              title={t('firstPage')}
+            >
+              <ChevronsLeft className="h-4 w-4" />
+            </Button>
             <Button
               variant="outline"
               size="sm"
@@ -162,6 +186,16 @@ export default function KnowledgePage() {
               disabled={currentPage === totalPages}
             >
               {t('next')}
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => changePage(totalPages)}
+              disabled={currentPage === totalPages}
+              aria-label={t('lastPage')}
+              title={t('lastPage')}
+            >
+              <ChevronsRight className="h-4 w-4" />
             </Button>
           </div>
         </div>

@@ -35,7 +35,7 @@ export function CompanyTab({
   const [uploadingLogo, setUploadingLogo] = useState(false)
 
   return (
-    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+    <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
       <SurfaceCard className="lg:col-span-7">
         <CardHeader>
           <CardTitle>{t('title')}</CardTitle>
@@ -88,10 +88,10 @@ export function CompanyTab({
                   ...prev,
                   subdomain: e.target.value
                 }))}
-                className="rounded-r-none"
+                className="min-w-0 flex-1 rounded-r-none"
                 placeholder="mon-entreprise"
               />
-              <div className="px-3 py-2 bg-gray-50 border border-l-0 rounded-r-md text-sm text-gray-500">
+              <div className="flex shrink-0 items-center whitespace-nowrap px-3 py-2 bg-gray-50 border border-l-0 rounded-r-md text-sm text-gray-500">
                 .chatbot-saas.com
               </div>
             </div>
@@ -112,7 +112,7 @@ export function CompanyTab({
         </CardContent>
       </SurfaceCard>
 
-      <div className="space-y-6 lg:col-span-5">
+      <div className="flex flex-col gap-6 lg:col-span-5 [&>*:last-child]:flex-1">
       <SurfaceCard>
         <CardHeader>
           <CardTitle>{t('planTitle')}</CardTitle>

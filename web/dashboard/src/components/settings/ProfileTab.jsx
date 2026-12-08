@@ -26,8 +26,8 @@ export function ProfileTab({
   }))
 
   return (
-    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      <SurfaceCard className="lg:col-span-7">
+    <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+      <SurfaceCard className="h-full lg:col-span-7">
         <CardHeader>
           <CardTitle>{t('title')}</CardTitle>
           <CardDescription>{t('description')}</CardDescription>
@@ -51,7 +51,7 @@ export function ProfileTab({
           </Button>
         </CardContent>
       </SurfaceCard>
-      <div className="space-y-6 lg:col-span-5">
+      <div className="flex flex-col gap-6 lg:col-span-5 [&>*:last-child]:flex-1">
       <SurfaceCard>
         <CardHeader><CardTitle>{t('security')}</CardTitle><CardDescription>{t('securityDescription')}</CardDescription></CardHeader>
         <CardContent><Button variant="outline" disabled><Shield />{t('changePassword')}</Button></CardContent>

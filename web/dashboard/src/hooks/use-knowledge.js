@@ -30,6 +30,8 @@ export const useKnowledge = () => {
   // États pour la pagination et filtres
   const [currentPage, setCurrentPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
+  const [pageSize, setPageSize] = useState(15)
+  const pageSizeRef = useRef(15)
   const [filters, setFilters] = useState({
     search: '',
     sourceType: '',
@@ -66,7 +68,7 @@ export const useKnowledge = () => {
       
       const response = await knowledgeAPI.getKnowledgeBase({
         page,
-        limit: 20,
+        limit: pageSizeRef.current,
         search: filtersToUse.search,
         sourceType: filtersToUse.sourceType,
         tags: filtersToUse.tags,
@@ -312,6 +314,16 @@ export const useKnowledge = () => {
     setCurrentPage(1)
   }, [loadKnowledge])
 
+  // Changer le nombre d'éléments par page
+  const changePageSize = useCallback((size) => {
+    const value = Number(size)
+    if (!value) return
+    pageSizeRef.current = value
+    setPageSize(value)
+    setCurrentPage(1)
+    loadKnowledge(1)
+  }, [loadKnowledge])
+
   // Changer de page
   const changePage = useCallback((page) => {
     setCurrentPage(page)
@@ -380,6 +392,8 @@ export const useKnowledge = () => {
     stats,
     currentPage,
     totalPages,
+    pageSize,
+    changePageSize,
     filters,
 
     // États de loading

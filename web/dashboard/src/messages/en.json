@@ -655,11 +655,13 @@
     "toastRecipientsFailed": "Unable to save the recipients"
   },
   "Knowledge": {
-    "pageTitle": "Knowledge base", "pageDescription": "Manage your chatbot knowledge to improve its answers.", "addKnowledge": "Add knowledge", "addCatalog": "Add a catalog", "pageOf": "Page {current} of {total}", "previous": "Previous", "next": "Next",
+    "pageTitle": "Knowledge base", "pageDescription": "Manage your chatbot knowledge to improve its answers.", "addKnowledge": "Add knowledge", "addCatalog": "Add a catalog", "firstPage": "First page", "lastPage": "Last page", "perPage": "Per page", "pageOf": "Page {current} of {total}", "previous": "Previous", "next": "Next",
     "catalogTitle": "Product catalog",
     "catalogDescription": "Import your sources, review the detected fields, then publish the catalog.",
     "catalogName": "Catalog name",
     "catalogCategory": "Category",
+    "catalogNamePlaceholder": "e.g. Spring 2026 collection",
+    "catalogCategoryPlaceholder": "e.g. Clothing, Electronics",
     "catalogCreate": "Create",
     "catalogStatusDraft": "Draft",
     "catalogStatusPublished": "Published",
@@ -766,7 +768,7 @@
     "crawlReasonServerError": "Website error",
     "crawlReasonUnsafeUrl": "Address not allowed",
     "crawlReasonNetwork": "Website unreachable",
-    "crawlStatusCompleted": "Complete",
+    "crawlSaved": "{count, plural, one {# extract saved to the knowledge base.} other {# extracts saved to the knowledge base.}}", "crawlStatusCompleted": "Complete",
     "crawlStatusPartial": "Partial",
     "crawlStatusBlocked": "Website protected",
     "crawlStatusFailed": "Failed",

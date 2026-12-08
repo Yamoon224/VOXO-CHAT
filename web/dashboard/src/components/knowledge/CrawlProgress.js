@@ -49,6 +49,13 @@ export function CrawlProgress({ job }) {
         </div>
       </div>
 
+      {/* Confirmation : les extraits sont enregistrés dans la base de connaissances */}
+      {!running && (job.pagesIndexed || 0) > 0 && (
+        <p className="text-sm font-medium text-green-700">
+          {t('crawlSaved', { count: job.pagesIndexed })}
+        </p>
+      )}
+
       {/* Barre de progression : n'a de sens qu'une fois les pages découvertes */}
       {total > 0 && (
         <div>

@@ -655,11 +655,13 @@
     "toastRecipientsFailed": "Impossible d’enregistrer les destinataires"
   },
   "Knowledge": {
-    "pageTitle": "Base de connaissances", "pageDescription": "Gérez les connaissances de votre chatbot pour améliorer ses réponses.", "addKnowledge": "Ajouter une connaissance", "addCatalog": "Ajouter un catalogue", "pageOf": "Page {current} sur {total}", "previous": "Précédent", "next": "Suivant",
+    "pageTitle": "Base de connaissances", "pageDescription": "Gérez les connaissances de votre chatbot pour améliorer ses réponses.", "addKnowledge": "Ajouter une connaissance", "addCatalog": "Ajouter un catalogue", "firstPage": "Première page", "lastPage": "Dernière page", "perPage": "Par page", "pageOf": "Page {current} sur {total}", "previous": "Précédent", "next": "Suivant",
     "catalogTitle": "Catalogue produits",
     "catalogDescription": "Importez les sources, vérifiez les champs détectés, puis publiez le catalogue.",
     "catalogName": "Nom du catalogue",
     "catalogCategory": "Catégorie",
+    "catalogNamePlaceholder": "Ex. : Collection printemps 2026",
+    "catalogCategoryPlaceholder": "Ex. : Vêtements, Électronique",
     "catalogCreate": "Créer",
     "catalogStatusDraft": "Brouillon",
     "catalogStatusPublished": "Publié",
@@ -766,7 +768,7 @@
     "crawlReasonServerError": "Erreur du site",
     "crawlReasonUnsafeUrl": "Adresse non autorisée",
     "crawlReasonNetwork": "Site injoignable",
-    "crawlStatusCompleted": "Terminé",
+    "crawlSaved": "{count, plural, one {# extrait sauvegardé dans la base de connaissances.} other {# extraits sauvegardés dans la base de connaissances.}}", "crawlStatusCompleted": "Terminé",
     "crawlStatusPartial": "Partiel",
     "crawlStatusBlocked": "Site protégé",
     "crawlStatusFailed": "Échec",

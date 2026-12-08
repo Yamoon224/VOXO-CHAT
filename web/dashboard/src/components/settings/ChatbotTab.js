@@ -36,6 +36,7 @@ export function ChatbotTab({
         updateSetting={updateSetting}
         tenant={tenant}
       />
+      <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
       <InitialQuestionsCard
         questions={chatbotSettings.localizedContent?.fr?.initialQuestions}
         updateSetting={updateSetting}
@@ -48,14 +49,17 @@ export function ChatbotTab({
         path="localizedContent.en.initialQuestions"
         locale="EN"
       />
+      </div>
       <CustomAiInstructionsCard
         settings={chatbotSettings}
         updateSetting={updateSetting}
         enabled={tenant?.features?.customAiInstructions === true}
         readOnly={readOnly}
       />
+      <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
       <AllowedDomainsCard tenant={tenant} readOnly={readOnly} />
       <AllowedAppsCard tenant={tenant} readOnly={readOnly} />
+      </div>
       <MobilePushCard readOnly={readOnly} />
       <div className="flex items-center justify-between border-t pt-4">
         <div className="text-sm text-gray-500">

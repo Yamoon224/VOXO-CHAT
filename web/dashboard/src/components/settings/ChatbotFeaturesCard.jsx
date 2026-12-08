@@ -8,7 +8,7 @@ import { useTranslations } from 'next-intl'
 
 function Feature({ title, description, children }) {
   return (
-    <div className="flex items-center justify-between rounded-md border p-4">
+    <div className="flex items-center justify-between gap-4 rounded-md border p-4">
       <div>
         <Label className="font-medium">{title}</Label>
         <p className="mt-1 text-sm text-gray-600">{description}</p>
@@ -27,7 +27,7 @@ export function ChatbotFeaturesCard({ settings, updateSetting, tenant }) {
         <CardDescription>{t('featuresDescription')}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
-        <div className="grid gap-6">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Feature title={t('leadGeneration')} description={t('leadGenerationDescription')}>
             <div className="flex items-center space-x-3">
               <Switch checked={settings.features.leadGeneration} onCheckedChange={checked => updateSetting('features.leadGeneration', checked)} disabled={tenant?.subscriptionPlan === 'free'} />

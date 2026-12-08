@@ -70,13 +70,12 @@ export function CatalogDialog({ open, onOpenChange }) {
       <DialogContent className={products.length > 0 ? 'max-w-5xl' : 'max-w-lg'}>
         <DialogHeader>
           <DialogTitle>{t('catalogTitle')}</DialogTitle>
-          <DialogDescription>{t('catalogDescription')}</DialogDescription>
+          <DialogDescription className="text-xs">{t('catalogDescription')}</DialogDescription>
         </DialogHeader>
         <DialogBody className="space-y-4">
           <div className="space-y-3">
-            <div className="space-y-1.5"><Label>{t('catalogName')}</Label><Input value={draft.name} onChange={event => setDraft({ ...draft, name: event.target.value })} /></div>
-            <div className="space-y-1.5"><Label>{t('catalogCategory')}</Label><Input value={draft.category} onChange={event => setDraft({ ...draft, category: event.target.value })} /></div>
-            <Button className="w-full sm:w-auto" type="button" onClick={create}>{t('catalogCreate')}</Button>
+            <div className="space-y-1.5"><Label>{t('catalogName')}</Label><Input placeholder={t('catalogNamePlaceholder')} value={draft.name} onChange={event => setDraft({ ...draft, name: event.target.value })} /></div>
+            <div className="space-y-1.5"><Label>{t('catalogCategory')}</Label><Input placeholder={t('catalogCategoryPlaceholder')} value={draft.category} onChange={event => setDraft({ ...draft, category: event.target.value })} /></div>
           </div>
           {catalog.collections.length > 0 && (
             <SearchSelect
@@ -157,12 +156,15 @@ export function CatalogDialog({ open, onOpenChange }) {
             ))}
           </div>
         </DialogBody>
-        {catalog.active?.status === 'draft' && products.length > 0 && (
-          <DialogFooter>
+        <DialogFooter>
+          {catalog.active?.status === 'draft' && products.length > 0 && (
             <p className="text-sm text-muted-foreground sm:mr-auto">{t('catalogPublishHint', { count: products.length })}</p>
+          )}
+          <Button type="button" variant={catalog.active?.status === 'draft' && products.length > 0 ? 'outline' : 'default'} onClick={create}>{t('catalogCreate')}</Button>
+          {catalog.active?.status === 'draft' && products.length > 0 && (
             <Button type="button" disabled={catalog.busy} onClick={() => catalog.publish().catch(() => {})}>{t('catalogPublish')}</Button>
-          </DialogFooter>
-        )}
+          )}
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   )

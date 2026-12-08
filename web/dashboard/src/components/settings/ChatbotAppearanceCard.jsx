@@ -111,6 +111,7 @@ export function ChatbotAppearanceCard({
                 ))}
               </div>
             </div>
+            <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
             <div>
               <Label htmlFor="position">{t('sitePosition')}</Label>
               <Select value={settings.theme.position} onValueChange={value => updateSetting('theme.position', value)}>
@@ -124,6 +125,7 @@ export function ChatbotAppearanceCard({
               </Select>
             </div>
             <ChatbotToneField value={settings.tone} onChange={value => updateSetting('tone', value)} />
+            </div>
           </div>
           <ChatbotPreview settings={settings} devicePreview={devicePreview} setDevicePreview={setDevicePreview} />
         </div>
