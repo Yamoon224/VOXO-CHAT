@@ -56,4 +56,30 @@ const setArchived = wrap(async (req, res) => {
   return successResponse(res, { sessionId: conversation.sessionId, archived }, archived ? 'Conversation archivée' : 'Conversation restaurée');
 });
 
-module.exports = { list, setArchived };
+// Supprime un message (user/assistant) de sa conversation : il disparaît aussi du contexte envoyé à l'IA.
+// Le message est retrouvé par son contenu (rôle + texte + rang parmi les doublons) et non par sa position :
+// l'écran ne montre pas toujours les mêmes messages que le serveur (réponses d'erreur, envois échoués).
+const removeMessage = wrap(async (req, res) => {
+  const { role, content } = req.body || {};
+  const occurrence = Number.parseInt(req.body?.occurrence ?? 0, 10) || 0;
+  if (!['user', 'assistant'].includes(role) || typeof content !== 'string') {
+    throw new AppError('Message invalide.', 400, { code: 'MESSAGE_INVALID' });
+  }
+  const conversation = await Conversation.findOne({
+    where: { tenantId: req.tenant.id, sessionId: req.params.sessionId, [Op.and]: [ownerCondition(req)] },
+  });
+  if (!conversation) throw new AppError('Conversation introuvable.', 404, { code: 'CONVERSATION_NOT_FOUND' });
+  const messages = Array.isArray(conversation.messages) ? [...conversation.messages] : [];
+  const matches = messages.reduce((found, message, position) => {
+    if (message.role === role && message.content === content) found.push(position);
+    return found;
+  }, []);
+  // Rang demandé, ou à défaut le dernier doublon : l'utilisateur vise un message qu'il voit à l'écran.
+  const position = matches[occurrence] ?? matches[matches.length - 1];
+  if (position === undefined) throw new AppError('Message introuvable.', 404, { code: 'MESSAGE_NOT_FOUND' });
+  messages.splice(position, 1);
+  await conversation.update({ messages });
+  return successResponse(res, { sessionId: conversation.sessionId }, 'Message supprimé');
+});
+
+module.exports = { list, setArchived, removeMessage };

@@ -1333,12 +1333,13 @@
     "newConversation": "Nouvelle conversation",
     "empty": "Posez une question pour démarrer la conversation.",
     "thinking": "Réflexion en cours…",
+    "copy": "Copier", "copied": "Copié", "copyFailed": "Impossible de copier le message", "editMessage": "Modifier", "deleteMessage": "Supprimer", "deleteFailed": "Impossible de supprimer le message",
     "placeholder": "Écrivez votre message…",
     "send": "Envoyer",
     "sendFailed": "Impossible d’envoyer le message."
   },
   "Agents": {
-    "createSourcesHint": "Cochez les sources que le nouvel agent pourra consulter (modifiable ensuite). Sans source cochée, il n'en voit aucune.",
+    "knowledgeSource": "Base de connaissances", "createSourcesHint": "Cochez les sources que le nouvel agent pourra consulter (modifiable ensuite). Sans source cochée, il n'en voit aucune.",
     "accessTitle": "Rôle, permissions et restrictions",
     "roleLabel": "Rôle de l'agent",
     "rolePlaceholder": "Rôle (ex. Conseiller commercial)",

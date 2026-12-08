@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronDown, ChevronRight, Save, Star, Trash2 } from 'lucide-react'
+import { BookOpen, ChevronDown, ChevronRight, Save, Star, Trash2 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -11,6 +11,8 @@ import { Switch } from '@/components/ui/switch'
 import { Checklist } from './Checklist'
 import { AgentAccessSection } from './AgentAccessSection'
 import { draftFromAgent, payloadFromDraft } from './agent-access.mjs'
+
+const KNOWLEDGE_ID = '__knowledge__'
 
 export function AgentCard({ agent, connectors, actions, busy, readOnly, defaultOpen = false, onSave, onMakeDefault, onRemove }) {
   const t = useTranslations('Agents')
@@ -61,8 +63,10 @@ export function AgentCard({ agent, connectors, actions, busy, readOnly, defaultO
       <label className="block space-y-1 text-sm"><span className="font-medium">{t('descriptionLabel')}</span><Input value={draft.description} maxLength={300} disabled={readOnly} onChange={event => setDraft({ ...draft, description: event.target.value })} /></label>
       <label className="block space-y-1 text-sm"><span className="font-medium">{t('instructions')}</span><Textarea rows={4} maxLength={4000} value={draft.instructions} placeholder={t('instructionsPlaceholder')} disabled={readOnly} onChange={event => setDraft({ ...draft, instructions: event.target.value })} /></label>
 
-      {connectors.length === 0 ? <p className="text-sm text-muted-foreground">{t('noSources')}</p>
-        : <Checklist title={t('sources')} hint={t('sourcesHint')} items={connectors} selected={draft.connectorIds} disabled={readOnly} onToggle={id => toggle('connectorIds', id)} />}
+      <Checklist title={t('sources')} hint={t('sourcesHint')} items={[{ id: KNOWLEDGE_ID, name: t('knowledgeSource'), icon: BookOpen, color: 'text-violet-600' }, ...connectors]}
+        selected={draft.permissions.knowledge ? [KNOWLEDGE_ID, ...draft.connectorIds] : draft.connectorIds} disabled={readOnly}
+        onToggle={id => id === KNOWLEDGE_ID ? setDraft(current => ({ ...current, permissions: { ...current.permissions, knowledge: !current.permissions.knowledge } })) : toggle('connectorIds', id)} />
+      {connectors.length === 0 && <p className="text-xs text-muted-foreground">{t('noSources')}</p>}
       {actions.length > 0 && <Checklist title={t('actions')} hint={t('actionsHint')} items={actions} selected={draft.actionIds} disabled={readOnly} onToggle={id => toggle('actionIds', id)} />}
 
       <AgentAccessSection draft={draft} setDraft={setDraft} connectors={connectors} readOnly={readOnly} />

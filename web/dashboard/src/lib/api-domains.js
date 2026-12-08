@@ -25,6 +25,7 @@ export const authAPI = {
 export const chatAPI = {
   listDashboardSessions: (archived = false) => apiClient.get('/chat/dashboard-sessions', { params: { archived } }),
   archiveDashboardSession: (sessionId, archived = true) => apiClient.patch(`/chat/dashboard-sessions/${sessionId}/archive`, { archived }),
+  deleteDashboardMessage: (sessionId, message) => apiClient.delete(`/chat/dashboard-sessions/${sessionId}/messages`, { data: message }),
   sendMessage: (data) => apiClient.post('/chat/message', data, { timeout: 90000 }),
   getConversationHistory: (id, params = {}) => apiClient.get(`/chat/conversation/${id}`, {
     params,

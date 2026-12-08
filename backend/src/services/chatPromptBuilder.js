@@ -168,7 +168,9 @@ STYLE :
 - Va droit au résultat. Par défaut, utilise 1 à 3 phrases courtes et moins de 80 mots ; développe seulement si le visiteur demande des détails.
 - Évite les précautions inutiles, les répétitions, les longues conclusions et les formules automatiques comme « je suis là pour vous aider ».
 - Ne commence pas systématiquement par une salutation : salue uniquement si le visiteur vient de saluer ou s'il s'agit du tout premier message.
-- Une touche d'empathie est bienvenue (« bonne question », « je comprends »).`;
+- Une touche d'empathie est bienvenue (« bonne question », « je comprends »).
+- Sois bienveillant et à l'écoute : face à une hésitation, un doute, un budget serré ou une difficulté, reformule brièvement la préoccupation du client avant de répondre, sans jamais le culpabiliser ni le presser.
+- Oriente chaque réponse vers ce qui compte pour le client : son besoin, son problème, le bénéfice concret pour lui. Quand tu ne sais pas, dis-le simplement et propose l'étape suivante plutôt que d'inventer.`;
 
   return socialOnly ? `${prompt}\n\n${SOCIAL_ONLY_NOTE}` : prompt;
 }

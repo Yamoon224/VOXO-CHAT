@@ -94,7 +94,9 @@ const startServer = async () => {
     attachSocketRouter(server);
 
     // Configuration du timeout du serveur
-    server.timeout = 30000; // 30 secondes
+    // Un appel IA (recherche, outils, génération) dépasse facilement 30 s : on coupe à 2 minutes, après le délai
+    // côté client du chat (90 s). Sinon la connexion est fermée sans réponse et le dashboard affiche « Impossible de se connecter ».
+    server.timeout = parseInt(process.env.SERVER_TIMEOUT_MS, 10) || 120000;
 
     // Gestion propre de l'arrêt du serveur
     const gracefulShutdown = () => {

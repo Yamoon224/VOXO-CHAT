@@ -11,7 +11,7 @@ const notFound = () => new AppError('Agent introuvable', 404, { code: 'AGENT_NOT
 const invalid = (message, code) => new AppError(message, 400, { code });
 
 function normalizePermissions(value) {
-  return { dataRead: value?.dataRead !== false, apiActions: value?.apiActions !== false, charts: value?.charts !== false };
+  return { dataRead: value?.dataRead !== false, apiActions: value?.apiActions !== false, charts: value?.charts !== false, knowledge: value?.knowledge !== false };
 }
 
 // Une restriction ne peut viser qu'une source de l'agent (sinon elle serait sans effet et trompeuse).

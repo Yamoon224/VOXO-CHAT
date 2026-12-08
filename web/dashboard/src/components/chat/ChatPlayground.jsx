@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowUp, Bot, History, RotateCcw, Sparkles, User } from 'lucide-react'
+import { ArrowUp, Bot, Check, Copy, History, Pencil, RotateCcw, Sparkles, Trash2, User } from 'lucide-react'
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { chatAPI, tenantAPI } from '@/lib/api'
@@ -86,6 +86,36 @@ export function ChatPlayground() {
     node.style.height = `${Math.min(node.scrollHeight, 144)}px`
   }, [input])
 
+  const [copiedIndex, setCopiedIndex] = useState(null)
+  const copyMessage = async (content, index) => {
+    try {
+      await navigator.clipboard.writeText(content)
+      setCopiedIndex(index)
+      setTimeout(() => setCopiedIndex(current => (current === index ? null : current)), 1500)
+    } catch {
+      toast.error(t('copyFailed'))
+    }
+  }
+  // Modifier un message envoyé : le texte revient dans la zone de saisie pour être corrigé puis renvoyé.
+  const editMessage = content => { setInput(content); inputRef.current?.focus() }
+  // Supprime un message : côté serveur (il quitte aussi le contexte de l'IA), puis à l'écran.
+  // Conversation pas encore enregistrée (404) : on retire simplement le message de l'écran.
+  const deleteMessage = async (index) => {
+    if (sending) return
+    const target = messages[index]
+    if (!target) return
+    try {
+      const occurrence = messages.slice(0, index).filter(item => item.role === target.role && item.content === target.content).length
+      await chatAPI.deleteDashboardMessage(sessionId, { role: target.role, content: target.content, occurrence })
+    } catch (error) {
+      // Le client API renvoie une Error enrichie (status, code), pas la réponse axios brute.
+      if (error?.code !== 'CONVERSATION_NOT_FOUND' && error?.code !== 'MESSAGE_NOT_FOUND') {
+        toast.error(error.message || t('deleteFailed'))
+        return
+      }
+    }
+    setMessages(list => list.filter((_, position) => position !== index))
+  }
   const reset = useCallback(() => { setMessages([]); setSessionId(newSessionId()); setInput('') }, [])
 
   // Rouvre une conversation de l'historique : mêmes messages, même sessionId (le fil continue côté serveur).
@@ -197,10 +227,25 @@ export function ChatPlayground() {
           {messages.map((m, i) => (
             <div key={i} className={`animate-rise flex gap-3 ${m.role === 'user' ? 'flex-row-reverse' : ''}`}>
               <Avatar assistant={m.role === 'assistant'} user={user} />
-              <div className={`max-w-[85%] rounded-md px-4 py-2.5 text-sm leading-relaxed ${m.role === 'user' ? 'rounded-tr-md bg-primary text-primary-foreground' : 'rounded-tl-md border bg-card shadow-sm'}`}>
+              <div className={`group flex min-w-0 max-w-[85%] flex-col gap-1 ${m.role === 'user' ? 'items-end' : 'items-start'}`}>
+              <div className={`max-w-full rounded-md px-4 py-2.5 text-sm leading-relaxed ${m.role === 'user' ? 'rounded-tr-md bg-primary text-primary-foreground' : 'rounded-tl-md border bg-card shadow-sm'}`}>
                 {m.role === 'user' ? <p className="whitespace-pre-wrap break-words">{m.content}</p> : <MessageBody text={m.content} />}
                 {m.charts?.map((chart, index) => <ChartView key={index} chart={chart} />)}
                 {m.dataAccessRestricted && <p className="mt-2 rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-800">{t('dataRestrictedHint')} <Link href={`/${locale}/dashboard/agentic`} className="font-medium underline">{t('dataRestrictedLink')}</Link></p>}
+              </div>
+              <div className="flex gap-1 opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100">
+                <button type="button" onClick={() => copyMessage(m.content, i)} className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs text-muted-foreground hover:bg-muted hover:text-foreground" aria-label={t('copy')} title={t('copy')}>
+                  {copiedIndex === i ? <Check className="h-3.5 w-3.5 text-green-600" /> : <Copy className="h-3.5 w-3.5" />}{copiedIndex === i ? t('copied') : t('copy')}
+                </button>
+                {m.role === 'user' && (
+                  <button type="button" onClick={() => editMessage(m.content)} className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs text-muted-foreground hover:bg-muted hover:text-foreground" aria-label={t('editMessage')} title={t('editMessage')}>
+                    <Pencil className="h-3.5 w-3.5" />{t('editMessage')}
+                  </button>
+                )}
+                <button type="button" disabled={sending} onClick={() => deleteMessage(i)} className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs text-muted-foreground hover:bg-red-50 hover:text-red-600 disabled:opacity-50" aria-label={t('deleteMessage')} title={t('deleteMessage')}>
+                  <Trash2 className="h-3.5 w-3.5" />{t('deleteMessage')}
+                </button>
+              </div>
               </div>
             </div>
           ))}

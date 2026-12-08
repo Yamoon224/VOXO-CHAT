@@ -40,6 +40,9 @@ class OpenAIService {
       this.client = new OpenAI({
         apiKey: config.openai.apiKey,
         baseURL: 'https://openrouter.ai/api/v1',
+        // Échec rapide : avec le réseau instable, mieux vaut la réponse de repli que le silence au-delà du délai client.
+        timeout: parseInt(process.env.LLM_TIMEOUT_MS, 10) || 40000,
+        maxRetries: 1,
         defaultHeaders: {
           "HTTP-Referer": config.app.frontendUrl || "http://localhost:3001",
           "X-Title": "Voxo Chat",
@@ -158,7 +161,9 @@ class OpenAIService {
       const intent = detectSocialIntent(userMessage);
       const retrievalQuery = this.buildRetrievalQuery(userMessage, options);
 
-      const relevantKnowledge = intent.isPureSocial
+      // L'agent peut ne pas avoir la base de connaissances parmi ses sources (permissions.knowledge === false).
+      const knowledgeEnabled = options.agent?.permissions?.knowledge !== false;
+      const relevantKnowledge = (intent.isPureSocial || !knowledgeEnabled)
         ? []
         : await this.searchKnowledgeBase(tenantId, retrievalQuery, ragService.defaultTopK);
 

@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { Bot, Plus, Star } from 'lucide-react'
+import { Bot, BookOpen, Plus, Star } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { tenantAPI } from '@/lib/api'
 import { useToast } from '@/hooks/use-toast'
@@ -29,6 +29,7 @@ export function AgentsPanel({ readOnly }) {
   const [slugTouched, setSlugTouched] = useState(false)
   const [role, setRole] = useState('')
   const [sourceIds, setSourceIds] = useState([])
+  const [useKnowledge, setUseKnowledge] = useState(true)
   const [createdId, setCreatedId] = useState(null)
 
   const reload = useCallback(async () => {
@@ -48,9 +49,9 @@ export function AgentsPanel({ readOnly }) {
 
   const create = async event => {
     event.preventDefault()
-    const agent = await run(async () => (await tenantAPI.createAgent({ name: name.trim(), slug, ...(role.trim() ? { role: role.trim() } : {}), connectorIds: sourceIds, ...(sourceIds.length ? { restrictions: { resources: Object.fromEntries(sourceIds.map(id => [id, []])) } } : {}) })).data.agent, t('created'))
+    const agent = await run(async () => (await tenantAPI.createAgent({ name: name.trim(), slug, ...(role.trim() ? { role: role.trim() } : {}), connectorIds: sourceIds, ...(useKnowledge ? {} : { permissions: { knowledge: false } }), ...(sourceIds.length ? { restrictions: { resources: Object.fromEntries(sourceIds.map(id => [id, []])) } } : {}) })).data.agent, t('created'))
     if (!agent) return
-    setName(''); setSlug(''); setSlugTouched(false); setRole(''); setSourceIds([])
+    setName(''); setSlug(''); setSlugTouched(false); setRole(''); setSourceIds([]); setUseKnowledge(true)
     setCreatedId(agent.id) // la fiche s'ouvre : rôle, permissions et restrictions se règlent tout de suite
     await reload() // le premier agent devient « par défaut » : on resynchronise
   }
@@ -79,8 +80,9 @@ export function AgentsPanel({ readOnly }) {
         <Input required placeholder="slug" aria-label="slug" value={slug} onChange={event => { setSlugTouched(true); setSlug(event.target.value.toLowerCase()) }} />
         <Input maxLength={80} placeholder={t('rolePlaceholder')} aria-label={t('roleLabel')} value={role} onChange={event => setRole(event.target.value)} />
         <Button type="submit" disabled={busy || !name.trim() || !SLUG.test(slug)}><Plus className="mr-2 h-4 w-4" />{t('add')}</Button>
-        {connectors.length > 0 && <div className="md:col-span-4"><Checklist title={t('sources')} hint={t('createSourcesHint')} items={connectors} selected={sourceIds} disabled={busy}
-          onToggle={id => setSourceIds(current => current.includes(id) ? current.filter(value => value !== id) : [...current, id])} /></div>}
+        <div className="md:col-span-4"><Checklist title={t('sources')} hint={t('createSourcesHint')} items={[{ id: '__knowledge__', name: t('knowledgeSource'), icon: BookOpen, color: 'text-violet-600' }, ...connectors]}
+          selected={useKnowledge ? ['__knowledge__', ...sourceIds] : sourceIds} disabled={busy}
+          onToggle={id => id === '__knowledge__' ? setUseKnowledge(value => !value) : setSourceIds(current => current.includes(id) ? current.filter(value => value !== id) : [...current, id])} /></div>
       </form>}
     </CardContent>
   </SurfaceCard>
