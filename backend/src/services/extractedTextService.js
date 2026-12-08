@@ -1,4 +1,5 @@
 const { AppError } = require('../middleware/errorMiddleware');
+const { normalizeDashes } = require('../utils/dashNormalizer');
 
 // Aligné sur la limite Joi du widget (chatValidators.sendMessageSchema).
 const MAX_USER_MESSAGE_LENGTH = 2000;
@@ -24,7 +25,7 @@ const HEADER_PATTERN = new RegExp(
 );
 
 function clean(text) {
-  return String(text || '')
+  return normalizeDashes(String(text || ''))
     .replace(/\r\n?/g, '\n')
     // eslint-disable-next-line no-control-regex
     .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '')

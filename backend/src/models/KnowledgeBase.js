@@ -1,6 +1,7 @@
 // src/models/KnowledgeBase.js (VERSION CORRIGÉE)
 const { DataTypes } = require('sequelize');
 const { sequelize } = require('../config/database');
+const { normalizeDashes } = require('../utils/dashNormalizer');
 
 const KnowledgeBase = sequelize.define('KnowledgeBase', {
   id: {
@@ -86,6 +87,14 @@ const KnowledgeBase = sequelize.define('KnowledgeBase', {
   priceMode: { type: DataTypes.STRING(20), allowNull: false, defaultValue: 'fixed', field: 'price_mode' },
   stockStatus: { type: DataTypes.STRING(20), allowNull: false, defaultValue: 'unknown', field: 'stock_status' },
 }, {
+  hooks: {
+    // Contenus importés (saisie, fichier, crawl) : le tiret demi-cadratin devient « - ».
+    beforeValidate: (entry) => {
+      for (const field of ['title', 'content']) {
+        if (typeof entry[field] === 'string') entry[field] = normalizeDashes(entry[field]);
+      }
+    },
+  },
   timestamps: true,
   underscored: true,
   freezeTableName: true,

@@ -2,6 +2,7 @@
 // au-dessus de l'API Messages native d'Anthropic. Le reste du backend (boucle
 // d'outils, vision, prompts) continue de parler le format chat-completions.
 const Anthropic = require('@anthropic-ai/sdk');
+const { normalizeDashes } = require('../../utils/dashNormalizer');
 
 const DEFAULT_MAX_TOKENS = 1000;
 const JSON_INSTRUCTION = 'Réponds uniquement avec un unique objet JSON valide, sans texte avant ni après, sans bloc de code.';
@@ -86,7 +87,8 @@ function toChatCompletion(response, wantsJson) {
   const toolCalls = response.content.filter(b => b.type === 'tool_use').map(b => ({
     id: b.id, type: 'function', function: { name: b.name, arguments: JSON.stringify(b.input ?? {}) },
   }));
-  const content = text ? (wantsJson ? stripFence(text) : text) : null;
+  // Toute génération IA passe ici : le tiret demi-cadratin y est remplacé par « - ».
+  const content = text ? normalizeDashes(wantsJson ? stripFence(text) : text) : null;
   const input = response.usage?.input_tokens || 0;
   const output = response.usage?.output_tokens || 0;
   return {

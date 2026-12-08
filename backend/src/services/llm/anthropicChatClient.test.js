@@ -27,6 +27,13 @@ describe('anthropicChatClient', () => {
     expect(res.usage).toEqual({ prompt_tokens: 10, completion_tokens: 5, total_tokens: 15 });
   });
 
+  test('replaces the en dash in generated text with a plain hyphen', async () => {
+    const sdk = fakeSdk(textResponse('Tarifs – offre pro &#8211; promo'));
+    const client = createAnthropicChatClient({ sdk });
+    const res = await client.chat.completions.create({ model: 'm', messages: [{ role: 'user', content: 'Salut' }] });
+    expect(res.choices[0].message.content).toBe('Tarifs - offre pro - promo');
+  });
+
   test('converts tools and returns tool_calls', async () => {
     const sdk = fakeSdk({
       id: 'm', model: 'x', stop_reason: 'tool_use', usage: { input_tokens: 1, output_tokens: 1 },
