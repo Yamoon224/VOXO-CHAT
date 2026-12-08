@@ -2,9 +2,8 @@ name: Deployment
 
 # Construit les images, les publie sur GHCR puis déploie par SSH.
 # Le déploiement automatique à chaque push sur main n'est actif que si la variable de dépôt
-# DEPLOY_MANAGEMENT_ENABLED vaut "true" (Settings > Secrets and variables > Actions > Variables).
+# DEPLOY_ENABLED vaut "true" (Settings > Secrets and variables > Actions > Variables).
 # Lancement manuel possible à tout moment depuis l'onglet Actions.
-# (Test de déploiement automatique.)
 on:
   push:
     branches: [main]
@@ -25,11 +24,11 @@ env:
   REGISTRY: ghcr.io
   IMAGE_BACKEND: ghcr.io/carrement-web/voxo-chat-backend
   IMAGE_FRONTEND: ghcr.io/carrement-web/voxo-chat-frontend
-  PUBLIC_URL: https://management.voxo.chat
+  PUBLIC_URL: https://app.voxo.chat
 
 jobs:
   test:
-    if: github.event_name == 'workflow_dispatch' || vars.DEPLOY_MANAGEMENT_ENABLED == 'true'
+    if: github.event_name == 'workflow_dispatch' || vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -88,7 +87,7 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    environment: management
+    environment: production
     env:
       SSH_TARGET: ${{ secrets.MANAGEMENT_SSH_USER }}@${{ secrets.MANAGEMENT_SSH_HOST }}
     steps:
@@ -100,7 +99,7 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "${{ secrets.MANAGEMENT_SSH_HOST }}" >> ~/.ssh/known_hosts
       - name: Envoi du compose
-        run: scp -i ~/.ssh/deploy_key deploy/docker-compose.management.yml "$SSH_TARGET:/opt/voxo-management/docker-compose.yml"
+        run: scp -i ~/.ssh/deploy_key deploy/docker-compose.yml "$SSH_TARGET:/opt/voxo-app/docker-compose.yml"
       - name: Déploiement
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -109,10 +108,21 @@ jobs:
         run: |
           ssh -i ~/.ssh/deploy_key "$SSH_TARGET" "GHCR_TOKEN='$GHCR_TOKEN' GHCR_USER='$GHCR_USER' IMAGE_TAG='$IMAGE_TAG' bash -s" <<'REMOTE'
           set -euo pipefail
-          cd /opt/voxo-management
+          cd /opt/voxo-app
           echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
           if grep -q '^IMAGE_TAG=' .env; then sed -i "s/^IMAGE_TAG=.*/IMAGE_TAG=$IMAGE_TAG/" .env; else echo "IMAGE_TAG=$IMAGE_TAG" >> .env; fi
           docker compose --env-file .env pull
+          # Migrations de la base (additives) avant de basculer le trafic.
+          docker compose --env-file .env run --rm --no-deps backend npx sequelize-cli db:migrate
+          # Reprise unique : coupe les anciens services Dokploy (réversible : docker service scale <nom>=1)
+          # et retire leurs routes Traefik, qui visent le même domaine. Sans effet une fois fait.
+          legacy_dir=/opt/backups/legacy-traefik
+          for svc in voxochat-backend-9xic0s voxochat-frontend-ucznea; do
+            if docker service inspect "$svc" >/dev/null 2>&1; then docker service scale "$svc=0"; fi
+            if [ -f "/etc/dokploy/traefik/dynamic/$svc.yml" ]; then
+              mkdir -p "$legacy_dir" && mv "/etc/dokploy/traefik/dynamic/$svc.yml" "$legacy_dir/"
+            fi
+          done
           docker compose --env-file .env up -d --remove-orphans
           docker logout ghcr.io
           docker compose ps
