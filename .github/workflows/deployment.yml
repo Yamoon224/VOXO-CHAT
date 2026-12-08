@@ -1,0 +1,128 @@
+name: Deployment
+
+# Construit les images, les publie sur GHCR puis déploie par SSH.
+# Le déploiement automatique à chaque push sur main n'est actif que si la variable de dépôt
+# DEPLOY_MANAGEMENT_ENABLED vaut "true" (Settings > Secrets and variables > Actions > Variables).
+# Lancement manuel possible à tout moment depuis l'onglet Actions.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "web/dashboard/**"
+      - "web/widget/**"
+      - "shared/**"
+      - "deploy/**"
+      - ".github/workflows/deployment.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deployment
+  cancel-in-progress: false
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_BACKEND: ghcr.io/carrement-web/voxo-chat-backend
+  IMAGE_FRONTEND: ghcr.io/carrement-web/voxo-chat-frontend
+  PUBLIC_URL: https://management.voxo.chat
+
+jobs:
+  test:
+    if: github.event_name == 'workflow_dispatch' || vars.DEPLOY_MANAGEMENT_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Tests backend
+        working-directory: backend
+        run: npm ci && npm test -- --ci
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Image backend
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: backend/Dockerfile
+          push: true
+          build-args: |
+            WIDGET_FRONTEND_URL=${{ env.PUBLIC_URL }}
+          tags: |
+            ${{ env.IMAGE_BACKEND }}:${{ github.sha }}
+            ${{ env.IMAGE_BACKEND }}:latest
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,mode=max,scope=backend
+      - name: Image frontend
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: web/dashboard/Dockerfile
+          push: true
+          build-args: |
+            NEXT_PUBLIC_API_URL=${{ env.PUBLIC_URL }}/api
+            NEXT_PUBLIC_FRONTEND_URL=${{ env.PUBLIC_URL }}
+            APP_BASE_PATH=
+          tags: |
+            ${{ env.IMAGE_FRONTEND }}:${{ github.sha }}
+            ${{ env.IMAGE_FRONTEND }}:latest
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,mode=max,scope=frontend
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: management
+    env:
+      SSH_TARGET: ${{ secrets.MANAGEMENT_SSH_USER }}@${{ secrets.MANAGEMENT_SSH_HOST }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clé SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.MANAGEMENT_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "${{ secrets.MANAGEMENT_SSH_HOST }}" >> ~/.ssh/known_hosts
+      - name: Envoi du compose
+        run: scp -i ~/.ssh/deploy_key deploy/docker-compose.management.yml "$SSH_TARGET:/opt/voxo-management/docker-compose.yml"
+      - name: Déploiement
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USER: ${{ github.actor }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          ssh -i ~/.ssh/deploy_key "$SSH_TARGET" "GHCR_TOKEN='$GHCR_TOKEN' GHCR_USER='$GHCR_USER' IMAGE_TAG='$IMAGE_TAG' bash -s" <<'REMOTE'
+          set -euo pipefail
+          cd /opt/voxo-management
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+          if grep -q '^IMAGE_TAG=' .env; then sed -i "s/^IMAGE_TAG=.*/IMAGE_TAG=$IMAGE_TAG/" .env; else echo "IMAGE_TAG=$IMAGE_TAG" >> .env; fi
+          docker compose --env-file .env pull
+          docker compose --env-file .env up -d --remove-orphans
+          docker logout ghcr.io
+          docker compose ps
+          REMOTE
+      - name: Vérification
+        run: |
+          for i in $(seq 1 20); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$PUBLIC_URL/health" || true)
+            echo "health: $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 15
+          done
+          echo "Le service ne répond pas sur $PUBLIC_URL/health" >&2
+          exit 1

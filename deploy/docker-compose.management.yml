@@ -1,0 +1,88 @@
+# Stack de production de management.voxo.chat (déployé par .github/workflows/deployment.yml).
+# Images construites par la CI et publiées sur GHCR ; Traefik (celui de Dokploy) route le domaine.
+# Les valeurs sensibles viennent de /opt/voxo-management/.env, hors dépôt.
+name: voxo-management
+
+services:
+  frontend:
+    image: ghcr.io/carrement-web/voxo-chat-frontend:${IMAGE_TAG:?IMAGE_TAG is required}
+    restart: unless-stopped
+    init: true
+    environment:
+      APP_BASE_PATH: ""
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [default, proxy]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: dokploy-network
+      traefik.http.routers.voxo-mgmt-web.rule: Host(`management.voxo.chat`)
+      traefik.http.routers.voxo-mgmt-web.entrypoints: websecure
+      traefik.http.routers.voxo-mgmt-web.tls.certresolver: letsencrypt
+      traefik.http.services.voxo-mgmt-web.loadbalancer.server.port: "3000"
+      # HTTP -> HTTPS
+      traefik.http.routers.voxo-mgmt-web-http.rule: Host(`management.voxo.chat`)
+      traefik.http.routers.voxo-mgmt-web-http.entrypoints: web
+      traefik.http.routers.voxo-mgmt-web-http.middlewares: voxo-mgmt-https
+      traefik.http.middlewares.voxo-mgmt-https.redirectscheme.scheme: https
+
+  backend:
+    image: ghcr.io/carrement-web/voxo-chat-backend:${IMAGE_TAG:?IMAGE_TAG is required}
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get('http://127.0.0.1:3000/health', (res) => process.exit(res.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    networks: [default, proxy]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: dokploy-network
+      # L'API, le widget et ses médias sont servis à la racine du backend (priorité > frontend).
+      traefik.http.routers.voxo-mgmt-api.rule: Host(`management.voxo.chat`) && (PathPrefix(`/api`) || PathPrefix(`/widget.js`) || PathPrefix(`/public`) || PathPrefix(`/health`) || PathPrefix(`/api-docs`))
+      traefik.http.routers.voxo-mgmt-api.entrypoints: websecure
+      traefik.http.routers.voxo-mgmt-api.tls.certresolver: letsencrypt
+      traefik.http.routers.voxo-mgmt-api.priority: "100"
+      traefik.http.services.voxo-mgmt-api.loadbalancer.server.port: "3000"
+
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+    command:
+      - sh
+      - -c
+      - exec redis-server --appendonly yes --requirepass "$${REDIS_PASSWORD}"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - redis-cli --no-auth-warning -a "$${REDIS_PASSWORD}" ping | grep PONG
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+networks:
+  proxy:
+    name: dokploy-network
+    external: true
+
+volumes:
+  redis_data:
