@@ -1,4 +1,4 @@
-const openaiService = require('./openaiService');
+const claudeService = require('./claudeService');
 
 const VALUES = new Set(['normal', 'important', 'urgent', 'critical']);
 
@@ -8,9 +8,9 @@ function conversationText(messages) {
 }
 
 async function classify(messages) {
-  if (!openaiService.isAvailable() || !conversationText(messages)) return null;
-  const response = await openaiService.client.chat.completions.create({
-    model: openaiService.defaultModel,
+  if (!claudeService.isAvailable() || !conversationText(messages)) return null;
+  const response = await claudeService.client.chat.completions.create({
+    model: claudeService.defaultModel,
     messages: [{
       role: 'system',
       content: 'Classe l urgence opérationnelle de la conversation. Réponds uniquement en JSON: {"priority":"normal|important|urgent|critical","reason":"raison courte en français"}. Critique signifie danger immédiat, fraude, sécurité ou service vital bloqué; urgent exige une action rapide; important mérite une attention accrue; sinon normal.',

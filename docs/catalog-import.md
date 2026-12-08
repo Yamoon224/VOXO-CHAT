@@ -5,8 +5,8 @@
 Le traitement utilise le stockage Supabase privÃ© dÃ©jÃ  configurÃ© pour les connaissances. Les modÃ¨les sont configurables :
 
 ```env
-OPENAI_CATALOG_VISION_MODEL=openai/gpt-4o-mini
-OPENAI_CATALOG_VISION_FALLBACK_MODEL=openai/gpt-4o
+ANTHROPIC_CATALOG_VISION_MODEL=claude-haiku-5-5
+ANTHROPIC_CATALOG_VISION_FALLBACK_MODEL=claude-sonnet-5-5
 CATALOG_EXTRACTION_MIN_CONFIDENCE=0.75
 PDF_MAX_PAGES=50
 ```

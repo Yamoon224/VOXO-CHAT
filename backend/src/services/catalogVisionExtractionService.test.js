@@ -1,4 +1,4 @@
-jest.mock('./openaiService', () => ({ client: null }));
+jest.mock('./claudeService', () => ({ client: null }));
 jest.mock('./catalogVisionImageService', () => ({
   toDataUrl: jest.fn().mockResolvedValue('data:image/jpeg;base64,fixture'),
 }));

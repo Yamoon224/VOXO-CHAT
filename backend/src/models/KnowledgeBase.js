@@ -47,7 +47,7 @@ const KnowledgeBase = sequelize.define('KnowledgeBase', {
     defaultValue: {},
   },
   embedding: {
-    type: DataTypes.TEXT, // Stockage des embeddings OpenAI
+    type: DataTypes.TEXT, // Stockage des embeddings
     allowNull: true,
   },
   isActive: {

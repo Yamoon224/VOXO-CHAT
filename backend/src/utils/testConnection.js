@@ -19,17 +19,14 @@ const testAllConnections = async () => {
     console.log('✅ Redis: OK');
     await closeRedisConnection();
 
-    // Test OpenAI (si la clé est configurée)
-    if (config.openai.apiKey && config.openai.apiKey !== 'sk-your-openai-api-key-here') {
-      console.log('🤖 Test OpenAI...');
-      const OpenAI = require('openai');
-      const openai = new OpenAI({ apiKey: config.openai.apiKey });
-      
-      // Test simple
-      await openai.models.list();
-      console.log('✅ OpenAI: OK');
+    // Test Claude (si la clé est configurée)
+    if (config.claude.apiKey && config.claude.apiKey !== 'sk-ant-your-key-here') {
+      console.log('🤖 Test Claude...');
+      const claudeService = require('../services/claudeService');
+      if (!claudeService.isAvailable()) throw new Error('Client Claude indisponible');
+      console.log('✅ Claude: OK');
     } else {
-      console.log('⚠️  OpenAI: Clé API non configurée');
+      console.log('⚠️  Claude: ANTHROPIC_API_KEY non configurée');
     }
     
     console.log('\n🎉 Tous les tests de connexion sont passés!');

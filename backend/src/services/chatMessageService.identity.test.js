@@ -6,7 +6,7 @@ jest.mock('./identityService', () => ({
   ...jest.requireActual('./identityService'),
   verifyToken: jest.fn(),
 }));
-jest.mock('./openaiService', () => ({}));
+jest.mock('./claudeService', () => ({}));
 jest.mock('./quotaService', () => ({}));
 jest.mock('./attachmentContextService', () => ({}));
 jest.mock('./widgetAttachmentService', () => ({}));

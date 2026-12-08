@@ -7,7 +7,7 @@ jest.mock('../middleware/tenantMiddleware', () => ({
 }));
 jest.mock('../controllers/chatMessageController', () => ({ sendMessage: jest.fn() }));
 jest.mock('../controllers/chatController', () => ({ getConversationHistory: jest.fn(), endConversation: jest.fn(), submitMessageFeedback: jest.fn() }));
-jest.mock('../services/openaiService', () => ({}));
+jest.mock('../services/claudeService', () => ({}));
 jest.mock('./widgetAttachmentRoutes', () => () => require('express').Router());
 jest.mock('../controllers/brandingMediaController', () => ({ publicMedia: jest.fn() }));
 

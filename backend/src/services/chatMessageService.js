@@ -2,7 +2,7 @@ const identityService = require('./identityService');
 const agentService = require('./agentService');
 const { Conversation, User, sequelize } = require('../models');
 const { AppError } = require('../middleware/errorMiddleware');
-const openaiService = require('./openaiService');
+const claudeService = require('./claudeService');
 const quotaService = require('./quotaService');
 const attachmentContextService = require('./attachmentContextService');
 const widgetAttachmentService = require('./widgetAttachmentService');
@@ -113,7 +113,7 @@ async function generateSuggestions(tenant, aiResponse) {
   const enabled = tenant.settings?.chatbot?.features?.autoResponseSuggestions !== false;
   if (!enabled || aiResponse.sources?.length === 0) return [];
   try {
-    return await openaiService.generateSuggestions({
+    return await claudeService.generateSuggestions({
       response: aiResponse.response,
       sources: aiResponse.sources,
     });
@@ -283,7 +283,7 @@ async function processMessage({ tenant, payload, requestMetadata = {}, dashboard
     response: handoffService.WAITING_MESSAGE, sources: [], model: 'human-handoff', tokensUsed: 0,
   } : flowResponse ? {
     ...flowResponse, sources: [], model: 'commercial-workflow', tokensUsed: 0,
-  } : await openaiService.generateChatResponse(
+  } : await claudeService.generateChatResponse(
     tenant.id, messageText, history, tenant.settings, tenant.name,
     { attachmentContext, images, identity, agent, tenantFeatures: await computeTenantFeatures(tenant) }
   );

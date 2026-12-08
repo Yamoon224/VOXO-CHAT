@@ -5,7 +5,7 @@ const rateLimit = require('express-rate-limit');
 const { successResponse } = require('../utils/responseUtils');
 const { sendMessage } = require('../controllers/chatMessageController');
 const { getConversationHistory, endConversation, submitMessageFeedback } = require('../controllers/chatController');
-const openaiService = require('../services/openaiService');
+const claudeService = require('../services/claudeService');
 const { extractTenantFromRequest } = require('../middleware/tenantMiddleware');
 const widgetAttachmentRoutes = require('./widgetAttachmentRoutes');
 const { validateMessageBody } = require('../validators/widgetMessageValidator');
@@ -466,7 +466,7 @@ router.get('/test',
         },
         connectivity: {
           database: true, // Simplifié - le fait qu'on arrive ici signifie que ça marche
-          ai: openaiService.isAvailable()
+          ai: claudeService.isAvailable()
         },
         timestamp: new Date().toISOString()
       };
@@ -474,7 +474,7 @@ router.get('/test',
       // Test optionnel de l'IA
       if (req.query.testAI === 'true' && testResult.connectivity.ai) {
         try {
-          const aiTest = await openaiService.testConnection();
+          const aiTest = await claudeService.testConnection();
           testResult.aiTest = {
             success: true,
             model: aiTest.model,
@@ -523,7 +523,7 @@ router.get('/quick-replies',
       }
       // 2. Sinon, si c'est l'accueil, on laisse l'IA générer et on sauvegarde silencieusement
       else if (!category || category === 'greeting') {
-        suggestions = await openaiService.generateInitialSuggestions(tenant.id);
+        suggestions = await claudeService.generateInitialSuggestions(tenant.id);
 
         // Sauvegarde silencieuse pour amoindrir les coûts
         if (suggestions && suggestions.length > 0) {

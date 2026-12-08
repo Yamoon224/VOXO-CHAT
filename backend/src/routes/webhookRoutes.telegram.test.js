@@ -87,7 +87,7 @@ jest.mock('../services/whatsappService', () => ({
   sendMessage: jest.fn(),
 }));
 
-jest.mock('../services/openaiService', () => ({
+jest.mock('../services/claudeService', () => ({
   generateChatResponse: jest.fn(async () => ({
     response: 'Reponse test',
     model: 'gpt-test',

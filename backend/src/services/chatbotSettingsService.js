@@ -2,7 +2,7 @@
 // Validation et fusion des paramètres publics du chatbot (Tenant.settings.chatbot).
 const { AppError } = require('../middleware/errorMiddleware');
 const { dynamicMessage } = require('../i18n/messages');
-const openaiService = require('./openaiService');
+const claudeService = require('./claudeService');
 const { TONE_VALUES, MAX_CUSTOM_INSTRUCTIONS_LENGTH, normalizeCustomInstructions } = require('./chatPromptBuilder');
 const { computeTenantFeatures } = require('./tenantFeatureFlags');
 
@@ -163,7 +163,7 @@ class ChatbotSettingsService {
       throw new AppError('Vous ne pouvez pas proposer plus de 5 suggestions.', 400, { code: 'INITIAL_QUESTIONS_LIMIT' });
     }
 
-    const validation = await openaiService.validateOwnerSuggestions(initialQuestions, tenant.id);
+    const validation = await claudeService.validateOwnerSuggestions(initialQuestions, tenant.id);
     if (validation.isValid) {
       return [];
     }

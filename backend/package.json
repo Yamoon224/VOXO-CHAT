@@ -11,7 +11,6 @@
     "test:auth": "node src/scripts/testAuth.js",
     "test:api": "node src/scripts/testAllAPI.js",
     "test:knowledge": "node src/scripts/testKnowledge.js",
-    "test:openai": "node src/scripts/testOpenAI.js",
     "test:claude": "node src/scripts/testClaude.js",
     "check:email": "node src/scripts/checkEmailConfig.js",
     "validate:swagger": "node src/scripts/validateSwagger.js",

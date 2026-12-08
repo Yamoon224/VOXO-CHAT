@@ -8,7 +8,7 @@ const identityService = require('./identityService');
 
 const BUDGET_FALLBACK = "Désolé, je ne peux pas traiter cette demande de façon fiable pour le moment. Veuillez réessayer plus tard.";
 
-function toOpenAiTools(actions) {
+function toToolDefinitions(actions) {
   return actions.map(action => ({ type: 'function', function: {
     name: action.name, description: action.description, parameters: action.parametersSchema,
   } }));
@@ -33,7 +33,7 @@ async function loadTools(tenantId, tenantSettings, identity = identityService.AN
   const dataTools = agent?.permissions?.dataRead === false ? null : await dataToolService.buildTools(tenantId, identity, connectorIds, restrictions);
   // Graphiques : seulement si l'agent peut lire des données (sinon il n'aurait rien à tracer) et que la permission n'est pas retirée.
   const chartTool = dataTools && agent?.permissions?.charts !== false ? chartService.definition() : null;
-  const tools = [...(dataTools || []), ...(chartTool ? [chartTool] : []), ...toOpenAiTools(actions)];
+  const tools = [...(dataTools || []), ...(chartTool ? [chartTool] : []), ...toToolDefinitions(actions)];
   // Sources rattachées à l'agent mais aucune table autorisée pour ce rôle : l'agent doit le dire, pas répondre « je ne sais pas ».
   const dataRestricted = !dataTools && agent?.permissions?.dataRead !== false && Array.isArray(connectorIds) && connectorIds.length > 0;
   if (!tools.length) return { tools: undefined, actionsByName: new Map(), dataRestricted };

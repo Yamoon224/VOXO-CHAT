@@ -1,7 +1,7 @@
 const express = require('express');
 const request = require('supertest');
 
-jest.mock('../services/openaiService', () => ({ validateOwnerSuggestions: jest.fn() }));
+jest.mock('../services/claudeService', () => ({ validateOwnerSuggestions: jest.fn() }));
 jest.mock('../services/tenantDeletionService', () => ({ deleteTenant: jest.fn() }));
 jest.mock('../services/tenantSettingsService', () => ({ updateSettings: jest.fn(async () => ({})) }));
 jest.mock('../services/tenantFeatureFlags', () => ({ computeTenantFeatures: jest.fn(async () => ({})) }));

@@ -1,4 +1,4 @@
-const openaiService = require('./openaiService');
+const claudeService = require('./claudeService');
 const agentService = require('./agentService');
 const commercialRequestService = require('./commercialRequestService');
 const handoffService = require('./conversationHandoffService');
@@ -59,7 +59,7 @@ async function generateSuggestions(tenant, aiResponse) {
   const enabled = tenant.settings?.chatbot?.features?.autoResponseSuggestions !== false;
   if (!enabled || aiResponse.sources?.length === 0) return [];
   try {
-    return await openaiService.generateSuggestions({
+    return await claudeService.generateSuggestions({
       response: aiResponse.response,
       sources: aiResponse.sources,
     });
@@ -122,7 +122,7 @@ async function generateAndPersist({
     response: handoffService.WAITING_MESSAGE, sources: [], model: 'human-handoff', tokensUsed: 0,
   } : flowResponse ? {
     ...flowResponse, sources: [], model: 'commercial-workflow', tokensUsed: 0,
-  } : await openaiService.generateChatResponse(
+  } : await claudeService.generateChatResponse(
     tenant.id, userMessage, buildConversationHistory(conversation),
     tenant.settings, tenant.name, { ...aiOptions, agent: await agentService.resolve(tenant.id, null), tenantFeatures: await computeTenantFeatures(tenant) }
   );

@@ -1,6 +1,6 @@
 const { Op } = require('sequelize');
 const { Conversation } = require('../models');
-const openaiService = require('./openaiService');
+const claudeService = require('./claudeService');
 
 function fallbackTitle(messages = []) {
   const firstUserMessage = messages.find(message => message.role === 'user' && message.content);
@@ -9,9 +9,9 @@ function fallbackTitle(messages = []) {
 }
 
 async function generateTitle(messages) {
-  if (!messages?.length || !openaiService.isAvailable()) return fallbackTitle(messages);
+  if (!messages?.length || !claudeService.isAvailable()) return fallbackTitle(messages);
   try {
-    const title = await openaiService.generateConversationTitle(messages);
+    const title = await claudeService.generateConversationTitle(messages);
     return title?.slice(0, 120) || fallbackTitle(messages);
   } catch (error) {
     console.warn('Erreur generation titre conversation:', error.message);

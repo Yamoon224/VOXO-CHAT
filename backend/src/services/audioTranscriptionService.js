@@ -5,7 +5,7 @@ const { AppError } = require('../middleware/errorMiddleware');
 const extractedTextService = require('./extractedTextService');
 
 class AudioTranscriptionService {
-  constructor(client = null, options = config.openai) {
+  constructor(client = null, options = config.transcription) {
     this.options = options;
     this.provider = options.transcriptionProvider || 'openai';
     this.model = this.provider === 'openrouter'

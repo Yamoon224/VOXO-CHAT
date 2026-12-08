@@ -288,6 +288,7 @@ const MESSAGES = Object.freeze({
   KNOWLEDGE_URL_REQUIRED: { fr: 'URL requise', en: 'URL is required' },
   KNOWLEDGE_VALIDATION_ERROR: { fr: 'Cette connaissance est invalide', en: 'This knowledge item is invalid' },
   MESSAGE_NOT_FOUND: { fr: 'Message introuvable', en: 'Message not found' },
+  MESSAGE_INVALID: { fr: 'Message invalide', en: 'Invalid message' },
   METADATA_TOO_LARGE: { fr: 'Métadonnées trop volumineuses', en: 'Metadata is too large' },
   PASSWORDS_MISMATCH: { fr: 'Les mots de passe ne correspondent pas', en: 'The passwords do not match' },
   REFRESH_TOKEN_INVALID: { fr: 'Jeton de rafraîchissement invalide ou expiré', en: 'Refresh token is invalid or expired' },

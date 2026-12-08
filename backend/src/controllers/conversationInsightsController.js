@@ -1,6 +1,6 @@
 // Analyses de conversations en lot : sentiment et résumés.
 // Extraits de chatRoutes.js, où ils étaient écrits en ligne dans le routeur.
-const openaiService = require('../services/openaiService');
+const claudeService = require('../services/claudeService');
 const { Conversation } = require('../models');
 
 /** Analyse le sentiment d'une liste de messages et en donne la répartition. */
@@ -14,7 +14,7 @@ const analyzeSentiment = async (req, res, next) => {
 
     const analyses = await Promise.all(
       messages.map(async (message) => {
-        const sentiment = await openaiService.analyzeSentiment(message);
+        const sentiment = await claudeService.analyzeSentiment(message);
         return { message: message.substring(0, 100), sentiment };
       })
     );
@@ -57,7 +57,7 @@ const batchSummary = async (req, res, next) => {
           return { id: conv.id, summary: 'Conversation vide' };
         }
 
-        const summary = await openaiService.generateConversationSummary(conv.messages);
+        const summary = await claudeService.generateConversationSummary(conv.messages);
         return {
           id: conv.id,
           sessionId: conv.sessionId,

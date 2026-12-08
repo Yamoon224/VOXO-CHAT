@@ -1,7 +1,7 @@
 const express = require('express');
 const request = require('supertest');
 
-jest.mock('../services/openaiService', () => ({ validateOwnerSuggestions: jest.fn() }));
+jest.mock('../services/claudeService', () => ({ validateOwnerSuggestions: jest.fn() }));
 jest.mock('../services/tenantDeletionService', () => ({ deleteTenant: jest.fn() }));
 // Ces tests portent sur les réglages du chatbot, pas sur les accès : on
 // authentifie un propriétaire pour que le vrai requirePermission laisse passer.
@@ -12,7 +12,7 @@ jest.mock('../middleware/authMiddleware', () => ({
   },
 }));
 
-const openaiService = require('../services/openaiService');
+const claudeService = require('../services/claudeService');
 const tenantRoutes = require('./tenantRoutes');
 const { errorHandler } = require('../middleware/errorMiddleware');
 
@@ -55,12 +55,12 @@ describe('PUT /api/tenant/chatbot-settings', () => {
 
     expect(response.status).toBe(200);
     expect(response.body.data.warnings).toEqual([]);
-    expect(openaiService.validateOwnerSuggestions).not.toHaveBeenCalled();
+    expect(claudeService.validateOwnerSuggestions).not.toHaveBeenCalled();
     expect(tenant.settings.chatbot.name).toBe('Assistant renommé');
   });
 
   test('saves changed suggestions and returns an advisory warning', async () => {
-    openaiService.validateOwnerSuggestions.mockResolvedValue({
+    claudeService.validateOwnerSuggestions.mockResolvedValue({
       isValid: false,
       reason: 'Contexte insuffisant pour répondre.',
     });
@@ -71,7 +71,7 @@ describe('PUT /api/tenant/chatbot-settings', () => {
       .send({ initialQuestions: questions });
 
     expect(response.status).toBe(200);
-    expect(openaiService.validateOwnerSuggestions).toHaveBeenCalledWith(questions, tenant.id);
+    expect(claudeService.validateOwnerSuggestions).toHaveBeenCalledWith(questions, tenant.id);
     expect(response.body.data.warnings).toEqual([{
       code: 'INITIAL_QUESTIONS_NOT_COVERED',
       message: 'Contexte insuffisant pour répondre.',

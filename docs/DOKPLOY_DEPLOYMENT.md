@@ -28,7 +28,7 @@ SWAGGER_USERNAME=voxo-docs
 SWAGGER_PASSWORD=...
 ```
 
-Ajoutez ensuite les clés Anthropic/OpenAI, Supabase et les canaux réellement utilisés.
+Ajoutez ensuite les clé Anthropic (Claude), Supabase et les canaux réellement utilisés.
 
 ### Mot de passe Redis
 

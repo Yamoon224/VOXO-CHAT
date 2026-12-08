@@ -1,7 +1,7 @@
 const express = require('express');
 const request = require('supertest');
 
-jest.mock('../services/openaiService', () => ({ validateOwnerSuggestions: jest.fn() }));
+jest.mock('../services/claudeService', () => ({ validateOwnerSuggestions: jest.fn() }));
 jest.mock('../services/tenantDeletionService', () => ({ deleteTenant: jest.fn() }));
 // Ces tests portent sur la validation des réglages, pas sur les accès : on
 // authentifie un propriétaire pour que le vrai requirePermission laisse passer.

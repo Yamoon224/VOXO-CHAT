@@ -19,7 +19,7 @@ jest.mock('../models', () => ({
   sequelize: { transaction: jest.fn(async callback => callback({})) },
 }));
 jest.mock('./agentService', () => ({ resolve: jest.fn(async () => null) }));
-jest.mock('./openaiService', () => ({
+jest.mock('./claudeService', () => ({
   generateChatResponse: jest.fn(),
   generateSuggestions: jest.fn(),
 }));
@@ -54,7 +54,7 @@ jest.mock('../utils/channelLogger', () => ({
 }));
 
 const { Conversation, ChannelUser, MessageAttachment } = require('../models');
-const openaiService = require('./openaiService');
+const claudeService = require('./claudeService');
 const quotaService = require('./quotaService');
 const mediaProcessingService = require('./mediaProcessingService');
 const deduplicationService = require('./inboundDeduplicationService');
@@ -120,13 +120,13 @@ describe('inboundMessageService', () => {
     });
     mediaProcessingService.storeForHuman.mockResolvedValue({ attachments: [], attachment: null });
     MessageAttachment.update.mockResolvedValue([1]);
-    openaiService.generateChatResponse.mockResolvedValue({
+    claudeService.generateChatResponse.mockResolvedValue({
       response: 'Reponse test',
       model: 'gpt-test',
       tokensUsed: 12,
       sources: [],
     });
-    openaiService.generateSuggestions.mockResolvedValue([]);
+    claudeService.generateSuggestions.mockResolvedValue([]);
   });
 
   it('processes and persists a text message with tenant isolation', async () => {
@@ -158,7 +158,7 @@ describe('inboundMessageService', () => {
         externalUserId: 'user-1',
       },
     });
-    expect(openaiService.generateChatResponse).toHaveBeenCalled();
+    expect(claudeService.generateChatResponse).toHaveBeenCalled();
     expect(sendReply).toHaveBeenCalledWith('Reponse test', {
       suggestions: [],
       assistantMessageId: expect.any(String),
@@ -213,7 +213,7 @@ describe('inboundMessageService', () => {
         message: expect.objectContaining({ type }),
         loadMedia,
       });
-      expect(openaiService.generateChatResponse).toHaveBeenCalledWith(
+      expect(claudeService.generateChatResponse).toHaveBeenCalledWith(
         'tenant-1',
         'Résume ce document',
         [],
@@ -267,7 +267,7 @@ describe('inboundMessageService', () => {
       tenant, message: expect.objectContaining({ type: 'document' }), loadMedia,
     });
     expect(mediaProcessingService.process).not.toHaveBeenCalled();
-    expect(openaiService.generateChatResponse).not.toHaveBeenCalled();
+    expect(claudeService.generateChatResponse).not.toHaveBeenCalled();
     expect(sendReply).not.toHaveBeenCalled();
     expect(mockConversation.update).toHaveBeenCalledWith(expect.objectContaining({
       messages: [expect.objectContaining({ attachments: [attachment.toPublicJSON()] })],
@@ -293,7 +293,7 @@ describe('inboundMessageService', () => {
   });
 
   it('reports a technical failure when the AI fails after the media was read', async () => {
-    openaiService.generateChatResponse.mockRejectedValueOnce(
+    claudeService.generateChatResponse.mockRejectedValueOnce(
       Object.assign(new Error('401 Incorrect API key provided'), { code: 'invalid_api_key' })
     );
     const sendReply = jest.fn().mockResolvedValue(undefined);
@@ -341,11 +341,11 @@ describe('inboundMessageService', () => {
   });
 
   it('sends and persists Telegram suggestions when the response has sources', async () => {
-    openaiService.generateChatResponse.mockResolvedValueOnce({
+    claudeService.generateChatResponse.mockResolvedValueOnce({
       response: 'Le plan Pro coûte 29 euros.', model: 'gpt-test', tokensUsed: 12,
       sources: [{ title: 'Tarifs', snippet: '29 euros' }],
     });
-    openaiService.generateSuggestions.mockResolvedValueOnce(['Comment souscrire ?', 'Puis-je changer de formule ?']);
+    claudeService.generateSuggestions.mockResolvedValueOnce(['Comment souscrire ?', 'Puis-je changer de formule ?']);
     const sendReply = jest.fn().mockResolvedValue(undefined);
 
     await inboundMessageService.processInboundMessage({ tenant, message: message(), sendReply });
@@ -376,7 +376,7 @@ describe('inboundMessageService', () => {
     });
 
     expect(result).toEqual({ status: 'processed' });
-    expect(openaiService.generateChatResponse).toHaveBeenCalledWith(
+    expect(claudeService.generateChatResponse).toHaveBeenCalledWith(
       'tenant-1', 'Quels sont vos tarifs ?', expect.any(Array), {}, 'Tenant test',
       { agent: null, tenantFeatures: {} }
     );
@@ -396,7 +396,7 @@ describe('inboundMessageService', () => {
     });
 
     expect(result).toEqual({ status: 'ignored', reason: 'invalid_suggestion' });
-    expect(openaiService.generateChatResponse).not.toHaveBeenCalled();
+    expect(claudeService.generateChatResponse).not.toHaveBeenCalled();
   });
 
   it('uses an in-memory image for AI without persisting its binary data', async () => {
@@ -420,7 +420,7 @@ describe('inboundMessageService', () => {
       loadMedia: jest.fn(),
     });
 
-    expect(openaiService.generateChatResponse).toHaveBeenCalledWith(
+    expect(claudeService.generateChatResponse).toHaveBeenCalledWith(
       'tenant-1',
       'Analyse cette image',
       [],
@@ -450,7 +450,7 @@ describe('inboundMessageService', () => {
     })).resolves.toEqual({ status: 'failed', reason: 'MEDIA_TOO_LARGE' });
     expect(sendReply).toHaveBeenCalledWith('Le fichier est trop volumineux');
     expect(deduplicationService.release).toHaveBeenCalled();
-    expect(openaiService.generateChatResponse).not.toHaveBeenCalled();
+    expect(claudeService.generateChatResponse).not.toHaveBeenCalled();
     expect(quotaService.incrementMessageUsage).not.toHaveBeenCalled();
   });
 
@@ -467,7 +467,7 @@ describe('inboundMessageService', () => {
       sendReply,
     })).resolves.toEqual({ status: 'blocked', reason: 'quota_exceeded' });
     expect(sendReply).toHaveBeenCalledWith('Quota atteint');
-    expect(openaiService.generateChatResponse).not.toHaveBeenCalled();
+    expect(claudeService.generateChatResponse).not.toHaveBeenCalled();
     expect(quotaService.incrementMessageUsage).not.toHaveBeenCalled();
   });
 
@@ -478,7 +478,7 @@ describe('inboundMessageService', () => {
       images: [Buffer.from('image')],
       attachment: { type: 'image', title: 'Photo' },
     });
-    openaiService.generateChatResponse.mockRejectedValue({
+    claudeService.generateChatResponse.mockRejectedValue({
       isOperational: true,
       code: 'VISION_SERVICE_UNAVAILABLE',
       message: "L'analyse de l'image est temporairement indisponible. Veuillez réessayer.",
@@ -520,7 +520,7 @@ describe('inboundMessageService', () => {
       sendReply: jest.fn(),
     })).rejects.toThrow('Mapping unavailable');
     expect(Conversation.findOne).not.toHaveBeenCalled();
-    expect(openaiService.generateChatResponse).not.toHaveBeenCalled();
+    expect(claudeService.generateChatResponse).not.toHaveBeenCalled();
     expect(quotaService.incrementMessageUsage).not.toHaveBeenCalled();
   });
 });

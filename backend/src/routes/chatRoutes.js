@@ -100,7 +100,7 @@ router.post('/message',
   sendMessage
 );
 
-// Test de connectivité IA (OpenRouter)
+// Test de connectivité IA (Claude)
 router.get('/test-ai',
   testAI
 );
@@ -208,10 +208,10 @@ if (process.env.NODE_ENV === 'development') {
   // Route de test générale
   router.get('/test', (req, res) => {
     successResponse(res, {
-      message: 'Chat routes working with ChatGPT Nano!',
+      message: 'Chat routes working with Claude!',
       tenant: req.tenant?.name || 'No tenant',
-      aiAvailable: require('../services/openaiService').isAvailable(),
-      model: process.env.OPENAI_MODEL || 'openai/gpt-5.4-nano',
+      aiAvailable: require('../services/claudeService').isAvailable(),
+      model: require('../config/config').claude.model,
     }, 'Chat test successful');
   });
 
@@ -221,11 +221,11 @@ if (process.env.NODE_ENV === 'development') {
     async (req, res, next) => {
       try {
         const { message = 'Test de performance' } = req.body;
-        const openaiService = require('../services/openaiService');
+        const claudeService = require('../services/claudeService');
 
         const startTime = Date.now();
 
-        const response = await openaiService.generateChatResponse(
+        const response = await claudeService.generateChatResponse(
           req.tenant.id,
           message,
           [],

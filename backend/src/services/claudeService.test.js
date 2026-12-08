@@ -1,11 +1,12 @@
 const mockCreate = jest.fn();
 const sharp = require('sharp');
 
-jest.mock('openai', () => jest.fn().mockImplementation(() => ({
-  chat: { completions: { create: mockCreate } },
-})));
+jest.mock('./llm/anthropicChatClient', () => ({
+  createAnthropicChatClient: jest.fn(() => ({ chat: { completions: { create: mockCreate } } })),
+}));
 jest.mock('../config/config', () => ({
-  openai: { apiKey: 'test-openrouter-key', model: 'test-model' },
+  claude: { apiKey: 'test-claude-key', model: 'test-model', visionModel: 'claude-sonnet-5-5' },
+  embeddings: { embeddingModel: 'test-embedding' },
   app: { frontendUrl: 'http://localhost:3001' },
 }));
 jest.mock('../models', () => ({
@@ -19,11 +20,11 @@ jest.mock('./ragService', () => ({
 
 const { KnowledgeBase } = require('../models');
 const ragService = require('./ragService');
-const { OpenAIService } = require('./openaiService');
+const { ClaudeService } = require('./claudeService');
 
 const systemPromptOfLastCall = () => mockCreate.mock.calls[0][0].messages[0].content;
 
-describe('OpenAIService.generateChatResponse', () => {
+describe('ClaudeService.generateChatResponse', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     KnowledgeBase.findAll.mockResolvedValue([{ title: 'Support' }]);
@@ -34,7 +35,7 @@ describe('OpenAIService.generateChatResponse', () => {
   });
 
   test('un message purement social ne déclenche aucune recherche RAG', async () => {
-    const service = new OpenAIService();
+    const service = new ClaudeService();
 
     const result = await service.generateChatResponse('tenant-a', 'Bonjour !', [], {}, 'Voxo SA');
 
@@ -45,7 +46,7 @@ describe('OpenAIService.generateChatResponse', () => {
   });
 
   test('un message social récupère quand même des sujets pour rebondir', async () => {
-    const service = new OpenAIService();
+    const service = new ClaudeService();
 
     await service.generateChatResponse('tenant-a', 'merci !', [], {}, 'Voxo SA');
 
@@ -60,7 +61,7 @@ describe('OpenAIService.generateChatResponse', () => {
       similarity: 0.82,
       item: { id: 'k1', title: 'Tarifs', content: 'Le plan Pro coute 29 euros.' },
     }]);
-    const service = new OpenAIService();
+    const service = new ClaudeService();
 
     const result = await service.generateChatResponse(
       'tenant-a',
@@ -80,7 +81,7 @@ describe('OpenAIService.generateChatResponse', () => {
 
   test('un message mixte reste traité comme une question métier', async () => {
     ragService.search.mockResolvedValue([]);
-    const service = new OpenAIService();
+    const service = new ClaudeService();
 
     await service.generateChatResponse(
       'tenant-a',
@@ -95,7 +96,7 @@ describe('OpenAIService.generateChatResponse', () => {
   });
 
   test('le ton du tenant est propagé jusqu\'au prompt', async () => {
-    const service = new OpenAIService();
+    const service = new ClaudeService();
 
     await service.generateChatResponse(
       'tenant-a',
@@ -109,7 +110,7 @@ describe('OpenAIService.generateChatResponse', () => {
   });
 });
 
-describe('OpenAIService image responses', () => {
+describe('ClaudeService image responses', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     KnowledgeBase.findAll.mockResolvedValue([{ title: 'Support' }]);
@@ -132,7 +133,7 @@ describe('OpenAIService image responses', () => {
         choices: [{ message: { content: 'Cette image est hors du périmètre de Voxo.' } }],
         usage: { total_tokens: 12 },
       });
-    const service = new OpenAIService();
+    const service = new ClaudeService();
 
     const result = await service.generateChatResponse(
       'tenant-a',
@@ -146,7 +147,7 @@ describe('OpenAIService image responses', () => {
     expect(mockCreate).toHaveBeenCalledTimes(2);
     expect(result).toMatchObject({
       response: 'Cette image est hors du périmètre de Voxo.',
-      model: 'openai/gpt-4o-mini',
+      model: 'claude-sonnet-5-5',
       tokensUsed: 22,
       usedVision: true,
     });
@@ -158,7 +159,7 @@ describe('OpenAIService image responses', () => {
 
   test('propage une panne vision comme erreur réessayable', async () => {
     mockCreate.mockRejectedValueOnce(new Error('provider unavailable'));
-    const service = new OpenAIService();
+    const service = new ClaudeService();
 
     await expect(service.generateChatResponse(
       'tenant-a',
@@ -171,7 +172,7 @@ describe('OpenAIService image responses', () => {
   });
 });
 
-describe('OpenAIService.generateSuggestions', () => {
+describe('ClaudeService.generateSuggestions', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockCreate.mockResolvedValue({
@@ -180,7 +181,7 @@ describe('OpenAIService.generateSuggestions', () => {
   });
 
   test('uses the assistant response and the sources, then normalizes and deduplicates suggestions', async () => {
-    const service = new OpenAIService();
+    const service = new ClaudeService();
     const suggestions = await service.generateSuggestions({
       response: 'Le plan Pro coûte 29 euros.',
       sources: [{ title: 'Tarifs', snippet: 'Le plan Pro coûte 29 euros.' }],
@@ -195,7 +196,7 @@ describe('OpenAIService.generateSuggestions', () => {
   });
 
   test('does not call the model when no source was used', async () => {
-    const service = new OpenAIService();
+    const service = new ClaudeService();
     await expect(service.generateSuggestions({ response: 'Bonjour !', sources: [] })).resolves.toEqual([]);
     expect(mockCreate).not.toHaveBeenCalled();
   });

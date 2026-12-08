@@ -34,7 +34,7 @@ Ne prétends pas être incapable de traiter un message vocal et ne mentionne pas
 
 /**
  * Retourne le message de correction adapté au média, ou null si la réponse est acceptable.
- * Centralisé ici pour que `openaiService` n'accumule pas de conditions supplémentaires.
+ * Centralisé ici pour que `claudeService` n'accumule pas de conditions supplémentaires.
  */
 function correctionFor({ response, visionUsed = false, mediaType = null }) {
   if (visionUsed && hasFalseVisionRefusal(response)) return correctionMessage();

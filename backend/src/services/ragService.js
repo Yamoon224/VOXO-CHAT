@@ -7,7 +7,7 @@ const textUtils = require('../utils/textUtils');
 
 class RagService {
   constructor() {
-    this.embeddingModel = config.openai.embeddingModel || 'text-embedding-3-small';
+    this.embeddingModel = config.embeddings.embeddingModel || 'text-embedding-3-small';
     this.minSimilarity = config.rag?.minSimilarity ?? 0.35;
     this.defaultTopK = config.rag?.topK ?? 5;
     const provider = createEmbeddingProvider();

@@ -1,9 +1,9 @@
-jest.mock('./openaiService', () => ({ validateOwnerSuggestions: jest.fn() }));
+jest.mock('./claudeService', () => ({ validateOwnerSuggestions: jest.fn() }));
 jest.mock('../models', () => ({ KnowledgeBase: { findAll: jest.fn() } }));
 jest.mock('./ragService', () => ({ minSimilarity: 0.35, defaultTopK: 5 }));
 jest.mock('./tenantFeatureFlags', () => ({ computeTenantFeatures: jest.fn() }));
 
-const openaiService = require('./openaiService');
+const claudeService = require('./claudeService');
 const chatbotSettingsService = require('./chatbotSettingsService');
 const { computeTenantFeatures } = require('./tenantFeatureFlags');
 
@@ -18,7 +18,7 @@ const savedSettings = (tenant) => tenant.update.mock.calls[0][0].settings;
 describe('chatbotSettingsService.update', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    openaiService.validateOwnerSuggestions.mockResolvedValue({ isValid: true });
+    claudeService.validateOwnerSuggestions.mockResolvedValue({ isValid: true });
     computeTenantFeatures.mockResolvedValue({ customAiInstructions: true });
   });
 
@@ -73,7 +73,7 @@ describe('chatbotSettingsService.update', () => {
 
   describe('suggestions d\'accueil', () => {
     test('remonte un warning non bloquant quand la base ne les couvre pas', async () => {
-      openaiService.validateOwnerSuggestions.mockResolvedValue({
+      claudeService.validateOwnerSuggestions.mockResolvedValue({
         isValid: false,
         reason: 'Aucun tarif documenté',
       });
@@ -96,7 +96,7 @@ describe('chatbotSettingsService.update', () => {
 
       await chatbotSettingsService.update(tenant, { initialQuestions: ['Vos horaires ?'] });
 
-      expect(openaiService.validateOwnerSuggestions).not.toHaveBeenCalled();
+      expect(claudeService.validateOwnerSuggestions).not.toHaveBeenCalled();
     });
   });
 

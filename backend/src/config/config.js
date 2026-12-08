@@ -71,31 +71,27 @@ module.exports = {
     expiresIn: process.env.JWT_EXPIRES_IN || '24h',
     refreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN || '30d'
   },
-  // Configuration Claude Anthropic (PRINCIPALE)
+  // Claude (Anthropic) : seul fournisseur du chat, de la vision et de l'extraction de catalogues.
   claude: {
     apiKey: process.env.ANTHROPIC_API_KEY,
     model: process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5',
-    maxTokens: parseInt(process.env.ANTHROPIC_MAX_TOKENS) || 1000
+    maxTokens: parseInt(process.env.ANTHROPIC_MAX_TOKENS) || 1000,
+    visionModel: process.env.ANTHROPIC_VISION_MODEL || process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5',
+    catalogVisionModel: process.env.ANTHROPIC_CATALOG_VISION_MODEL || 'claude-haiku-5-5',
+    catalogVisionFallbackModel: process.env.ANTHROPIC_CATALOG_VISION_FALLBACK_MODEL || 'claude-sonnet-5-5'
   },
 
-  // Configuration OpenAI (REMISE POUR COMPATIBILITÉ)
-  openai: {
+  // Claude n'offre ni embeddings ni transcription audio : ces deux fonctions passent par un fournisseur
+  // externe (clé directe OPENAI_DIRECT_KEY, ou OpenRouter avec OPENAI_API_KEY).
+  embeddings: {
     apiKey: process.env.OPENAI_API_KEY,
     directApiKey: process.env.OPENAI_DIRECT_KEY || null,
     organization: process.env.OPENAI_ORGANIZATION,
-    // Avec ANTHROPIC_API_KEY, tout le chat passe par Claude (API native).
-    // Sans, on retombe sur OpenRouter avec OPENAI_API_KEY (ancien comportement).
-    model: process.env.ANTHROPIC_API_KEY
-      ? (process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5')
-      : (process.env.OPENAI_MODEL || 'gpt-3.5-turbo'),
-    visionModel: process.env.ANTHROPIC_API_KEY
-      ? (process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5')
-      : (process.env.OPENAI_VISION_MODEL || 'openai/gpt-4o-mini'),
-    catalogVisionModel: process.env.OPENAI_CATALOG_VISION_MODEL
-      || (process.env.ANTHROPIC_API_KEY ? 'claude-haiku-5-5' : 'openai/gpt-4o-mini'),
-    catalogVisionFallbackModel: process.env.OPENAI_CATALOG_VISION_FALLBACK_MODEL
-      || (process.env.ANTHROPIC_API_KEY ? 'claude-sonnet-5-5' : 'openai/gpt-4o'),
-    embeddingModel: process.env.OPENAI_EMBEDDING_MODEL || 'text-embedding-3-small',
+    embeddingModel: process.env.OPENAI_EMBEDDING_MODEL || 'text-embedding-3-small'
+  },
+  transcription: {
+    apiKey: process.env.OPENAI_API_KEY,
+    directApiKey: process.env.OPENAI_DIRECT_KEY || null,
     transcriptionProvider: process.env.TRANSCRIPTION_PROVIDER || 'openai',
     transcriptionModel: process.env.OPENAI_TRANSCRIPTION_MODEL || 'gpt-4o-transcribe',
     openRouterTranscriptionModel: process.env.OPENROUTER_TRANSCRIPTION_MODEL || 'openai/whisper-1'

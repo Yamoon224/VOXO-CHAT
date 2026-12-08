@@ -27,7 +27,7 @@ function describeCatalog(entries) {
   return text.length > CATALOG_CHARS ? `${text.slice(0, CATALOG_CHARS)}…` : text;
 }
 
-/** Définitions de tools OpenAI pour cette identité ; null si rien n'est accessible. */
+/** Définitions d'outils (format function calling) pour cette identité ; null si rien n'est accessible. */
 // `connectorIds` : sources de l'agent courant ; undefined = toutes (sans agent).
 async function scopedConnectors(tenantId, connectorIds, restrictions) {
   const connectors = await dataConnectorService.listActiveByTenant(tenantId);

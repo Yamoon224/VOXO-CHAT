@@ -7,7 +7,7 @@ jest.mock('../models', () => ({
 }));
 
 jest.mock('../services/agentService', () => ({ resolve: jest.fn(async () => null) }));
-jest.mock('../services/openaiService', () => ({
+jest.mock('../services/claudeService', () => ({
   generateChatResponse: jest.fn(async () => ({
     response: 'Réponse test',
     model: 'test-model',
@@ -29,7 +29,7 @@ jest.mock('../services/tenantFeatureFlags', () => ({
 }));
 
 const { Conversation, sequelize } = require('../models');
-const openaiService = require('../services/openaiService');
+const claudeService = require('../services/claudeService');
 const quotaService = require('../services/quotaService');
 const attachmentContextService = require('../services/attachmentContextService');
 const widgetAttachmentService = require('../services/widgetAttachmentService');
@@ -90,7 +90,7 @@ describe('chatController widget contracts', () => {
     expect(res.payload.data.assistantMessageId).toEqual(expect.any(String));
     expect(conversation.messages).toHaveLength(2);
     expect(conversation.messages[1].metadata.inReplyTo).toBe(req.body.clientMessageId);
-    expect(openaiService.generateSuggestions).not.toHaveBeenCalled();
+    expect(claudeService.generateSuggestions).not.toHaveBeenCalled();
   });
 
   test('réserve puis rattache une pièce dans la transaction du message', async () => {
@@ -131,7 +131,7 @@ describe('chatController widget contracts', () => {
     const conversation = conversationDouble();
     Conversation.findOne.mockResolvedValue(null);
     Conversation.create.mockResolvedValue(conversation);
-    openaiService.generateChatResponse.mockResolvedValueOnce({
+    claudeService.generateChatResponse.mockResolvedValueOnce({
       response: 'Le plan Pro coûte 29 euros.', model: 'test-model', tokensUsed: 12,
       sources: [{ title: 'Tarifs', snippet: '29 euros' }],
     });
@@ -144,7 +144,7 @@ describe('chatController widget contracts', () => {
 
     await sendMessage(req, responseDouble(), jest.fn());
 
-    expect(openaiService.generateSuggestions).toHaveBeenCalledWith({
+    expect(claudeService.generateSuggestions).toHaveBeenCalledWith({
       response: 'Le plan Pro coûte 29 euros.',
       sources: [{ title: 'Tarifs', snippet: '29 euros' }],
     });
@@ -159,7 +159,7 @@ describe('chatController widget contracts', () => {
       body: { message: 'Bonjour', sessionId: 'session-1' }, tenant: disabledTenant, get: () => null, ip: '127.0.0.1',
     }, responseDouble(), jest.fn());
 
-    expect(openaiService.generateSuggestions).not.toHaveBeenCalled();
+    expect(claudeService.generateSuggestions).not.toHaveBeenCalled();
   });
 
   test('replays an existing assistant response without calling the model or quota', async () => {
@@ -183,7 +183,7 @@ describe('chatController widget contracts', () => {
 
     expect(res.payload.data.idempotentReplay).toBe(true);
     expect(res.payload.data.response).toBe('Déjà répondu');
-    expect(openaiService.generateChatResponse).not.toHaveBeenCalled();
+    expect(claudeService.generateChatResponse).not.toHaveBeenCalled();
     expect(quotaService.assertCanSendMessage).not.toHaveBeenCalled();
   });
 
@@ -202,7 +202,7 @@ describe('chatController widget contracts', () => {
     jest.spyOn(attachmentContextService, 'reserveForMessage').mockResolvedValueOnce([attached]);
     jest.spyOn(widgetAttachmentService, 'loadImageBuffers')
       .mockResolvedValueOnce([Buffer.from('image')]);
-    openaiService.generateChatResponse.mockRejectedValueOnce(Object.assign(
+    claudeService.generateChatResponse.mockRejectedValueOnce(Object.assign(
       new Error('Vision indisponible'),
       { code: 'VISION_SERVICE_UNAVAILABLE', isOperational: true }
     ));

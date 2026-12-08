@@ -20,7 +20,7 @@ module.exports = {
       description: { type: Sequelize.TEXT, allowNull: false },
       method: { type: Sequelize.STRING(10), allowNull: false },
       endpoint_url: { type: Sequelize.STRING(2048), allowNull: false },
-      // JSON Schema des paramètres, réutilisé tel quel comme `function.parameters` OpenAI.
+      // JSON Schema des paramètres, réutilisé tel quel comme `function.parameters` (format function calling).
       parameters_schema: { type: Sequelize.JSONB, allowNull: false, defaultValue: {} },
       // Headers statiques avec placeholder `{{secret}}` pour le secret déchiffré à l'exécution.
       headers_template: { type: Sequelize.JSONB, allowNull: false, defaultValue: {} },

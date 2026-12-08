@@ -1,5 +1,5 @@
 const config = require('../config/config');
-const openaiService = require('./openaiService');
+const claudeService = require('./claudeService');
 const imageService = require('./catalogVisionImageService');
 const normalizer = require('./catalogFieldNormalizer');
 const partialCandidates = require('./catalogPartialCandidateService');
@@ -124,20 +124,20 @@ function needsFallback(products) {
 }
 
 async function extract(buffer, ocrText, options = {}) {
-  const client = options.client === undefined ? openaiService.client : options.client;
+  const client = options.client === undefined ? claudeService.client : options.client;
   if (!client) {
     return { products: ocrFallback(ocrText), model: 'ocr', usedFallback: false };
   }
-  const primaryModel = config.openai.catalogVisionModel;
+  const primaryModel = config.claude.catalogVisionModel;
   let products = normalize(await callModel(client, primaryModel, buffer, ocrText, options.label || 'Image produit'), ocrText);
   let model = primaryModel;
   let usedFallback = false;
-  if (needsFallback(products) && config.openai.catalogVisionFallbackModel) {
+  if (needsFallback(products) && config.claude.catalogVisionFallbackModel) {
     products = normalize(await callModel(
-      client, config.openai.catalogVisionFallbackModel, buffer, ocrText,
+      client, config.claude.catalogVisionFallbackModel, buffer, ocrText,
       `${options.label || 'Image produit'}; vérifie particulièrement les champs faibles`
     ), ocrText);
-    model = config.openai.catalogVisionFallbackModel;
+    model = config.claude.catalogVisionFallbackModel;
     usedFallback = true;
   }
   if (!products.length) products = ocrFallback(ocrText);

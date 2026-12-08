@@ -2,7 +2,7 @@ jest.mock('fs', () => ({
   createReadStream: jest.fn(() => ({ stream: true })),
 }));
 jest.mock('../config/config', () => ({
-  openai: {
+  transcription: {
     directApiKey: null,
     transcriptionModel: 'gpt-4o-transcribe',
   },

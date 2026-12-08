@@ -8,6 +8,7 @@ const VISION_PATTERNS = [
   /gpt-4-turbo/i,
   /claude-3/i,
   /claude-[45]/i,
+  /claude-(fable|opus|sonnet|haiku)/i,
   /gemini/i,
   /llama-3\.2-(11|90)b-vision/i,
   /pixtral/i,

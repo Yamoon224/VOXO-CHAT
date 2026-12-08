@@ -1,7 +1,7 @@
-// backend/src/controllers/chatController.js - Version ChatGPT 5.4 Nano (OpenRouter)
+// backend/src/controllers/chatController.js - Réponses générées par Claude
 const { Conversation, ConversationLabel, CommercialRequest, User, ConversationReadReceipt, ConversationPageVisit } = require('../models');
 const { literal, Op } = require('sequelize');
-const openaiService = require('../services/openaiService'); // Utiliser OpenAI/OpenRouter
+const claudeService = require('../services/claudeService'); // Claude (Anthropic)
 const quotaService = require('../services/quotaService');
 const attachmentContextService = require('../services/attachmentContextService');
 const widgetAttachmentService = require('../services/widgetAttachmentService');
@@ -128,8 +128,8 @@ class ChatController {
         ? await widgetAttachmentService.loadImageBuffers(tenant.id, attachments)
         : [];
 
-      // Générer la réponse IA avec OpenAI/OpenRouter
-      const aiResponse = await openaiService.generateChatResponse(
+      // Générer la réponse IA avec Claude
+      const aiResponse = await claudeService.generateChatResponse(
         tenant.id,
         messageText,
         conversationHistory,
@@ -147,7 +147,7 @@ class ChatController {
       let suggestions = [];
       if (automaticSuggestionsEnabled && aiResponse.sources?.length > 0) {
         try {
-          suggestions = await openaiService.generateSuggestions({
+          suggestions = await claudeService.generateSuggestions({
             response: aiResponse.response,
             sources: aiResponse.sources,
           });
@@ -457,10 +457,10 @@ class ChatController {
       if (rating != null) await conversation.update({ satisfactionRating: rating });
 
       if (feedback) {
-        // Analyser le sentiment du feedback avec OpenAI
+        // Analyser le sentiment du feedback avec Claude
         let sentimentAnalysis = null;
         try {
-          sentimentAnalysis = await openaiService.analyzeSentiment(feedback);
+          sentimentAnalysis = await claudeService.analyzeSentiment(feedback);
         } catch (error) {
           console.warn('Erreur analyse sentiment:', error.message);
         }
@@ -542,14 +542,14 @@ class ChatController {
     }
   }
 
-  // Test de la connectivité IA (OpenRouter)
+  // Test de la connectivité IA (Claude)
   async testAI(req, res, next) {
     try {
-      if (!openaiService.isAvailable()) {
+      if (!claudeService.isAvailable()) {
         return next(new AppError('AI service is not configured', 503, { code: 'AI_SERVICE_UNAVAILABLE' }));
       }
 
-      const testResult = await openaiService.testConnection();
+      const testResult = await claudeService.testConnection();
 
       successResponse(res, {
         ...testResult,
@@ -571,11 +571,11 @@ class ChatController {
     try {
       const { message, context } = req.body;
 
-      if (!openaiService.isAvailable()) {
+      if (!claudeService.isAvailable()) {
         return next(new AppError('AI service not available', 503, { code: 'AI_SERVICE_UNAVAILABLE' }));
       }
 
-      const suggestions = await openaiService.generateSuggestions({
+      const suggestions = await claudeService.generateSuggestions({
         response: message,
         sources: context ? [{ title: 'Contexte', snippet: context }] : [],
       });

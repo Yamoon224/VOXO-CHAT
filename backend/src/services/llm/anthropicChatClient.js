@@ -1,4 +1,4 @@
-// Adaptateur : expose `client.chat.completions.create(...)` au format OpenAI
+// Adaptateur : expose `client.chat.completions.create(...)` au format chat.completions
 // au-dessus de l'API Messages native d'Anthropic. Le reste du backend (boucle
 // d'outils, vision, prompts) continue de parler le format chat-completions.
 const Anthropic = require('@anthropic-ai/sdk');
@@ -34,7 +34,7 @@ function parseArguments(raw) {
   try { return raw ? JSON.parse(raw) : {}; } catch { return {}; }
 }
 
-/** Convertit les messages OpenAI en { system, messages } Anthropic. */
+/** Convertit les messages chat.completions en { system, messages } Anthropic. */
 function toAnthropicMessages(messages) {
   const system = [];
   const out = [];

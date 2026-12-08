@@ -19,7 +19,7 @@ jest.mock('../controllers/chatController', () => ({
   endConversation: jest.fn(),
   submitMessageFeedback: jest.fn(),
 }));
-jest.mock('../services/openaiService', () => ({
+jest.mock('../services/claudeService', () => ({
   isAvailable: () => true,
   testConnection: jest.fn(),
   generateInitialSuggestions: jest.fn(),
