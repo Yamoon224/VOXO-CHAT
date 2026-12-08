@@ -113,12 +113,12 @@ jobs:
           if grep -q '^IMAGE_TAG=' .env; then sed -i "s/^IMAGE_TAG=.*/IMAGE_TAG=$IMAGE_TAG/" .env; else echo "IMAGE_TAG=$IMAGE_TAG" >> .env; fi
           docker compose --env-file .env pull
           # Migrations de la base (additives) avant de basculer le trafic.
-          docker compose --env-file .env run --rm -T --no-deps backend npx sequelize-cli db:migrate
+          docker compose --env-file .env run --rm -T --no-deps backend npx sequelize-cli db:migrate </dev/null
           # Reprise unique : coupe les anciens services Dokploy (réversible : docker service scale <nom>=1)
           # et retire leurs routes Traefik, qui visent le même domaine. Sans effet une fois fait.
           legacy_dir=/opt/backups/legacy-traefik
           for svc in voxochat-backend-9xic0s voxochat-frontend-ucznea; do
-            if docker service inspect "$svc" >/dev/null 2>&1; then docker service scale "$svc=0"; fi
+            if docker service inspect "$svc" >/dev/null 2>&1; then docker service scale "$svc=0" </dev/null; fi
             if [ -f "/etc/dokploy/traefik/dynamic/$svc.yml" ]; then
               mkdir -p "$legacy_dir" && mv "/etc/dokploy/traefik/dynamic/$svc.yml" "$legacy_dir/"
             fi
@@ -126,6 +126,8 @@ jobs:
           docker compose --env-file .env up -d --remove-orphans
           docker logout ghcr.io
           docker compose ps
+          # Échec si un conteneur du stack n'est pas sain (le /health de l'ancienne version ne doit pas masquer un échec).
+          test "$(docker compose ps --status running --format '{{.Name}}' | wc -l)" -ge 3
           REMOTE
       - name: Vérification
         run: |
