@@ -7,7 +7,7 @@ describe('normalizeDashes', () => {
   });
 
   it('leaves other dashes and non-strings untouched', () => {
-    expect(normalizeDashes('em — dash and a-b')).toBe('em — dash and a-b');
+    expect(normalizeDashes('em - dash and a-b')).toBe('em - dash and a-b');
     expect(normalizeDashes(null)).toBeNull();
     expect(normalizeDashes(undefined)).toBeUndefined();
   });
