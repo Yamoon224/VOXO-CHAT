@@ -103,8 +103,10 @@ function toChatCompletion(response, wantsJson) {
   };
 }
 
-function createAnthropicChatClient({ apiKey, sdk } = {}) {
-  const anthropic = sdk || new Anthropic({ apiKey });
+function createAnthropicChatClient({ apiKey, baseURL, sdk } = {}) {
+  const anthropic = sdk || (baseURL
+    ? new Anthropic({ baseURL, authToken: apiKey, apiKey: null })
+    : new Anthropic({ apiKey }));
 
   async function create(params) {
     const { system, messages } = toAnthropicMessages(params.messages || []);

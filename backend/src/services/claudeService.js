@@ -30,7 +30,7 @@ class ClaudeService {
     }
 
     // Chat via l'API native Anthropic, derrière l'interface chat.completions.
-    this.client = createAnthropicChatClient({ apiKey: config.claude.apiKey });
+    this.client = createAnthropicChatClient({ apiKey: config.claude.apiKey, baseURL: config.claude.baseURL });
     this.provider = 'anthropic';
 
     console.log(`🎨 Voxo Chat - Fournisseur LLM : ${this.provider} · modèle ${this.defaultModel}`);
