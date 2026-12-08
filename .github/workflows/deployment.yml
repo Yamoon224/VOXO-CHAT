@@ -1,8 +1,7 @@
 name: Deployment
 
 # Construit les images, les publie sur GHCR puis déploie par SSH.
-# Le déploiement automatique à chaque push sur main n'est actif que si la variable de dépôt
-# DEPLOY_ENABLED vaut "true" (Settings > Secrets and variables > Actions > Variables).
+# Chaque push sur main (fichiers du projet) enchaîne tests, build des images, puis déploiement sur app.voxo.chat.
 # Lancement manuel possible à tout moment depuis l'onglet Actions.
 on:
   push:
@@ -28,7 +27,6 @@ env:
 
 jobs:
   test:
-    if: github.event_name == 'workflow_dispatch' || vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
