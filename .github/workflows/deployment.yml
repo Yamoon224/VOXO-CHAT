@@ -113,7 +113,7 @@ jobs:
           if grep -q '^IMAGE_TAG=' .env; then sed -i "s/^IMAGE_TAG=.*/IMAGE_TAG=$IMAGE_TAG/" .env; else echo "IMAGE_TAG=$IMAGE_TAG" >> .env; fi
           docker compose --env-file .env pull
           # Migrations de la base (additives) avant de basculer le trafic.
-          docker compose --env-file .env run --rm --no-deps backend npx sequelize-cli db:migrate
+          docker compose --env-file .env run --rm -T --no-deps backend npx sequelize-cli db:migrate
           # Reprise unique : coupe les anciens services Dokploy (réversible : docker service scale <nom>=1)
           # et retire leurs routes Traefik, qui visent le même domaine. Sans effet une fois fait.
           legacy_dir=/opt/backups/legacy-traefik
