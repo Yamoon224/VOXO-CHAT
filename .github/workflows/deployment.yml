@@ -4,6 +4,7 @@ name: Deployment
 # Le déploiement automatique à chaque push sur main n'est actif que si la variable de dépôt
 # DEPLOY_MANAGEMENT_ENABLED vaut "true" (Settings > Secrets and variables > Actions > Variables).
 # Lancement manuel possible à tout moment depuis l'onglet Actions.
+# (Test de déploiement automatique.)
 on:
   push:
     branches: [main]
