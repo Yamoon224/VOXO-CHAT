@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { Badge } from '@/components/ui/badge'
 import { CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { SurfaceCard } from '@/components/shared/SurfaceCard'
@@ -14,6 +15,7 @@ const LIMITS = [
 ]
 
 export function PlanCard({ plan, loading, canWrite, onUpdate }) {
+  const tp = useTranslations('Plans')
   return (
     <SurfaceCard>
       <CardHeader className="flex-row items-start justify-between space-y-0">
@@ -36,7 +38,7 @@ export function PlanCard({ plan, loading, canWrite, onUpdate }) {
           {LIMITS.map(({ key, label, unit }) => (
             <div key={key} className="flex items-baseline justify-between py-1.5">
               <span className="text-sm text-muted-foreground">{label}</span>
-              <span className="text-sm font-medium">{formatLimit(plan[key], unit)}</span>
+              <span className="text-sm font-medium">{formatLimit(plan[key], unit, tp)}</span>
             </div>
           ))}
         </div>

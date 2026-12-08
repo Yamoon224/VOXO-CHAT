@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Loader2, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
-  Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
+  Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogForm, DialogHeader, DialogTitle, DialogTrigger,
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -46,7 +46,7 @@ export function RoleFormDialog({ role = null, loading = false, onSubmit }) {
         )}
       </DialogTrigger>
       <DialogContent>
-        <form onSubmit={handleSubmit}>
+        <DialogForm onSubmit={handleSubmit}>
           <DialogHeader>
             <DialogTitle>{isEdit ? 'Modifier le rôle' : 'Créer un rôle'}</DialogTitle>
             <DialogDescription>
@@ -54,7 +54,7 @@ export function RoleFormDialog({ role = null, loading = false, onSubmit }) {
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-5 py-4">
+          <DialogBody className="space-y-5">
             <div className="space-y-2">
               <Label htmlFor="role-name">Nom du rôle</Label>
               <Input
@@ -72,7 +72,7 @@ export function RoleFormDialog({ role = null, loading = false, onSubmit }) {
               onChange={setPermissions}
               disabled={loading}
             />
-          </div>
+          </DialogBody>
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setOpen(false)}>Annuler</Button>
@@ -81,7 +81,7 @@ export function RoleFormDialog({ role = null, loading = false, onSubmit }) {
               {isEdit ? 'Enregistrer' : 'Créer le rôle'}
             </Button>
           </DialogFooter>
-        </form>
+        </DialogForm>
       </DialogContent>
     </Dialog>
   )

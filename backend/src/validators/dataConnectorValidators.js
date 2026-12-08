@@ -19,7 +19,7 @@ const base = {
   name: Joi.string().pattern(/^[a-z][a-z0-9_]{0,63}$/),
   description: Joi.string().max(300).allow(''),
   config: Joi.object().unknown(true),
-  credentials: Joi.object().pattern(Joi.string(), Joi.string().max(4096)),
+  credentials: Joi.object().pattern(Joi.string(), Joi.string().max(4096).allow('')),
   accessPolicy,
   isActive: Joi.boolean(),
 };
@@ -32,6 +32,8 @@ const createDataConnectorSchema = Joi.object({
   credentials: base.credentials.required(),
 });
 
+const testDataConnectorSchema = Joi.object({ type: createDataConnectorSchema.extract('type'), config: base.config.required(), credentials: base.credentials.required(), name: base.name, description: base.description });
+
 const updateDataConnectorSchema = Joi.object(base).min(1);
 
-module.exports = { createDataConnectorSchema, updateDataConnectorSchema };
+module.exports = { createDataConnectorSchema, testDataConnectorSchema, updateDataConnectorSchema };

@@ -21,7 +21,7 @@ export default function LoginPage() {
         <LoginFormFields register={register} errors={errors} showPassword={showPassword} setShowPassword={setShowPassword} />
       </div>
       <div className="space-y-5 border-t border-slate-200 pt-6">
-        <Button type="submit" className="h-12 w-full rounded-xl bg-[#2563EB] text-base font-semibold hover:bg-[#1d4fd8]" disabled={isSubmitting || isLoading}>
+        <Button type="submit" className="h-12 w-full rounded-md bg-[#2563EB] text-base font-semibold hover:bg-[#1d4fd8]" disabled={isSubmitting || isLoading}>
           {isSubmitting || isLoading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />{t('submitting')}</> : <><LogIn className="mr-2 h-4 w-4" aria-hidden="true" />{t('submit')}</>}
         </Button>
         <LoginFooter />

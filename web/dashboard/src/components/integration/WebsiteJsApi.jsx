@@ -50,7 +50,7 @@ export function WebsiteJsApi() {
           </ul>
 
           {/* Distinction que les intégrateurs manquent régulièrement. */}
-          <p className="rounded-lg bg-gray-50 p-4 text-sm text-muted-foreground">
+          <p className="rounded-md bg-gray-50 p-4 text-sm text-muted-foreground">
             {t('closingNeverEndsConversation')}
             <code className="mx-1">endConversation()</code> {t('closingNeverEndsConversationTail')}
           </p>

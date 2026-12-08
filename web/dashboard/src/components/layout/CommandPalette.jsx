@@ -52,7 +52,7 @@ export function CommandPalette({ open, onOpenChange }) {
   }
 
   return <Dialog open={open} onOpenChange={onOpenChange}>
-    <DialogContent className="top-[20%] max-w-lg translate-y-0 gap-0 overflow-hidden p-0 [&>button]:hidden">
+    <DialogContent className="top-[20%] max-w-lg translate-y-0 [&>button]:hidden">
       <DialogTitle className="sr-only">{tp('title')}</DialogTitle>
       <DialogDescription className="sr-only">{tp('hint')}</DialogDescription>
       <div className="flex items-center gap-3 border-b px-4">
@@ -75,7 +75,7 @@ export function CommandPalette({ open, onOpenChange }) {
             type="button"
             onClick={() => go(item)}
             onMouseMove={() => setActive(index)}
-            className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${index === active ? 'bg-accent text-accent-foreground' : 'text-foreground/80'}`}
+            className={`flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors ${index === active ? 'bg-accent text-accent-foreground' : 'text-foreground/80'}`}
           >
             {item.Icon && <item.Icon className="h-4 w-4 shrink-0 text-muted-foreground" />}
             <span className="flex-1 truncate">{item.label}</span>

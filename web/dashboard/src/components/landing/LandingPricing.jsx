@@ -13,7 +13,7 @@ const CURRENCIES = ['EUR', 'USD', 'XOF'];
 const names = { EUR: 'EUR', USD: 'USD', XOF: 'FCFA' };
 
 export function LandingPricing() {
-  const [currency, setCurrency] = useState('EUR');
+  const [currency, setCurrency] = useState('XOF');
   const { plans: remotePlans } = usePublicPlans();
   const { PRICING_ENTERPRISE, PRICING_HEADER, PRICING_PLANS, PRICING_COPY, locale } = useLandingContent();
   const plans = buildLandingPlans({

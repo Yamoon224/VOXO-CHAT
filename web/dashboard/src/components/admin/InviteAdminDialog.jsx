@@ -4,13 +4,11 @@ import { useState } from 'react'
 import { Loader2, UserPlus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
-  Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
+  Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogForm, DialogHeader, DialogTitle, DialogTrigger,
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import {
-  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
-} from '@/components/ui/select'
+import { SearchSelect } from '@/components/ui/select'
 
 /**
  * Le sélecteur de rôle est peuplé depuis la base : les rôles étant créés par
@@ -47,7 +45,7 @@ export function InviteAdminDialog({ roles, loading, canAssignSystemRole, onInvit
         <Button size="sm"><UserPlus className="mr-2 h-4 w-4" />Inviter un administrateur</Button>
       </DialogTrigger>
       <DialogContent>
-        <form onSubmit={handleSubmit}>
+        <DialogForm onSubmit={handleSubmit}>
           <DialogHeader>
             <DialogTitle>Inviter un administrateur</DialogTitle>
             <DialogDescription>
@@ -55,7 +53,7 @@ export function InviteAdminDialog({ roles, loading, canAssignSystemRole, onInvit
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-4 py-4">
+          <DialogBody className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="invite-admin-email">Email</Label>
               <Input
@@ -69,18 +67,16 @@ export function InviteAdminDialog({ roles, loading, canAssignSystemRole, onInvit
 
             <div className="space-y-2">
               <Label htmlFor="invite-admin-role">Rôle</Label>
-              <Select value={roleId} onValueChange={setRoleId} disabled={loading}>
-                <SelectTrigger id="invite-admin-role">
-                  <SelectValue placeholder="Choisir un rôle" />
-                </SelectTrigger>
-                <SelectContent>
-                  {assignableRoles.map((role) => (
-                    <SelectItem key={role.id} value={role.id}>{role.name}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <SearchSelect
+                id="invite-admin-role"
+                value={roleId}
+                onChange={setRoleId}
+                disabled={loading}
+                placeholder="Choisir un rôle"
+                options={assignableRoles.map((role) => ({ value: role.id, label: role.name }))}
+              />
             </div>
-          </div>
+          </DialogBody>
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setOpen(false)}>Annuler</Button>
@@ -89,7 +85,7 @@ export function InviteAdminDialog({ roles, loading, canAssignSystemRole, onInvit
               Envoyer l’invitation
             </Button>
           </DialogFooter>
-        </form>
+        </DialogForm>
       </DialogContent>
     </Dialog>
   )

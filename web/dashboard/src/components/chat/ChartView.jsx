@@ -87,7 +87,7 @@ function Cartesian({ chart }) {
 }
 
 export function ChartView({ chart }) {
-  return <figure className="mt-2 rounded-lg border bg-background p-3 text-foreground">
+  return <figure className="mt-2 rounded-md border bg-background p-3 text-foreground">
     {chart.title && <figcaption className="mb-1 text-sm font-medium">{chart.title}{chart.unit ? ` (${chart.unit})` : ''}</figcaption>}
     {chart.type === 'pie' ? <Pie chart={chart} /> : <Cartesian chart={chart} />}
     {chart.type !== 'pie' && chart.series.length > 1 && <div className="mt-1 flex flex-wrap gap-3 text-xs">

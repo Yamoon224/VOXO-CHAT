@@ -26,7 +26,7 @@ export function DocCodeBlock({ code, label, language }) {
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-950 shadow-sm">
+    <div className="overflow-hidden rounded-md border border-slate-200 bg-slate-950 shadow-sm">
       <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-slate-900 px-4 py-2.5">
         <span className="truncate text-sm font-medium text-gray-300">{label}</span>
         <div className="flex flex-shrink-0 items-center gap-2">

@@ -42,7 +42,7 @@ async function handleMessengerWebhook(req, res) {
       await handleEvent(tenant, settings, item);
     } catch (error) {
       logChannelEvent('error', 'webhook.processing_failed', { channel: 'messenger', provider: 'meta', tenantId: tenant.id, status: 'error', error });
-      await channelSettingsService.updateChannelSettings(tenant, 'messenger', { lastError: error.message, updatedAt: new Date().toISOString() });
+      await channelSettingsService.updateChannelSettings(tenant, 'messenger', { lastError: messengerService.describeError(error), updatedAt: new Date().toISOString() });
     }
   }
   return undefined;

@@ -17,5 +17,5 @@ import { cn } from '@/lib/utils'
  * de rangement.
  */
 export function SurfaceCard({ className, ...props }) {
-  return <Card className={cn('rounded-2xl border-border/80 shadow-[0_1px_2px_rgba(16,24,40,0.04)]', className)} {...props} />
+  return <Card className={cn('rounded-md border-border/80 shadow-sm', className)} {...props} />
 }

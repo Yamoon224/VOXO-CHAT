@@ -97,3 +97,15 @@ describe('messengerService.downloadMedia', () => {
     }
   });
 });
+
+describe('messengerService.describeError', () => {
+  test('explains a rejected Page token instead of a bare 401', () => {
+    expect(messengerService.describeError({ response: { status: 401, data: {} } })).toMatch(/jeton d’accès de la Page/);
+    expect(messengerService.describeError({ response: { status: 400, data: { error: { code: 190, message: 'x' } } } })).toMatch(/jeton d’accès de la Page/);
+  });
+
+  test('keeps Meta messages for other errors and falls back to the plain message', () => {
+    expect(messengerService.describeError({ response: { status: 400, data: { error: { message: 'Permission manquante' } } } })).toBe('Permission manquante');
+    expect(messengerService.describeError(new Error('boom'))).toBe('boom');
+  });
+});

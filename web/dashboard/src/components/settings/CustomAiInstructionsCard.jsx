@@ -20,7 +20,7 @@ export function CustomAiInstructionsCard({ settings, updateSetting, enabled, rea
       </CardHeader>
       <CardContent className="space-y-3">
         {!enabled && (
-          <div className="flex gap-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+          <div className="flex gap-3 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
             <LockKeyhole className="mt-0.5 h-4 w-4 shrink-0" />
             <p>Cette fonctionnalite est disponible avec votre forfait Pro ou Entreprise. Les instructions deja enregistrees restent conservees, mais ne sont pas utilisees tant que le forfait ne l&apos;inclut pas.</p>
           </div>

@@ -35,7 +35,7 @@ export function ExampleSection() {
 
       <div>
         <h3 className="font-semibold text-gray-900">Échange type avec un visiteur</h3>
-        <div className="space-y-2 rounded-lg border bg-gray-50 p-4 text-sm">
+        <div className="space-y-2 rounded-md border bg-gray-50 p-4 text-sm">
           <p><strong>Visiteur :</strong> Bonjour, où en est ma commande CMD-48213 ?</p>
           <p className="text-muted-foreground">
             (le chatbot appelle <code>check_order_status</code> avec <code>order_id: &quot;CMD-48213&quot;</code>)

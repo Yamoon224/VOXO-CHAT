@@ -18,7 +18,16 @@ describe('billingController', () => {
     await billingController.getPlans({}, res, jest.fn());
 
     expect(res.status).toHaveBeenCalledWith(200);
-    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ plans, currency: 'EUR' }) }));
+    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ plans, currency: 'XOF' }) }));
+  });
+
+  test('uses the currency chosen by the tenant instead of the XOF default', async () => {
+    const res = response();
+    planService.listPlans.mockResolvedValue([]);
+
+    await billingController.getPlans({ tenant: { settings: { billing: { currency: 'EUR' } } } }, res, jest.fn());
+
+    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ currency: 'EUR' }) }));
   });
 
   test('persists the tenant display currency', async () => {

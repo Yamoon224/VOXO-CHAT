@@ -26,6 +26,7 @@ export function CompanyTab({
   handleSaveCompany,
   tenant,
   readOnly = false,
+  children = null,
 }) {
   const locale = useLocale()
   const t = useTranslations('SettingsCompany')
@@ -34,8 +35,8 @@ export function CompanyTab({
   const [uploadingLogo, setUploadingLogo] = useState(false)
 
   return (
-    <div className="space-y-6">
-      <SurfaceCard>
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      <SurfaceCard className="lg:col-span-7">
         <CardHeader>
           <CardTitle>{t('title')}</CardTitle>
           <CardDescription>{t('description')}</CardDescription>
@@ -44,7 +45,7 @@ export function CompanyTab({
           <div>
             <Label htmlFor="company-logo">{t('logo')}</Label>
             <div className="mt-2 flex items-center gap-3">
-              <div className="grid h-14 w-14 place-items-center overflow-hidden rounded-xl bg-slate-900 font-bold text-white">{logoUrl ? <img src={logoUrl} alt={t('logoAlt')} className="h-full w-full object-cover" /> : tenant?.name?.slice(0, 2).toUpperCase()}</div>
+              <div className="grid h-14 w-14 place-items-center overflow-hidden rounded-md bg-slate-900 font-bold text-white">{logoUrl ? <img src={logoUrl} alt={t('logoAlt')} className="h-full w-full object-cover" /> : tenant?.name?.slice(0, 2).toUpperCase()}</div>
               {!readOnly && <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-slate-50"><Upload className="h-4 w-4" />{uploadingLogo ? t('uploading') : t('upload')}<input id="company-logo" type="file" className="sr-only" accept="image/jpeg,image/png,image/webp" disabled={uploadingLogo} onChange={async (event) => { const file = event.target.files?.[0]; if (!file || file.size > 2 * 1024 * 1024) return; setUploadingLogo(true); try { const form = new FormData(); form.append('file', file); const response = await apiClient.post('/tenant/branding/logo', form); setLogoUrl(response.data?.data?.url || response.data?.url || null); } finally { setUploadingLogo(false); event.target.value = ''; } }} /></label>}
             </div><p className="mt-1 text-xs text-muted-foreground">{t('fileHint')}</p>
           </div>
@@ -111,6 +112,7 @@ export function CompanyTab({
         </CardContent>
       </SurfaceCard>
 
+      <div className="space-y-6 lg:col-span-5">
       <SurfaceCard>
         <CardHeader>
           <CardTitle>{t('planTitle')}</CardTitle>
@@ -155,7 +157,7 @@ export function CompanyTab({
             )}
           </div>
 
-          <div className="mt-6 p-4 bg-gray-50 rounded-lg">
+          <div className="mt-6 p-4 bg-gray-50 rounded-md">
             <h5 className="font-medium mb-3">{t('features')}</h5>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
               {/* Caractéristiques dérivées du forfait côté serveur : cette
@@ -177,6 +179,8 @@ export function CompanyTab({
           </div>
         </CardContent>
       </SurfaceCard>
+      {children}
+      </div>
 
     </div>
   )

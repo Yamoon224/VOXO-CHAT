@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import {
-  AlertDialog, AlertDialogCancel, AlertDialogContent,
+  AlertDialog, AlertDialogBody, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
@@ -46,7 +46,7 @@ export function DeleteMemberDialog({ member, loading, onConfirm }) {
             {t('deleteConfirmDescription', { firstName: member.firstName, lastName: member.lastName })}
           </AlertDialogDescription>
         </AlertDialogHeader>
-        <div className="space-y-2 py-2">
+        <AlertDialogBody className="space-y-2">
           <Label htmlFor={`delete-member-password-${member.id}`}>{t('yourPassword')}</Label>
           <Input
             id={`delete-member-password-${member.id}`}
@@ -56,7 +56,7 @@ export function DeleteMemberDialog({ member, loading, onConfirm }) {
             onChange={(event) => setCurrentPassword(event.target.value)}
             disabled={loading}
           />
-        </div>
+        </AlertDialogBody>
         <AlertDialogFooter>
           <AlertDialogCancel disabled={loading}>{t('cancel')}</AlertDialogCancel>
           <Button

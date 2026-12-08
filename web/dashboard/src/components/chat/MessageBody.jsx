@@ -19,7 +19,7 @@ export function MessageBody({ text }) {
       if (block.type === 'ul') return <ul key={index} className="list-disc space-y-0.5 pl-5">{block.items.map((item, i) => <li key={i}><Inline text={item} /></li>)}</ul>
       if (block.type === 'ol') return <ol key={index} className="list-decimal space-y-0.5 pl-5">{block.items.map((item, i) => <li key={i}><Inline text={item} /></li>)}</ol>
       if (block.type === 'table') {
-        return <div key={index} className="overflow-x-auto rounded-lg border bg-background">
+        return <div key={index} className="overflow-x-auto rounded-md border bg-background">
           <table className="w-full text-left text-xs">
             <thead className="bg-muted/60"><tr>{block.head.map((cell, i) => <th key={i} className="px-3 py-2 font-medium"><Inline text={cell} /></th>)}</tr></thead>
             <tbody>{block.rows.map((row, r) => <tr key={r} className="border-t">{row.map((cell, c) => <td key={c} className="px-3 py-1.5"><Inline text={cell} /></td>)}</tr>)}</tbody>

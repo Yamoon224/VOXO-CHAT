@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import { ROLE_PATTERN, SUGGESTED_ROLES, columnRisk, policyStats } from './constants'
+import { SearchSelect } from '@/components/ui/select'
 
 const RISK_STYLE = { secret: 'border-red-300 bg-red-50 text-red-800', personal: 'border-amber-300 bg-amber-50 text-amber-900' }
 
@@ -32,7 +33,7 @@ function RoleRule({ resource, role, rule, columns, readOnly, onPatch, onRemove, 
   const unfiltered = !rule.rowFilter
   const hasId = columns.some(column => /(user|customer|client|owner|account|member)/i.test(column.name))
 
-  return <div className="space-y-3 rounded-lg border bg-muted/30 p-3">
+  return <div className="space-y-3 rounded-md border bg-muted/30 p-3">
     <div className="flex flex-wrap items-center gap-2">
       <UserRound className="h-4 w-4 text-muted-foreground" />
       <Input className={cn('h-8 w-40', nameError && 'border-red-400')} defaultValue={role} list="voxo-roles" disabled={readOnly} aria-label={t('roleName')} aria-invalid={nameError}
@@ -58,8 +59,8 @@ function RoleRule({ resource, role, rule, columns, readOnly, onPatch, onRemove, 
       <label className="flex items-center gap-1.5 font-medium"><input type="checkbox" disabled={readOnly} checked={!unfiltered}
         onChange={event => onPatch({ rowFilter: event.target.checked ? { column: columns.find(column => /(user|customer|client|owner|account|member)/i.test(column.name))?.name || columns[0]?.name, claim: 'sub' } : undefined })} />{t('rowFilter')}</label>
       {rule.rowFilter && <>
-        <select className="h-8 rounded-md border bg-background px-2" disabled={readOnly} value={rule.rowFilter.column} aria-label={t('rowFilterColumn')}
-          onChange={event => onPatch({ rowFilter: { ...rule.rowFilter, column: event.target.value } })}>{columns.map(column => <option key={column.name}>{column.name}</option>)}</select>
+        <SearchSelect className="h-8 w-auto min-w-32 text-xs" disabled={readOnly} value={rule.rowFilter.column} ariaLabel={t('rowFilterColumn')}
+          onChange={value => onPatch({ rowFilter: { ...rule.rowFilter, column: value } })} options={columns.map(column => ({ value: column.name, label: column.name }))} />
         <span>=</span>
         <Input className="h-8 w-32" disabled={readOnly} value={rule.rowFilter.claim} aria-label={t('claim')} list="voxo-claims"
           onChange={event => onPatch({ rowFilter: { ...rule.rowFilter, claim: event.target.value.replace(/[^a-zA-Z0-9_]/g, '') } })} />
@@ -79,6 +80,7 @@ export function AccessPolicyEditor({ resources, policy, onChange, readOnly, onEr
   const [expanded, setExpanded] = useState(() => new Set(names.filter(name => Object.keys(policy.resources?.[name]?.roles || {}).length).slice(0, 1).concat(names.length === 1 ? names : [])))
   const toggle = name => setExpanded(current => { const next = new Set(current); if (next.has(name)) next.delete(name); else next.add(name); return next })
   const usedRoles = policyStats(policy).roles
+  const [bulkRole, setBulkRole] = useState('admin')
 
   const rolesOf = resource => policy.resources?.[resource]?.roles || {}
   const setRoles = (resource, roles) => {
@@ -94,6 +96,18 @@ export function AccessPolicyEditor({ resources, policy, onChange, readOnly, onEr
     setRoles(resource, { ...existing, [name]: { columns: [] } })
     setExpanded(current => new Set(current).add(resource))
   }
+  // Ouvre un rôle sur toutes les tables, hors colonnes sensibles (mots de passe, jetons, données personnelles) : à enregistrer ensuite.
+  const grantAll = () => {
+    if (!ROLE_PATTERN.test(bulkRole)) { onError?.(t('invalidRole')); return }
+    const next = { ...policy.resources }
+    for (const resource of names) {
+      const safe = resources[resource].filter(column => !columnRisk(column.name)).map(column => column.name)
+      const existing = rolesOf(resource)
+      if (!safe.length || existing[bulkRole]) continue
+      next[resource] = { roles: { ...existing, [bulkRole]: { columns: safe } } }
+    }
+    onChange({ resources: next })
+  }
   const renameRole = (resource, from, to) => {
     const roles = rolesOf(resource)
     if (!ROLE_PATTERN.test(to) || (to !== from && roles[to])) { onError?.(t('invalidRole')); return false }
@@ -104,12 +118,18 @@ export function AccessPolicyEditor({ resources, policy, onChange, readOnly, onEr
   return <div className="space-y-3">
     <datalist id="voxo-roles">{[...new Set([...SUGGESTED_ROLES, ...usedRoles])].map(role => <option key={role} value={role} />)}</datalist>
     <datalist id="voxo-claims"><option value="sub" /><option value="accountId" /><option value="customerId" /></datalist>
-    <p className="rounded-lg bg-slate-50 p-3 text-xs text-slate-700">{t('policyHelp')}</p>
+    <p className="rounded-md bg-slate-50 p-3 text-xs text-slate-700">{t('policyHelp')}</p>
+    {!readOnly && names.length > 0 && <div className="flex flex-wrap items-center gap-2 rounded-md border border-dashed p-3 text-xs">
+      <span className="font-medium">{t('grantAllLabel')}</span>
+      <Input className="h-8 w-36" value={bulkRole} list="voxo-roles" aria-label={t('roleName')} onChange={event => setBulkRole(event.target.value.trim().toLowerCase())} />
+      <Button type="button" size="sm" variant="outline" onClick={grantAll}>{t('grantAllButton')}</Button>
+      <span className="text-muted-foreground">{t('grantAllHint')}</span>
+    </div>}
     {names.map(resource => {
       const roles = rolesOf(resource)
       const roleNames = Object.keys(roles)
       const isOpen = expanded.has(resource)
-      return <div key={resource} className="rounded-xl border">
+      return <div key={resource} className="rounded-md border">
         <button type="button" className="flex w-full items-center gap-2 p-3 text-left" aria-expanded={isOpen} onClick={() => toggle(resource)}>
           {isOpen ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
           <strong className="text-sm">{resource}</strong>

@@ -48,7 +48,7 @@ export function AgentsPanel({ readOnly }) {
 
   const create = async event => {
     event.preventDefault()
-    const agent = await run(async () => (await tenantAPI.createAgent({ name: name.trim(), slug, ...(role.trim() ? { role: role.trim() } : {}), connectorIds: sourceIds })).data.agent, t('created'))
+    const agent = await run(async () => (await tenantAPI.createAgent({ name: name.trim(), slug, ...(role.trim() ? { role: role.trim() } : {}), connectorIds: sourceIds, ...(sourceIds.length ? { restrictions: { resources: Object.fromEntries(sourceIds.map(id => [id, []])) } } : {}) })).data.agent, t('created'))
     if (!agent) return
     setName(''); setSlug(''); setSlugTouched(false); setRole(''); setSourceIds([])
     setCreatedId(agent.id) // la fiche s'ouvre : rôle, permissions et restrictions se règlent tout de suite
@@ -70,11 +70,11 @@ export function AgentsPanel({ readOnly }) {
     <CardContent className="space-y-5">
       {loading ? <div className="space-y-3"><Skeleton className="h-16 w-full" /><Skeleton className="h-16 w-full" /></div>
         : agents.length === 0
-          ? <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed p-8 text-center"><Star className="h-8 w-8 text-muted-foreground" /><p className="font-medium">{t('emptyTitle')}</p><p className="max-w-md text-sm text-muted-foreground">{t('emptyDescription')}</p></div>
+          ? <div className="flex flex-col items-center gap-2 rounded-md border border-dashed p-8 text-center"><Star className="h-8 w-8 text-muted-foreground" /><p className="font-medium">{t('emptyTitle')}</p><p className="max-w-md text-sm text-muted-foreground">{t('emptyDescription')}</p></div>
           : <div className="space-y-3">{agents.map(agent => <AgentCard key={agent.id} agent={agent} connectors={connectors} actions={actions} busy={busy} readOnly={readOnly} defaultOpen={agent.id === createdId}
             onSave={save} onMakeDefault={makeDefault} onRemove={remove} />)}</div>}
 
-      {!readOnly && <form onSubmit={create} className="grid gap-3 rounded-2xl border border-dashed bg-muted/30 p-4 md:grid-cols-[1fr_1fr_1fr_auto]">
+      {!readOnly && <form onSubmit={create} className="grid gap-3 rounded-md border border-dashed bg-muted/30 p-4 md:grid-cols-[1fr_1fr_1fr_auto]">
         <Input required maxLength={80} placeholder={t('namePlaceholder')} aria-label={t('name')} value={name} onChange={event => { setName(event.target.value); if (!slugTouched) setSlug(slugify(event.target.value)) }} />
         <Input required placeholder="slug" aria-label="slug" value={slug} onChange={event => { setSlugTouched(true); setSlug(event.target.value.toLowerCase()) }} />
         <Input maxLength={80} placeholder={t('rolePlaceholder')} aria-label={t('roleLabel')} value={role} onChange={event => setRole(event.target.value)} />

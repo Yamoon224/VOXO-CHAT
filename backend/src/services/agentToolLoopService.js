@@ -34,11 +34,13 @@ async function loadTools(tenantId, tenantSettings, identity = identityService.AN
   // Graphiques : seulement si l'agent peut lire des données (sinon il n'aurait rien à tracer) et que la permission n'est pas retirée.
   const chartTool = dataTools && agent?.permissions?.charts !== false ? chartService.definition() : null;
   const tools = [...(dataTools || []), ...(chartTool ? [chartTool] : []), ...toOpenAiTools(actions)];
-  if (!tools.length) return { tools: undefined, actionsByName: new Map() };
+  // Sources rattachées à l'agent mais aucune table autorisée pour ce rôle : l'agent doit le dire, pas répondre « je ne sais pas ».
+  const dataRestricted = !dataTools && agent?.permissions?.dataRead !== false && Array.isArray(connectorIds) && connectorIds.length > 0;
+  if (!tools.length) return { tools: undefined, actionsByName: new Map(), dataRestricted };
   const actionsByName = new Map(actions.map(action => [action.name, action]));
   for (const tool of dataTools || []) actionsByName.set(tool.function.name, { kind: 'data', name: tool.function.name, connectorIds, restrictions });
   if (chartTool) actionsByName.set(chartService.TOOL_CHART, { kind: 'chart', name: chartService.TOOL_CHART });
-  return { tools, actionsByName };
+  return { tools, actionsByName, dataRestricted };
 }
 
 async function resolveToolCalls(toolCalls, actionsByName, remainingCalls, tenantId, identity = identityService.ANONYMOUS, charts = []) {

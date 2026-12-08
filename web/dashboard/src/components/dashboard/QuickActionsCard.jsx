@@ -50,10 +50,10 @@ export function QuickActionsCard() {
         {ACTIONS.map(({ icon: Icon, tone, title, description, href, cta }) => (
           <div
             key={href}
-            className="flex items-center justify-between gap-3 rounded-lg border border-gray-200 p-3"
+            className="flex items-center justify-between gap-3 rounded-md border border-gray-200 p-3"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <span className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg ${tone}`}>
+              <span className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-md ${tone}`}>
                 <Icon className="h-[18px] w-[18px]" />
               </span>
               <div className="min-w-0">

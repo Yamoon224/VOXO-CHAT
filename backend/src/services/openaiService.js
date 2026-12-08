@@ -4,6 +4,7 @@ const { createAnthropicChatClient } = require('./llm/anthropicChatClient');
 const config = require('../config/config');
 const { KnowledgeBase } = require('../models');
 const ragService = require('./ragService');
+const { createEmbeddingProvider } = require('./embeddingClient');
 const chatPromptBuilder = require('./chatPromptBuilder');
 const visionService = require('./visionService');
 const { detectSocialIntent } = require('../utils/messageIntentUtils');
@@ -51,13 +52,14 @@ class OpenAIService {
 
     // Client séparé pour les embeddings via OpenAI direct.
     // OpenRouter ne supporte pas l'API embeddings d'OpenAI
-    const realOpenAIKey = config.openai.directApiKey || null;
-    if (realOpenAIKey) {
-      this.embeddingClient = new OpenAI({ apiKey: realOpenAIKey });
-      console.log('✅ Embedding client (OpenAI direct) initialisé.');
+    const provider = createEmbeddingProvider();
+    if (provider.client) {
+      this.embeddingClient = provider.client;
+      this.embeddingRequestModel = provider.requestModel;
+      console.log(`✅ Embedding client initialisé (${provider.via === 'openai' ? 'OpenAI direct' : 'via OpenRouter'}).`);
     } else {
       this.embeddingClient = null;
-      console.warn('⚠️ Pas de clé OpenAI directe (OPENAI_DIRECT_KEY). Embeddings désactivés → fallback recherche par mots-clés.');
+      console.warn('⚠️ Aucune clé pour les embeddings (OPENAI_DIRECT_KEY ou OPENAI_API_KEY). Embeddings désactivés → fallback recherche par mots-clés.');
     }
 
     // Configuration par défaut
@@ -78,7 +80,7 @@ class OpenAIService {
 
     try {
       const response = await this.embeddingClient.embeddings.create({
-        model: this.embeddingModel,
+        model: this.embeddingRequestModel || this.embeddingModel,
         input: text,
         encoding_format: 'float',
       });
@@ -172,7 +174,7 @@ class OpenAIService {
         ? []
         : await chatPromptBuilder.getAvailableTopics(tenantId);
 
-      const { tools, actionsByName } = await agentToolLoopService.loadTools(tenantId, tenantSettings, options.identity, options.agent);
+      const { tools, actionsByName, dataRestricted } = await agentToolLoopService.loadTools(tenantId, tenantSettings, options.identity, options.agent);
 
       const messages = chatPromptBuilder.buildMessages({
         userMessage,
@@ -186,6 +188,7 @@ class OpenAIService {
         socialOnly: intent.isPureSocial,
         mediaType: options.attachment?.type || null,
         toolsAvailable: Boolean(tools),
+        dataAccessRestricted: Boolean(dataRestricted),
         tenantFeatures: options.tenantFeatures || {},
         agentInstructions: [options.agent?.role ? `Ton rôle : ${options.agent.role}.` : '', options.agent?.instructions].filter(Boolean).join('\n\n'),
         locale: options.locale,
@@ -295,7 +298,8 @@ class OpenAIService {
         sources,
         // Réponse appuyée sur des outils (données, API) : sans source documentaire, mais pas un « je ne sais pas ».
         toolsUsed: Number(agentResult?.toolCalls) > 0,
-        toolsAvailable: Boolean(tools),
+        toolsAvailable: Boolean(tools) || Boolean(dataRestricted),
+        dataAccessRestricted: Boolean(dataRestricted),
         charts: agentResult?.charts || [],
         model: selectedModel,
         tokensUsed,

@@ -20,7 +20,7 @@ function CopyableValue({ label, value, hint, unavailableLabel }) {
   }
 
   return (
-    <div className="rounded-lg border p-3">
+    <div className="rounded-md border p-3">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm font-medium">{label}</p>

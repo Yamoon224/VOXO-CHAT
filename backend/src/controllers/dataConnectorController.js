@@ -9,6 +9,7 @@ const wrap = handler => async (req, res, next) => { try { await handler(req, res
 
 const list = wrap(async (req, res) => successResponse(res, { connectors: await dataConnectorService.list(req.tenant.id) }, 'Connecteurs récupérés'));
 const create = wrap(async (req, res) => successResponse(res, { connector: await dataConnectorService.create(req.tenant.id, req.body) }, 'Connecteur créé', 201));
+const testConnection = wrap(async (req, res) => successResponse(res, await dataConnectorService.testConnection(req.body), 'Connexion réussie'));
 const update = wrap(async (req, res) => successResponse(res, { connector: await dataConnectorService.update(req.tenant.id, req.params.id, req.body) }, 'Connecteur mis à jour'));
 const refresh = wrap(async (req, res) => successResponse(res, { connector: await dataConnectorService.refreshSchema(req.tenant.id, req.params.id) }, 'Schéma actualisé'));
 const remove = wrap(async (req, res) => { await dataConnectorService.remove(req.tenant.id, req.params.id); successResponse(res, {}, 'Connecteur supprimé'); });
@@ -27,4 +28,4 @@ const identityStatus = wrap(async (req, res) => successResponse(res, { configure
 // Le secret n'est affiché qu'ici, une seule fois ; rotation = invalide tous les jetons existants.
 const rotateIdentitySecret = wrap(async (req, res) => successResponse(res, { secret: await identityService.rotateSecret(req.tenant.id) }, "Secret d'identité généré", 201));
 
-module.exports = { list, create, update, refresh, remove, test, identityStatus, rotateIdentitySecret };
+module.exports = { testConnection, list, create, update, refresh, remove, test, identityStatus, rotateIdentitySecret };

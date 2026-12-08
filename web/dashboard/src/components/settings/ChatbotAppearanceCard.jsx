@@ -105,8 +105,8 @@ export function ChatbotAppearanceCard({
               <p className="mb-2 text-xs text-muted-foreground">{t('botAvatarHint')}</p>
               <div className="grid grid-cols-6 gap-2">
                 {BOT_AVATARS.map(([id, label]) => (
-                  <button key={id} type="button" title={label} onClick={() => updateSetting('options.ui.avatarPreset', id)} className={`rounded-xl border-2 p-1 transition ${settings.options?.ui?.avatarPreset === id ? 'border-blue-600 bg-blue-50' : 'border-transparent hover:border-slate-200'}`}>
-                    <img src={`/bot-avatars/voxo-${id}.png`} alt={label} className="aspect-square w-full rounded-lg object-cover" />
+                  <button key={id} type="button" title={label} onClick={() => updateSetting('options.ui.avatarPreset', id)} className={`rounded-md border-2 p-1 transition ${settings.options?.ui?.avatarPreset === id ? 'border-blue-600 bg-blue-50' : 'border-transparent hover:border-slate-200'}`}>
+                    <img src={`/bot-avatars/voxo-${id}.png`} alt={label} className="aspect-square w-full rounded-md object-cover" />
                   </button>
                 ))}
               </div>

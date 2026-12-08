@@ -10,7 +10,7 @@ async function connect(connector, credentials) {
   const { host, port = 3306, database, ssl } = connector.config;
   const address = await resolvePublicAddress(host);
   const connection = await mysql.createConnection({
-    host: address, port: Number(port), database, user: credentials.user, password: credentials.password,
+    host: address, port: Number(port), database, user: credentials.user, password: credentials.password ?? '',
     connectTimeout: TIMEOUT_MS,
     ssl: ssl === false ? undefined : { servername: host, rejectUnauthorized: connector.config.sslRejectUnauthorized !== false },
   });

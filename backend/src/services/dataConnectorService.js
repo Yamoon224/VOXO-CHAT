@@ -122,6 +122,19 @@ async function create(tenantId, payload) {
   return toPublic(connector);
 }
 
+/** Teste connexion et identifiants sans rien enregistrer. */
+async function testConnection(payload) {
+  const credentials = pickCredentials(payload.type, payload.credentials);
+  const connector = DataConnector.build({
+    tenantId: null, name: payload.name || 'test', type: payload.type, config: normalizeConfig(payload.type, payload.config),
+    credentialsEncrypted: Object.keys(credentials).length ? cryptoUtils.encrypt(JSON.stringify(credentials)) : null,
+    accessPolicy: { resources: {} },
+  });
+  await introspect(connector);
+  const names = Object.keys(connector.schemaCache?.resources || {});
+  return { resourceCount: names.length, resources: names.slice(0, 20) };
+}
+
 async function update(tenantId, id, payload) {
   const connector = await findOwned(tenantId, id);
   let reintrospect = false;
@@ -151,4 +164,4 @@ async function remove(tenantId, id) {
   await (await findOwned(tenantId, id)).destroy();
 }
 
-module.exports = { list, listActiveByTenant, findOwned, create, update, refreshSchema, remove, toPublic, decryptCredentials, normalizeConfig };
+module.exports = { testConnection, list, listActiveByTenant, findOwned, create, update, refreshSchema, remove, toPublic, decryptCredentials, normalizeConfig };

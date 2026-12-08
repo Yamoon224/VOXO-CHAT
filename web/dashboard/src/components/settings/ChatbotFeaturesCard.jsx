@@ -8,7 +8,7 @@ import { useTranslations } from 'next-intl'
 
 function Feature({ title, description, children }) {
   return (
-    <div className="flex items-center justify-between rounded-lg border p-4">
+    <div className="flex items-center justify-between rounded-md border p-4">
       <div>
         <Label className="font-medium">{title}</Label>
         <p className="mt-1 text-sm text-gray-600">{description}</p>

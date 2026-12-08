@@ -24,7 +24,7 @@ export function AdminTenantsTable({
       {tenants.map((tenant) => (
         <div key={tenant.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-start gap-3">
-            <div className="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-slate-100">
+            <div className="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-md bg-slate-100">
               <Building2 className="h-4 w-4 text-slate-600" />
             </div>
             <div className="min-w-0">

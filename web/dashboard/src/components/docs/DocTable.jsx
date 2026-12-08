@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
  */
 export function DocTable({ columns, rows }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-slate-200">
+    <div className="overflow-x-auto rounded-md border border-slate-200">
       <Table>
         <TableHeader>
           <TableRow className="bg-gray-50 hover:bg-gray-50">

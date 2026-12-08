@@ -28,10 +28,10 @@ export function CopyButton({ value, label, className }) {
 
 export function IdentityCard({ configured, secret, busy, readOnly, onRotate }) {
   const t = useTranslations('DataConnectors')
-  return <div className="space-y-3 rounded-xl border p-4">
+  return <div className="space-y-3 rounded-md border p-4">
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div className="flex gap-3">
-        <div className={`mt-0.5 rounded-lg p-2 ${configured ? 'bg-green-50 text-green-700' : 'bg-slate-100 text-slate-500'}`}>{configured ? <ShieldCheck className="h-5 w-5" /> : <ShieldOff className="h-5 w-5" />}</div>
+        <div className={`mt-0.5 rounded-md p-2 ${configured ? 'bg-green-50 text-green-700' : 'bg-slate-100 text-slate-500'}`}>{configured ? <ShieldCheck className="h-5 w-5" /> : <ShieldOff className="h-5 w-5" />}</div>
         <div>
           <div className="flex items-center gap-2"><h3 className="font-medium">{t('identityTitle')}</h3><Badge variant={configured ? 'secondary' : 'outline'}>{configured ? t('identityOn') : t('identityOff')}</Badge></div>
           <p className="max-w-xl text-sm text-muted-foreground">{configured ? t('identityOnDescription') : t('identityOffDescription')}</p>

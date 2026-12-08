@@ -7,6 +7,8 @@ async function sendMessage(req, res, next) {
     const data = await chatMessageService.processMessage({
       tenant: req.tenant,
       payload: req.body,
+      // Membre connecté du tenant qui teste depuis le dashboard : jamais déduit du seul corps de la requête.
+      dashboardUser: req.body?.dashboardTest === true && req.user ? req.user : null,
       requestMetadata: await buildClientContext(req),
     });
     const message = data.idempotentReplay

@@ -68,6 +68,15 @@ module.exports = {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      // Ombres franches (les valeurs par défaut de Tailwind sont presque invisibles sur fond clair).
+      boxShadow: {
+        sm: "0 1px 2px 0 rgb(15 23 42 / 0.10), 0 1px 3px 0 rgb(15 23 42 / 0.08)",
+        DEFAULT: "0 2px 4px -1px rgb(15 23 42 / 0.12), 0 2px 6px -1px rgb(15 23 42 / 0.10)",
+        md: "0 4px 10px -2px rgb(15 23 42 / 0.14), 0 3px 6px -3px rgb(15 23 42 / 0.12)",
+        lg: "0 10px 24px -6px rgb(15 23 42 / 0.20), 0 4px 10px -4px rgb(15 23 42 / 0.14)",
+        xl: "0 20px 40px -10px rgb(15 23 42 / 0.26), 0 8px 16px -8px rgb(15 23 42 / 0.16)",
+        "2xl": "0 28px 56px -12px rgb(15 23 42 / 0.34)",
+      },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",

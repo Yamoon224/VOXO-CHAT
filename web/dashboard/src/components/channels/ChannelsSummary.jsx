@@ -16,10 +16,11 @@ import { formatLimit } from '@/lib/admin-plans.mjs'
  */
 export function ChannelsSummary({ tenant, activeChannelsCount }) {
   const t = useTranslations('Channels')
+  const tp = useTranslations('Plans')
   const { quota } = useTenantQuota(Boolean(tenant))
 
   const messagesHint = quota
-    ? t('messagesOutOf', { limit: formatLimit(quota.messages.limit, 'messages') })
+    ? t('messagesOutOf', { limit: formatLimit(quota.messages.limit, tp('messagesUnit'), tp) })
     : t('usageLoading')
 
   return (

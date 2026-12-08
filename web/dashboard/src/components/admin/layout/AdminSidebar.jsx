@@ -41,7 +41,7 @@ export function AdminSidebar({ admin, sidebarOpen, setSidebarOpen }) {
         <div className="flex flex-col h-full">
           <div className="flex items-center justify-between h-16 px-5 flex-shrink-0">
             <div className="flex items-center">
-              <div className="h-8 w-8 bg-slate-900 rounded-lg flex items-center justify-center">
+              <div className="h-8 w-8 bg-slate-900 rounded-md flex items-center justify-center">
                 <ShieldCheck className="h-5 w-5 text-white" />
               </div>
               <div className="ml-3">
@@ -66,7 +66,7 @@ export function AdminSidebar({ admin, sidebarOpen, setSidebarOpen }) {
                     <li key={item.labelKey}>
                       <Link
                         href={`/${locale}${item.href}`}
-                        className={`group flex items-center px-3 py-2 text-sm rounded-lg transition-colors ${
+                        className={`group flex items-center px-3 py-2 text-sm rounded-md transition-colors ${
                           isActive
                             ? 'bg-slate-100 font-medium text-slate-900'
                             : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
@@ -88,7 +88,7 @@ export function AdminSidebar({ admin, sidebarOpen, setSidebarOpen }) {
           </div>
 
           <div className="flex-shrink-0 p-3">
-            <div className="rounded-xl border border-gray-200 p-3">
+            <div className="rounded-md border border-gray-200 p-3">
               <p className="text-sm font-medium text-gray-900 truncate">
                 {admin?.firstName} {admin?.lastName}
               </p>

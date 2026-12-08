@@ -43,6 +43,11 @@ export function DataConnectorsPanel({ readOnly }) {
     setConnectors(current => [...current, connector].sort((a, b) => a.name.localeCompare(b.name)))
     return true
   }
+  const testConnection = async payload => {
+    const result = await run(async () => (await tenantAPI.testDataConnection(payload)).data)
+    if (result) toast.success(t('connectionOk', { count: result.resourceCount }))
+    return Boolean(result)
+  }
   const savePolicy = async (connector, accessPolicy) => {
     const next = await run(async () => (await tenantAPI.updateDataConnector(connector.id, { accessPolicy })).data.connector, t('policySaved'))
     if (next) replace(next)
@@ -67,11 +72,11 @@ export function DataConnectorsPanel({ readOnly }) {
 
       {loading ? <div className="space-y-3"><Skeleton className="h-20 w-full" /><Skeleton className="h-20 w-full" /></div>
         : connectors.length === 0
-          ? <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed p-8 text-center"><Plug className="h-8 w-8 text-muted-foreground" /><p className="font-medium">{t('emptyTitle')}</p><p className="max-w-md text-sm text-muted-foreground">{t('emptyDescription')}</p></div>
+          ? <div className="flex flex-col items-center gap-2 rounded-md border border-dashed p-8 text-center"><Plug className="h-8 w-8 text-muted-foreground" /><p className="font-medium">{t('emptyTitle')}</p><p className="max-w-md text-sm text-muted-foreground">{t('emptyDescription')}</p></div>
           : <div className="space-y-3">{connectors.map(connector => <ConnectorCard key={connector.id} connector={connector} busy={busy} readOnly={readOnly}
             onSavePolicy={savePolicy} onRefresh={refresh} onToggle={toggle} onRemove={remove} onError={message => toast.error(message)} />)}</div>}
 
-      {!readOnly && <NewConnectorForm busy={busy} onCreate={create} />}
+      {!readOnly && <NewConnectorForm busy={busy} onCreate={create} onTest={testConnection} />}
     </CardContent>
   </SurfaceCard>
 }

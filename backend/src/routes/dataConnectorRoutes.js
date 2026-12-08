@@ -6,7 +6,7 @@ const express = require('express');
 const { authenticate } = require('../middleware/authMiddleware');
 const { requirePermission } = require('../middleware/permissionMiddleware');
 const { validate } = require('../middleware/validationMiddleware');
-const { createDataConnectorSchema, updateDataConnectorSchema } = require('../validators/dataConnectorValidators');
+const { createDataConnectorSchema, testDataConnectorSchema, updateDataConnectorSchema } = require('../validators/dataConnectorValidators');
 const controller = require('../controllers/dataConnectorController');
 
 const router = express.Router();
@@ -16,6 +16,7 @@ const canWrite = [authenticate, requirePermission('agentic', 'write')];
 router.get('/', canRead, controller.list);
 router.get('/identity', canRead, controller.identityStatus);
 router.post('/identity/rotate', canWrite, controller.rotateIdentitySecret);
+router.post('/test-connection', canWrite, validate(testDataConnectorSchema), controller.testConnection);
 router.post('/', canWrite, validate(createDataConnectorSchema), controller.create);
 router.put('/:id', canWrite, validate(updateDataConnectorSchema), controller.update);
 router.post('/:id/refresh', canWrite, controller.refresh);

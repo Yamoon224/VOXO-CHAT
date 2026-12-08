@@ -23,6 +23,7 @@ import { useLocale, useTranslations } from 'next-intl'
 export function PlanUsageCard({ quota, fallbackPlan }) {
   const locale = useLocale()
   const t = useTranslations('Dashboard')
+  const tp = useTranslations('Plans')
   const percent = quota && !quota.messages.unlimited
     ? Math.min(Math.round((quota.messages.used / quota.messages.limit) * 100), 100)
     : 100
@@ -38,7 +39,7 @@ export function PlanUsageCard({ quota, fallbackPlan }) {
 
       <CardContent className="space-y-3">
         <p className="text-sm text-muted-foreground">
-          {quota ? `${formatLimit(quota.messages.limit, 'messages')}/mois` : '-'}
+          {quota ? `${formatLimit(quota.messages.limit, tp('messagesUnit'), tp)} ${tp('perMonth')}` : '-'}
         </p>
 
         <Progress value={percent} className="h-1.5" />

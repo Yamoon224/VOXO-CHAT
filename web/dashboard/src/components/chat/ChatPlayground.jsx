@@ -1,14 +1,17 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowUp, Bot, RotateCcw, Sparkles } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+import { ArrowUp, Bot, History, RotateCcw, Sparkles } from 'lucide-react'
+import Link from 'next/link'
+import { useLocale, useTranslations } from 'next-intl'
 import { chatAPI, tenantAPI } from '@/lib/api'
 import { useToast } from '@/hooks/use-toast'
 import { Button } from '@/components/ui/button'
 import { SurfaceCard } from '@/components/shared/SurfaceCard'
 import { ChartView } from './ChartView'
+import { ChatHistory } from './ChatHistory'
 import { MessageBody } from './MessageBody'
+import { SearchSelect } from '@/components/ui/select'
 
 const newSessionId = () => `dash-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
 const SUGGESTIONS = ['suggestCapabilities', 'suggestData', 'suggestChart', 'suggestSummary']
@@ -19,8 +22,12 @@ function Avatar({ assistant }) {
   </span>
 }
 
+const STORAGE_KEY = 'voxo.chat'
+const MAX_STORED = 60
+
 export function ChatPlayground() {
   const t = useTranslations('ChatPage')
+  const locale = useLocale()
   const { toast } = useToast()
   const [agents, setAgents] = useState([])
   const [agent, setAgent] = useState('')
@@ -28,8 +35,33 @@ export function ChatPlayground() {
   const [input, setInput] = useState('')
   const [sending, setSending] = useState(false)
   const [sessionId, setSessionId] = useState(newSessionId)
+  const [hydrated, setHydrated] = useState(false)
+  const [refreshKey, setRefreshKey] = useState(0)
+  const [historyOpen, setHistoryOpen] = useState(false)
   const bottomRef = useRef(null)
   const inputRef = useRef(null)
+
+  // La conversation survit au rechargement et à la navigation : elle est reprise telle qu'elle était
+  // (même sessionId, donc le serveur poursuit le même fil). « Nouvelle conversation » l'efface.
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null')
+      if (saved && Array.isArray(saved.messages) && typeof saved.sessionId === 'string') {
+        setMessages(saved.messages)
+        setSessionId(saved.sessionId)
+        setAgent(typeof saved.agent === 'string' ? saved.agent : '')
+      }
+    } catch { /* stockage illisible : on repart d'une conversation vide */ }
+    setHydrated(true)
+  }, [])
+
+  useEffect(() => {
+    if (!hydrated) return
+    try {
+      if (messages.length === 0) localStorage.removeItem(STORAGE_KEY)
+      else localStorage.setItem(STORAGE_KEY, JSON.stringify({ agent, sessionId, messages: messages.slice(-MAX_STORED) }))
+    } catch { /* quota plein ou stockage interdit : la conversation reste en mémoire */ }
+  }, [hydrated, agent, sessionId, messages])
 
   useEffect(() => {
     let alive = true
@@ -53,6 +85,27 @@ export function ChatPlayground() {
 
   const reset = useCallback(() => { setMessages([]); setSessionId(newSessionId()); setInput('') }, [])
 
+  // Rouvre une conversation de l'historique : mêmes messages, même sessionId (le fil continue côté serveur).
+  const openSession = async session => {
+    if (sending) return
+    try {
+      const res = await chatAPI.getConversationHistory(session.sessionId, { limit: 200 })
+      const data = res.data?.data || res.data
+      const restored = (data.messages || [])
+        .filter(item => item.role === 'user' || item.role === 'assistant')
+        .map(item => item.role === 'user'
+          ? { role: 'user', content: item.content }
+          : { role: 'assistant', content: item.content, sources: item.metadata?.sources, charts: item.metadata?.charts || [], dataAccessRestricted: Boolean(item.metadata?.dataAccessRestricted) })
+      setMessages(restored)
+      setSessionId(session.sessionId)
+      setAgent(session.agent || '')
+      setInput('')
+      setHistoryOpen(false)
+    } catch (error) {
+      toast.error(error.message || t('openFailed'))
+    }
+  }
+
   // Changer d'agent démarre une nouvelle conversation : l'agent est figé par conversation côté serveur.
   const changeAgent = value => { setAgent(value); reset() }
 
@@ -63,9 +116,11 @@ export function ChatPlayground() {
     setMessages(list => [...list, { role: 'user', content: message }])
     setSending(true)
     try {
-      const res = await chatAPI.sendMessage({ message, sessionId, ...(agent ? { agent } : {}) })
+      const res = await chatAPI.sendMessage({ message, sessionId, dashboardTest: true, ...(agent ? { agent } : {}) })
       const data = res.data?.data || res.data
-      setMessages(list => [...list, { role: 'assistant', content: data.response, sources: data.sources, charts: data.charts || [] }])
+      if (data.sessionId && data.sessionId !== sessionId) setSessionId(data.sessionId) // le serveur a ouvert un nouveau fil
+      setRefreshKey(key => key + 1)
+      setMessages(list => [...list, { role: 'assistant', content: data.response, sources: data.sources, charts: data.charts || [], dataAccessRestricted: Boolean(data.dataAccessRestricted) }])
     } catch (error) {
       toast.error(error.message || t('sendFailed'))
     } finally {
@@ -81,42 +136,54 @@ export function ChatPlayground() {
   const current = agents.find(item => item.slug === agent) || agents.find(item => item.isDefault)
 
   return (
-    <SurfaceCard className="flex h-[calc(100vh-13rem)] min-h-[520px] flex-col overflow-hidden">
+    <div className="relative flex h-[calc(100vh-13rem)] min-h-[520px] gap-4">
+    <ChatHistory
+      className={`${historyOpen ? 'flex' : 'hidden'} absolute inset-x-4 top-40 bottom-4 z-30 lg:static lg:z-auto lg:flex lg:w-72 lg:shrink-0`}
+      currentSessionId={sessionId}
+      refreshKey={refreshKey}
+      onOpen={openSession}
+      onNew={() => { reset(); setHistoryOpen(false) }}
+      onArchived={archivedId => { if (archivedId === sessionId) reset() }}
+    />
+    <SurfaceCard className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b bg-muted/30 px-4 py-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary"><Bot className="h-5 w-5" /></span>
+          <span className="flex h-9 w-9 items-center justify-center rounded-md bg-primary/10 text-primary"><Bot className="h-5 w-5" /></span>
           <div className="leading-tight">
             {agents.length > 0 ? (
-              <select
-                aria-label={t('agent')}
+              <SearchSelect
+                ariaLabel={t('agent')}
                 value={agent}
-                onChange={e => changeAgent(e.target.value)}
-                className="-ml-1 cursor-pointer rounded-md bg-transparent px-1 py-0.5 text-sm font-semibold hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ring"
-              >
-                <option value="">{t('defaultAgent')}</option>
-                {agents.map(a => <option key={a.id} value={a.slug}>{a.name}</option>)}
-              </select>
+                onChange={value => changeAgent(value)}
+                className="h-8 w-auto min-w-40 text-sm font-semibold"
+                options={[{ value: '', label: t('defaultAgent') }, ...agents.map(a => ({ value: a.slug, label: a.name }))]}
+              />
             ) : <p className="text-sm font-semibold">{t('assistant')}</p>}
             <p className="truncate text-xs text-muted-foreground">{current?.role || current?.description || (agents.length ? t('agentHint') : t('noAgents'))}</p>
           </div>
         </div>
-        <Button variant="outline" size="sm" onClick={reset} disabled={sending || messages.length === 0}>
-          <RotateCcw className="h-3.5 w-3.5" />{t('newConversation')}
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" size="sm" className="lg:hidden" onClick={() => setHistoryOpen(open => !open)} aria-expanded={historyOpen}>
+            <History className="h-3.5 w-3.5" />{t('showHistory')}
+          </Button>
+          <Button variant="outline" size="sm" onClick={reset} disabled={sending || messages.length === 0}>
+            <RotateCcw className="h-3.5 w-3.5" />{t('newConversation')}
+          </Button>
+        </div>
       </div>
 
       <div className="flex-1 overflow-y-auto px-4 py-6" aria-live="polite">
         <div className="mx-auto flex max-w-3xl flex-col gap-5">
           {messages.length === 0 && (
             <div className="animate-rise flex flex-col items-center gap-5 py-10 text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-indigo-500 text-white shadow-lg shadow-primary/20"><Sparkles className="h-7 w-7" /></span>
+              <span className="flex h-14 w-14 items-center justify-center rounded-md bg-gradient-to-br from-primary to-indigo-500 text-white shadow-lg shadow-primary/20"><Sparkles className="h-7 w-7" /></span>
               <div>
                 <p className="text-lg font-semibold">{t('emptyTitle')}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{t('empty')}</p>
               </div>
               <div className="grid w-full max-w-xl gap-2 sm:grid-cols-2">
                 {SUGGESTIONS.map(key => (
-                  <button key={key} type="button" onClick={() => send(t(key))} className="rounded-xl border bg-background px-4 py-3 text-left text-sm shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
+                  <button key={key} type="button" onClick={() => send(t(key))} className="rounded-md border bg-background px-4 py-3 text-left text-sm shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
                     {t(key)}
                   </button>
                 ))}
@@ -127,9 +194,10 @@ export function ChatPlayground() {
           {messages.map((m, i) => (
             <div key={i} className={`animate-rise flex gap-3 ${m.role === 'user' ? 'flex-row-reverse' : ''}`}>
               <Avatar assistant={m.role === 'assistant'} />
-              <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${m.role === 'user' ? 'rounded-tr-md bg-primary text-primary-foreground' : 'rounded-tl-md border bg-card shadow-sm'}`}>
+              <div className={`max-w-[85%] rounded-md px-4 py-2.5 text-sm leading-relaxed ${m.role === 'user' ? 'rounded-tr-md bg-primary text-primary-foreground' : 'rounded-tl-md border bg-card shadow-sm'}`}>
                 {m.role === 'user' ? <p className="whitespace-pre-wrap break-words">{m.content}</p> : <MessageBody text={m.content} />}
                 {m.charts?.map((chart, index) => <ChartView key={index} chart={chart} />)}
+                {m.dataAccessRestricted && <p className="mt-2 rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-800">{t('dataRestrictedHint')} <Link href={`/${locale}/dashboard/agentic`} className="font-medium underline">{t('dataRestrictedLink')}</Link></p>}
               </div>
             </div>
           ))}
@@ -137,7 +205,7 @@ export function ChatPlayground() {
           {sending && (
             <div className="flex gap-3">
               <Avatar assistant />
-              <div className="flex items-center gap-1 rounded-2xl rounded-tl-md border bg-card px-4 py-3.5 text-muted-foreground shadow-sm" role="status" aria-label={t('thinking')}>
+              <div className="flex items-center gap-1 rounded-md rounded-tl-md border bg-card px-4 py-3.5 text-muted-foreground shadow-sm" role="status" aria-label={t('thinking')}>
                 <span className="typing-dot" /><span className="typing-dot" /><span className="typing-dot" />
               </div>
             </div>
@@ -147,7 +215,7 @@ export function ChatPlayground() {
       </div>
 
       <form onSubmit={event => { event.preventDefault(); send() }} className="border-t bg-background p-3 sm:p-4">
-        <div className="mx-auto flex max-w-3xl items-end gap-2 rounded-2xl border bg-card p-2 shadow-sm transition-shadow focus-within:border-primary/50 focus-within:shadow-md">
+        <div className="mx-auto flex max-w-3xl items-end gap-2 rounded-md border bg-card p-2 shadow-sm transition-shadow focus-within:border-primary/50 focus-within:shadow-md">
           <textarea
             ref={inputRef}
             value={input}
@@ -159,12 +227,13 @@ export function ChatPlayground() {
             maxLength={2000}
             className="max-h-36 min-h-[40px] flex-1 resize-none bg-transparent px-2 py-2 text-sm outline-none placeholder:text-muted-foreground"
           />
-          <Button type="submit" size="icon" className="h-10 w-10 shrink-0 rounded-xl" disabled={sending || !input.trim()} aria-label={t('send')}>
+          <Button type="submit" size="icon" className="h-10 w-10 shrink-0 rounded-md" disabled={sending || !input.trim()} aria-label={t('send')}>
             <ArrowUp className="h-5 w-5" />
           </Button>
         </div>
         <p className="mx-auto mt-2 max-w-3xl text-center text-[11px] text-muted-foreground">{t('composerHint')}</p>
       </form>
     </SurfaceCard>
+    </div>
   )
 }

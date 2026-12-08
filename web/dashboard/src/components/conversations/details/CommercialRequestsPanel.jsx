@@ -9,7 +9,7 @@ export function CommercialRequestsPanel({ requests = [], onUpdated }) {
   const t = useTranslations('Conversations')
   if (!requests.length) return null
   return (
-    <section className="space-y-2 rounded-lg border border-amber-200 bg-amber-50 p-4">
+    <section className="space-y-2 rounded-md border border-amber-200 bg-amber-50 p-4">
       <h4 className="font-medium text-amber-900">{t('commercialTitle')}</h4>
       {requests.map(request => (
         <div key={request.id} className="grid gap-2 rounded bg-white p-3 text-sm sm:grid-cols-2">

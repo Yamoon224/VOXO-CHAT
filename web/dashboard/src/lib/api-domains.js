@@ -23,7 +23,9 @@ export const authAPI = {
 }
 
 export const chatAPI = {
-  sendMessage: (data) => apiClient.post('/chat/message', data, { timeout: 30000 }),
+  listDashboardSessions: (archived = false) => apiClient.get('/chat/dashboard-sessions', { params: { archived } }),
+  archiveDashboardSession: (sessionId, archived = true) => apiClient.patch(`/chat/dashboard-sessions/${sessionId}/archive`, { archived }),
+  sendMessage: (data) => apiClient.post('/chat/message', data, { timeout: 90000 }),
   getConversationHistory: (id, params = {}) => apiClient.get(`/chat/conversation/${id}`, {
     params,
     timeout: 500000,
@@ -95,6 +97,7 @@ export const tenantAPI = {
   setDefaultAgent: (id) => apiClient.post(`/tenant/agents/${id}/default`),
   deleteAgent: (id) => apiClient.delete(`/tenant/agents/${id}`),
   listDataConnectors: () => apiClient.get('/tenant/data-connectors'),
+  testDataConnection: (payload) => apiClient.post('/tenant/data-connectors/test-connection', payload),
   createDataConnector: (payload) => apiClient.post('/tenant/data-connectors', payload),
   updateDataConnector: (id, payload) => apiClient.put(`/tenant/data-connectors/${id}`, payload),
   refreshDataConnector: (id) => apiClient.post(`/tenant/data-connectors/${id}/refresh`),

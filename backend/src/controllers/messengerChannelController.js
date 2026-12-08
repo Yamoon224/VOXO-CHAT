@@ -4,7 +4,7 @@ const channelSettingsService = require('../services/channelSettingsService');
 const { logChannelEvent } = require('../utils/channelLogger');
 
 const currentSettings = tenant => tenant.settings?.channels?.messenger || {};
-const errorMessage = error => error.response?.data?.error?.message || error.message || 'Impossible de joindre Meta';
+const errorMessage = error => messengerService.describeError(error);
 const view = channel => channelSettingsService.sanitizeChannelStatus({ messenger: channel }).messenger;
 const now = () => new Date().toISOString();
 

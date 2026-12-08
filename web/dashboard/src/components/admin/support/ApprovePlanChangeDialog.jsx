@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import {
-  Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
+  Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogForm, DialogHeader, DialogTitle, DialogTrigger,
 } from '@/components/ui/dialog'
 
 export function ApprovePlanChangeDialog({ ticket, loading, onApprove }) {
@@ -23,23 +23,23 @@ export function ApprovePlanChangeDialog({ ticket, loading, onApprove }) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild><Button size="sm" disabled={loading}>{t('approvePlan')}</Button></DialogTrigger>
       <DialogContent>
-        <form onSubmit={approve}>
+        <DialogForm onSubmit={approve}>
           <DialogHeader>
             <DialogTitle>{t('approvePlanTitle', { plan: ticket.requestedPlan })}</DialogTitle>
             <DialogDescription>{t('approvePlanDescription')}</DialogDescription>
           </DialogHeader>
-          <div className="py-4">
+          <DialogBody>
             <Label htmlFor="plan-change-expiry">{t('expiryDate')}</Label>
             <Input id="plan-change-expiry" type="date" value={expiresAt} required min={new Date().toISOString().slice(0, 10)}
               onChange={event => setExpiresAt(event.target.value)} className="mt-2" />
-          </div>
+          </DialogBody>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setOpen(false)}>{t('cancel')}</Button>
             <Button type="submit" disabled={loading || !expiresAt}>
               {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}{t('confirm')}
             </Button>
           </DialogFooter>
-        </form>
+        </DialogForm>
       </DialogContent>
     </Dialog>
   )

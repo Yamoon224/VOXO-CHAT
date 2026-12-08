@@ -15,7 +15,7 @@ export function MessageBubble({ message }) {
         <div className={`flex ${isUser ? 'justify-start' : 'justify-end'}`}>
             <div className={`flex flex-col max-w-[80%] ${isUser ? 'items-start' : 'items-end'}`}>
                 <span className="text-[10px] font-medium text-gray-500 mb-1 px-1">{sender}</span>
-                <div className={`px-4 py-3 rounded-2xl shadow-sm text-sm leading-relaxed ${isUser
+                <div className={`px-4 py-3 rounded-md shadow-sm text-sm leading-relaxed ${isUser
                         ? 'bg-slate-100 text-slate-900 border border-slate-200 rounded-tl-none'
                         : isAgent ? 'bg-emerald-600 text-white rounded-tr-none' : 'bg-blue-600 text-white rounded-tr-none'
                     }`}>

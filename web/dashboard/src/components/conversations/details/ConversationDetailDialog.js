@@ -4,8 +4,10 @@ import { Star, Download } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle
 } from '@/components/ui/dialog'
@@ -51,7 +53,7 @@ export function ConversationDetailDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+      <DialogContent className="max-w-4xl">
         <DialogHeader>
           <DialogTitle>{t('dialogTitle')}</DialogTitle>
           <DialogDescription>
@@ -60,9 +62,11 @@ export function ConversationDetailDialog({
         </DialogHeader>
 
         {selectedConversation && (
+          <>
+          <DialogBody>
           <div className="space-y-6">
             {/* Conversation Info */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 bg-gray-50 rounded-lg">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 bg-gray-50 rounded-md">
               <div>
                 <p className="text-sm font-medium text-gray-700">{t('columnUser')}</p>
                 <p className="text-sm text-gray-900 font-medium">
@@ -119,7 +123,7 @@ export function ConversationDetailDialog({
                 )}
               </div>
 
-              <div className="max-h-96 overflow-y-auto space-y-4 border rounded-lg p-4 bg-gray-50">
+              <div className="space-y-4 border rounded-md p-4 bg-gray-50">
                 {selectedConversation.messages && selectedConversation.messages.length > 0 ? (
                   selectedConversation.messages.map((message, index) => (
                     <MessageBubble key={message.id || index} message={message} />
@@ -131,18 +135,18 @@ export function ConversationDetailDialog({
                 )}
               </div>
             </div>
-
-            {/* Actions */}
-            <div className="flex justify-end space-x-2 pt-4 border-t">
-              <Button variant="outline" onClick={() => onOpenChange(false)}>
-                {t('dialogClose')}
-              </Button>
-              <Button>
-                <Download className="h-4 w-4 mr-2" />
-                {t('dialogExport')}
-              </Button>
-            </div>
           </div>
+          </DialogBody>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => onOpenChange(false)}>
+              {t('dialogClose')}
+            </Button>
+            <Button>
+              <Download className="h-4 w-4 mr-2" />
+              {t('dialogExport')}
+            </Button>
+          </DialogFooter>
+          </>
         )}
       </DialogContent>
     </Dialog>

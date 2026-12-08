@@ -27,8 +27,8 @@ export default function RegisterPage() {
         </div>
         <div className="flex flex-col space-y-5 border-t border-slate-200 pt-6">
           <div className="flex w-full gap-4">
-            {currentStep === 2 && <Button type="button" variant="outline" onClick={prevStep} className="h-12 flex-1 rounded-xl">{t('previous')}</Button>}
-            {currentStep === 1 ? <Button type="button" onClick={nextStep} className="h-12 flex-1 rounded-xl bg-[#2563EB] hover:bg-[#1d4fd8]">{t('next')}</Button> : <Button type="submit" className="h-12 flex-1 rounded-xl bg-[#2563EB] hover:bg-[#1d4fd8]" disabled={isSubmitting || isLoading}>{isSubmitting || isLoading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />{t('submitting')}</> : <><UserPlus className="mr-2 h-4 w-4" />{t('submit')}</>}</Button>}
+            {currentStep === 2 && <Button type="button" variant="outline" onClick={prevStep} className="h-12 flex-1 rounded-md">{t('previous')}</Button>}
+            {currentStep === 1 ? <Button type="button" onClick={nextStep} className="h-12 flex-1 rounded-md bg-[#2563EB] hover:bg-[#1d4fd8]">{t('next')}</Button> : <Button type="submit" className="h-12 flex-1 rounded-md bg-[#2563EB] hover:bg-[#1d4fd8]" disabled={isSubmitting || isLoading}>{isSubmitting || isLoading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />{t('submitting')}</> : <><UserPlus className="mr-2 h-4 w-4" />{t('submit')}</>}</Button>}
           </div>
           <RegisterFooter />
         </div>

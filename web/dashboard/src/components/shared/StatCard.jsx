@@ -99,12 +99,12 @@ function PlainCard({ title, value, change, icon: Icon, trend, format, color, hin
   const iconClass = ICON_COLORS[color] || ICON_COLORS[DEFAULT_COLOR]
 
   return (
-    <Card className="rounded-2xl border-border/80 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-shadow duration-200 hover:shadow-md">
+    <Card className="rounded-md border-border/80 shadow-sm transition-shadow duration-200 hover:shadow-md">
       <CardContent className="p-5">
         <div className="flex items-start justify-between gap-3">
           <p className="text-sm text-muted-foreground">{title}</p>
           {Icon && (
-            <span className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl ${iconClass}`}>
+            <span className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md ${iconClass}`}>
               <Icon className="h-[18px] w-[18px]" />
             </span>
           )}

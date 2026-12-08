@@ -7,10 +7,10 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import {
-  Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader,
-  DialogTitle, DialogTrigger,
+  Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogForm,
+  DialogHeader, DialogTitle, DialogTrigger,
 } from '@/components/ui/dialog'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { SearchSelect } from '@/components/ui/select'
 import { PermissionsMatrixFields } from '@/components/team/PermissionsMatrixFields'
 import { ReadOnlyHint } from '@/components/common/ReadOnlyHint'
 
@@ -52,11 +52,12 @@ export function InviteMemberDialog({ actorRole, loading, onInvite }) {
         <Button><UserPlus />{t('inviteMember')}</Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-lg">
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <DialogForm onSubmit={handleSubmit}>
           <DialogHeader>
             <DialogTitle>{t('inviteMember')}</DialogTitle>
             <DialogDescription>{t('inviteLinkNotice')}</DialogDescription>
           </DialogHeader>
+          <DialogBody className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="invite-email">{t('email')}</Label>
             <Input
@@ -69,13 +70,15 @@ export function InviteMemberDialog({ actorRole, loading, onInvite }) {
           </div>
           <div className="space-y-2">
             <Label>{t('role')}</Label>
-            <Select value={role} onValueChange={handleRoleChange} disabled={actorRole === 'admin'}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="user">{t('roles.user')}</SelectItem>
-                {actorRole === 'owner' && <SelectItem value="admin">{t('roles.admin')}</SelectItem>}
-              </SelectContent>
-            </Select>
+            <SearchSelect
+              value={role}
+              onChange={handleRoleChange}
+              disabled={actorRole === 'admin'}
+              options={[
+                { value: 'user', label: t('roles.user') },
+                ...(actorRole === 'owner' ? [{ value: 'admin', label: t('roles.admin') }] : []),
+              ]}
+            />
           </div>
           <div className="space-y-2">
             <Label>{t('access')}</Label>
@@ -91,12 +94,13 @@ export function InviteMemberDialog({ actorRole, loading, onInvite }) {
               />
             </ReadOnlyHint>
           </div>
+          </DialogBody>
           <DialogFooter>
             <Button type="submit" disabled={loading || !email.trim()}>
               {loading ? t('sending') : t('sendInvitation')}
             </Button>
           </DialogFooter>
-        </form>
+        </DialogForm>
       </DialogContent>
     </Dialog>
   )

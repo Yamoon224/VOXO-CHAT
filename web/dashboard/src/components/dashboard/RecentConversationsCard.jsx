@@ -37,7 +37,7 @@ export function RecentConversationsCard({ conversations = [] }) {
             {recent.map((conversation) => (
               <div
                 key={conversation.id}
-                className="flex items-center justify-between gap-4 rounded-lg border border-gray-200 p-4"
+                className="flex items-center justify-between gap-4 rounded-md border border-gray-200 p-4"
               >
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium">

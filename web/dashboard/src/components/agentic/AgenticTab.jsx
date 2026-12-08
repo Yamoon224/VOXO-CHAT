@@ -85,11 +85,11 @@ export function AgenticTab({ chatbotSettings, updateSetting, saving, readOnly })
     </CardContent></SurfaceCard>
 
     <Tabs defaultValue="agents" className="space-y-4">
-      <TabsList className="h-auto flex-wrap justify-start gap-1 rounded-xl bg-muted/70 p-1">
-        <TabsTrigger value="agents" className="rounded-lg px-4 py-2">{t('tabAgents')}</TabsTrigger>
-        <TabsTrigger value="sources" className="rounded-lg px-4 py-2">{t('tabSources')}</TabsTrigger>
-        <TabsTrigger value="actions" className="rounded-lg px-4 py-2">{t('tabActions')}</TabsTrigger>
-        <TabsTrigger value="usage" className="rounded-lg px-4 py-2">{t('tabUsage')}</TabsTrigger>
+      <TabsList className="h-auto flex-wrap justify-start gap-1 rounded-md bg-muted/70 p-1">
+        <TabsTrigger value="agents" className="rounded-md px-4 py-2">{t('tabAgents')}</TabsTrigger>
+        <TabsTrigger value="sources" className="rounded-md px-4 py-2">{t('tabSources')}</TabsTrigger>
+        <TabsTrigger value="actions" className="rounded-md px-4 py-2">{t('tabActions')}</TabsTrigger>
+        <TabsTrigger value="usage" className="rounded-md px-4 py-2">{t('tabUsage')}</TabsTrigger>
       </TabsList>
       <TabsContent value="agents" className="mt-0 space-y-6">
     <AgentsPanel readOnly={readOnly} />

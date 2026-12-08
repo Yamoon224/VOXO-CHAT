@@ -74,7 +74,7 @@ export function WebsiteConfigReference() {
           </table>
         </div>
 
-        <p className="rounded-lg bg-gray-50 p-4 text-sm text-muted-foreground">
+        <p className="rounded-md bg-gray-50 p-4 text-sm text-muted-foreground">
           {t('configCmsFallbackIntro')}{' '}
           <code className="mx-1">data-tenant-id</code> {t('and')} <code className="mx-1">data-api-url</code>{' '}
           {t('configCmsFallbackAsAttributes')} <code>window.ChatBotConfig</code>{t('configCmsFallbackPriority')} <code>data-*</code>{t('configCmsFallbackThenUrl')}

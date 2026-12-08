@@ -1,13 +1,14 @@
 'use client'
 
 import { useState } from 'react'
-import { Loader2, Lock, Plus } from 'lucide-react'
+import { Loader2, Lock, Plus, PlugZap } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Alert } from '@/components/ui/alert'
 import { cn } from '@/lib/utils'
 import { TLS_TYPES, TYPES, TYPE_ORDER } from './constants'
+import { SearchSelect } from '@/components/ui/select'
 
 const EMPTY = { type: 'postgres', name: '', description: '', config: {}, credentials: {} }
 
@@ -23,7 +24,7 @@ function toPayload(form) {
   return { ...form, config }
 }
 
-export function NewConnectorForm({ busy, onCreate }) {
+export function NewConnectorForm({ busy, onCreate, onTest }) {
   const t = useTranslations('DataConnectors')
   const [form, setForm] = useState(EMPTY)
   const meta = TYPES[form.type]
@@ -34,7 +35,7 @@ export function NewConnectorForm({ busy, onCreate }) {
     if (await onCreate(toPayload(form))) setForm(EMPTY)
   }
 
-  return <form onSubmit={submit} className="space-y-4 rounded-xl border p-4">
+  return <form onSubmit={submit} className="space-y-4 rounded-md border p-4">
     <div><h3 className="font-medium">{t('newConnector')}</h3><p className="text-sm text-muted-foreground">{t('newConnectorHint')}</p></div>
 
     <div className="grid grid-cols-2 gap-2 md:grid-cols-3" role="radiogroup" aria-label={t('sourceType')}>
@@ -42,12 +43,12 @@ export function NewConnectorForm({ busy, onCreate }) {
         const Icon = TYPES[type].icon
         const selected = form.type === type
         return <button key={type} type="button" role="radio" aria-checked={selected} onClick={() => setForm({ ...EMPTY, type, name: form.name, description: form.description })}
-          className={cn('flex items-center gap-2 rounded-lg border p-3 text-left text-sm transition-colors hover:bg-muted', selected && 'border-primary bg-primary/5 ring-1 ring-primary')}>
+          className={cn('flex items-center gap-2 rounded-md border p-3 text-left text-sm transition-colors hover:bg-muted', selected && 'border-primary bg-primary/5 ring-1 ring-primary')}>
           <Icon className="h-4 w-4 shrink-0" /><span className="font-medium">{TYPES[type].label}</span>
         </button>
       })}
     </div>
-    <p className="rounded-lg bg-slate-50 p-3 text-xs text-slate-700">{t(`help_${form.type}`)}</p>
+    <p className="rounded-md bg-slate-50 p-3 text-xs text-slate-700">{t(`help_${form.type}`)}</p>
 
     <div className="grid gap-3 md:grid-cols-2">
       <label className="space-y-1 text-xs font-medium">{t('sourceName')}
@@ -61,16 +62,16 @@ export function NewConnectorForm({ busy, onCreate }) {
         <Input required={item.required} type={item.secret ? 'password' : 'text'} autoComplete="off" placeholder={item.placeholder} value={form[item.section][item.key] ?? ''} onChange={event => setField(item.section, item.key, event.target.value)} />
       </label>)}
       {TLS_TYPES.includes(form.type) && <label className="space-y-1 text-xs font-medium md:col-span-2">{t('field_tls')}
-        <select className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm" value={form.config.tls || 'verify'} onChange={event => setField('config', 'tls', event.target.value)}>
-          <option value="verify">{t('tls_verify')}</option>
-          <option value="selfsigned">{t('tls_selfsigned')}</option>
-          <option value="off">{t('tls_off')}</option>
-        </select>
+        <SearchSelect className="h-10 w-full" ariaLabel={t('field_tls')} value={form.config.tls || 'verify'} onChange={value => setField('config', 'tls', value)}
+          options={[{ value: 'verify', label: t('tls_verify') }, { value: 'selfsigned', label: t('tls_selfsigned') }, { value: 'off', label: t('tls_off') }]} />
         {(form.config.tls === 'selfsigned' || form.config.tls === 'off') && <span className="block font-normal text-amber-700">{t('tls_warning')}</span>}
       </label>}
     </div>
 
     <Alert variant="nutshell" className="text-xs">{t('createHint')}</Alert>
+    <div className="flex flex-wrap gap-2">
+    <Button type="button" variant="outline" disabled={busy} onClick={event => { if (event.currentTarget.form.reportValidity()) onTest(toPayload(form)) }}>{busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <PlugZap className="mr-2 h-4 w-4" />}{t('testConnection')}</Button>
     <Button type="submit" disabled={busy}>{busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Plus className="mr-2 h-4 w-4" />}{busy ? t('connecting') : t('addConnector')}</Button>
+    </div>
   </form>
 }

@@ -1,3 +1,13 @@
+// Le fournisseur d'embeddings dépend de l'environnement (clé directe ou OpenRouter) : on le fixe ici.
+// Sans OPENAI_DIRECT_KEY, pas d'embeddings.
+jest.mock('./embeddingClient', () => ({
+  createEmbeddingProvider: () => ({
+    client: process.env.OPENAI_DIRECT_KEY ? { embeddings: { create: jest.fn() } } : null,
+    model: 'text-embedding-3-small',
+    requestModel: 'text-embedding-3-small',
+  }),
+}));
+
 jest.mock('../models', () => ({
   sequelize: { query: jest.fn(), fn: jest.fn((name, value) => ({ name, value })) },
   KnowledgeBase: { findAll: jest.fn(), count: jest.fn() },

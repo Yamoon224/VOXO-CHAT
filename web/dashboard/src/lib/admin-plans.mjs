@@ -13,7 +13,8 @@
  * `unit` est déjà un libellé traduit (ex. `t('messagesUnit')`).
  */
 export function formatLimit(limit, unit, t) {
-  return limit === null || limit === undefined ? t('unlimited', { unit }) : `${limit} ${unit}`
+  if (limit === null || limit === undefined) return typeof t === 'function' ? t('unlimited', { unit }) : `∞ ${unit}`
+  return `${limit} ${unit}`
 }
 
 /** Résumé lisible des limites d'un forfait renvoyé par l'API. */

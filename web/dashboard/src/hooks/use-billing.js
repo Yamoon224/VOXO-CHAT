@@ -11,7 +11,7 @@ export function useBilling(enabled) {
   const [pendingRequest, setPendingRequest] = useState(null)
   const [loading, setLoading] = useState(false)
   const [submitting, setSubmitting] = useState(false)
-  const [currency, setCurrency] = useState('EUR')
+  const [currency, setCurrency] = useState('XOF')
 
   const load = useCallback(async () => {
     if (!enabled) return
@@ -21,7 +21,7 @@ export function useBilling(enabled) {
         tenantAPI.getPlans(), tenantAPI.getQuota(), supportAPI.getTickets(),
       ])
       setPlans(plansResponse.data.plans)
-      setCurrency(plansResponse.data.currency || 'EUR')
+      setCurrency(plansResponse.data.currency || 'XOF')
       setQuota(quotaResponse.data)
       setPendingRequest(ticketsResponse.data.tickets.find(ticket =>
         ticket.type === 'plan_change' && ['open', 'pending'].includes(ticket.status)) || null)

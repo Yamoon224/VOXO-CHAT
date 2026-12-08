@@ -27,6 +27,8 @@ const sendMessageSchema = Joi.object({
   
   // Jeton d'identité signé par le backend du client (rôle RBAC) ; vérifié côté serveur.
   identityToken: Joi.string().max(4096).optional().allow(''),
+  // Chat du dashboard : honoré seulement si la requête porte un jeton de connexion valide (voir le contrôleur).
+  dashboardTest: Joi.boolean().optional(),
   // Slug de l'agent à utiliser (sinon : agent déjà choisi dans la conversation, puis agent par défaut).
   agent: Joi.string().pattern(/^[a-z][a-z0-9_-]{0,47}$/).optional().allow(''),
 

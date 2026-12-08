@@ -70,7 +70,7 @@ export function TestingTab({
               <h4 className="font-semibold">Résultats des tests</h4>
 
               <div className="grid gap-3">
-                <div className="flex items-center justify-between p-3 border rounded-lg">
+                <div className="flex items-center justify-between p-3 border rounded-md">
                   <div className="flex items-center space-x-3">
                     {getStatusIcon(testResults.api?.status)}
                     <div>
@@ -83,7 +83,7 @@ export function TestingTab({
                   </Badge>
                 </div>
 
-                <div className="flex items-center justify-between p-3 border rounded-lg">
+                <div className="flex items-center justify-between p-3 border rounded-md">
                   <div className="flex items-center space-x-3">
                     {getStatusIcon(testResults.config?.status)}
                     <div>
@@ -96,7 +96,7 @@ export function TestingTab({
                   </Badge>
                 </div>
 
-                <div className="flex items-center justify-between p-3 border rounded-lg">
+                <div className="flex items-center justify-between p-3 border rounded-md">
                   <div className="flex items-center space-x-3">
                     {getStatusIcon(testResults.ai?.status)}
                     <div>

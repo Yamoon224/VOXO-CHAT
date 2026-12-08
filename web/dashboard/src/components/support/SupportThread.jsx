@@ -17,7 +17,7 @@ function MessageRow({ message, viewerType, locale, internalNoteLabel }) {
 
   if (isInternal) {
     return (
-      <div className="rounded-lg border border-amber-300 bg-amber-50 p-3">
+      <div className="rounded-md border border-amber-300 bg-amber-50 p-3">
         <div className="mb-1 flex items-center gap-2 text-xs font-medium text-amber-800">
           <Lock className="h-3 w-3" />
           {internalNoteLabel}
@@ -32,7 +32,7 @@ function MessageRow({ message, viewerType, locale, internalNoteLabel }) {
 
   return (
     <div className={`flex ${isMine ? 'justify-end' : 'justify-start'}`}>
-      <div className={`max-w-[80%] rounded-lg p-3 ${
+      <div className={`max-w-[80%] rounded-md p-3 ${
         isMine ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-900'
       }`}>
         <p className="whitespace-pre-wrap text-sm">{message.content}</p>

@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { formatPercent } from '@/lib/format.mjs'
+import { SearchSelect } from '@/components/ui/select'
 
 const MISSING_KEYS = {
   title: 'productMissingTitle', sku: 'productMissingSku', price: 'productMissingPrice',
@@ -126,11 +127,8 @@ export function CatalogProductCard({
       <Input disabled={locked} name="title" value={form.title} onChange={change} placeholder={t('productName')} />
       <div className="grid grid-cols-2 gap-2">
         <Input disabled={locked} name="sku" value={form.sku} onChange={change} placeholder={t('productSku')} />
-        <select disabled={locked} name="stockStatus" value={form.stockStatus} onChange={change} className="rounded-md border px-2 text-sm">
-          <option value="unknown">{t('productStockUnknown')}</option>
-          <option value="in_stock">{t('productStockIn')}</option>
-          <option value="out_of_stock">{t('productStockOut')}</option>
-        </select>
+        <SearchSelect disabled={locked} name="stockStatus" value={form.stockStatus} onChange={value => setForm(previous => ({ ...previous, stockStatus: value }))} className="h-9 text-sm"
+          options={[{ value: 'unknown', label: t('productStockUnknown') }, { value: 'in_stock', label: t('productStockIn') }, { value: 'out_of_stock', label: t('productStockOut') }]} />
         <Input disabled={locked} name="priceAmount" type="number" min="0" value={form.priceAmount} onChange={change} placeholder={t('productPrice')} />
         <Input disabled={locked} name="priceCurrency" maxLength={3} value={form.priceCurrency} onChange={change} placeholder="XOF" />
       </div>
@@ -151,9 +149,8 @@ export function CatalogProductCard({
         </Button>
       )}
       {!locked && collections.length > 1 && (
-        <select value={product.collectionId} onChange={event => onMove(product.id, event.target.value).catch(() => {})} className="w-full rounded-md border p-1 text-xs">
-          {collections.filter(collection => collection.status === 'draft').map(collection => <option key={collection.id} value={collection.id}>{collection.name}</option>)}
-        </select>
+        <SearchSelect value={product.collectionId} onChange={value => onMove(product.id, value).catch(() => {})} className="h-8 w-full text-xs"
+          options={collections.filter(collection => collection.status === 'draft').map(collection => ({ value: collection.id, label: collection.name }))} />
       )}
     </div>
   )

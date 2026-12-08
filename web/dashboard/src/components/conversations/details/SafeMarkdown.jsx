@@ -86,7 +86,7 @@ export function SafeMarkdown({ children, enabled = true }) {
       while (index < lines.length && !/^\s*```/.test(lines[index])) content.push(lines[index++])
       if (index < lines.length) index++
       blocks.push(
-        <pre key={`pre-${index}`} className="my-2 max-w-full overflow-x-auto rounded-lg bg-slate-950 p-3 text-slate-100">
+        <pre key={`pre-${index}`} className="my-2 max-w-full overflow-x-auto rounded-md bg-slate-950 p-3 text-slate-100">
           <code className="font-mono text-xs">{content.join('\n')}</code>
         </pre>
       )

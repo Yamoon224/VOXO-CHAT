@@ -154,13 +154,14 @@ export default function SettingsPage() {
               handleSaveCompany={handleSaveCompany}
               tenant={tenant}
               readOnly={tabs.isReadOnly('company')}
-            />
-            <ConversationExportRecipientsCard
-              recipients={conversationExportSettings.recipients}
-              saving={conversationExportSettings.saving}
-              onSave={conversationExportSettings.saveRecipients}
-              readOnly={tabs.isReadOnly('company')}
-            />
+            >
+              <ConversationExportRecipientsCard
+                recipients={conversationExportSettings.recipients}
+                saving={conversationExportSettings.saving}
+                onSave={conversationExportSettings.saveRecipients}
+                readOnly={tabs.isReadOnly('company')}
+              />
+            </CompanyTab>
           </TabsContent>
         )}
 

@@ -168,6 +168,17 @@ class MessengerService {
   }
 }
 
+// Message lisible pour une erreur de l'API Meta : un « Request failed with status code 401 » brut
+// ne dit pas quoi corriger.
+function describeError(error) {
+  const meta = error?.response?.data?.error;
+  const status = error?.response?.status;
+  if (status === 401 || meta?.code === 190) return 'Facebook a refusé le jeton d’accès de la Page (invalide, expiré ou révoqué). Générez un nouveau jeton de Page et enregistrez-le de nouveau.';
+  if (meta?.message) return meta.message;
+  return error?.message || 'Impossible de joindre Meta';
+}
+
 module.exports = new MessengerService();
 module.exports.splitText = splitText;
 module.exports.SUGGESTION_PREFIX = SUGGESTION_PREFIX;
+module.exports.describeError = describeError;

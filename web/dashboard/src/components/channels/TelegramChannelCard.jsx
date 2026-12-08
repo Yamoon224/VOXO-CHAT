@@ -48,7 +48,7 @@ export function TelegramChannelCard({ status, loading, onTest, onRegister, onDis
       <CardHeader>
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="rounded-lg bg-[#0088cc] p-2 text-white">
+            <div className="rounded-md bg-[#0088cc] p-2 text-white">
               <Send className="h-6 w-6" />
             </div>
             <div>
@@ -90,7 +90,7 @@ export function TelegramChannelCard({ status, loading, onTest, onRegister, onDis
         </div>
 
         {displayedBotInfo && (
-          <div className="flex items-center justify-between rounded-lg border border-dashed bg-gray-50 p-4">
+          <div className="flex items-center justify-between rounded-md border border-dashed bg-gray-50 p-4">
             <div className="flex items-center space-x-3">
               <div className="rounded-full border bg-white p-2">
                 <Bot className="h-5 w-5 text-[#0088cc]" />
@@ -109,7 +109,7 @@ export function TelegramChannelCard({ status, loading, onTest, onRegister, onDis
           <p className="text-xs text-red-600">{status.lastError}</p>
         )}
 
-        <div className="flex items-start space-x-3 rounded-lg bg-blue-50 p-4 text-sm text-blue-800">
+        <div className="flex items-start space-x-3 rounded-md bg-blue-50 p-4 text-sm text-blue-800">
           <ShieldCheck className="mt-0.5 h-5 w-5 flex-shrink-0" />
           <div>
             <p className="font-semibold">{t('howItWorks')}</p>

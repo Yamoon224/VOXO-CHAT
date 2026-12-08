@@ -5,13 +5,11 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
-  Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
+  Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogForm, DialogHeader, DialogTitle, DialogTrigger,
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import {
-  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
-} from '@/components/ui/select'
+import { SearchSelect } from '@/components/ui/select'
 import { describePlan, formatPrice } from '@/lib/admin-plans.mjs'
 
 /** Une date ISO → « YYYY-MM-DD », le format attendu par un input date. */
@@ -57,7 +55,7 @@ export function ChangePlanDialog({ tenant, plans, loading, onConfirm, trigger = 
         {trigger || <Button variant="outline" size="sm" disabled={loading}>{t('changePlan')}</Button>}
       </DialogTrigger>
       <DialogContent>
-        <form onSubmit={handleSubmit}>
+        <DialogForm onSubmit={handleSubmit}>
           <DialogHeader>
             <DialogTitle>{t('planOf', { name: tenant.name })}</DialogTitle>
             <DialogDescription>
@@ -65,19 +63,19 @@ export function ChangePlanDialog({ tenant, plans, loading, onConfirm, trigger = 
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-4 py-4">
+          <DialogBody className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="tenant-plan">{t('planLabel')}</Label>
-              <Select value={plan} onValueChange={setPlan} disabled={loading}>
-                <SelectTrigger id="tenant-plan"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  {plans.map((item) => (
-                    <SelectItem key={item.name} value={item.name}>
-                      {item.label} - {formatPrice(item.priceAmount, item.priceCurrency, locale)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <SearchSelect
+                id="tenant-plan"
+                value={plan}
+                onChange={setPlan}
+                disabled={loading}
+                options={plans.map((item) => ({
+                  value: item.name,
+                  label: `${item.label} - ${formatPrice(item.priceAmount, item.priceCurrency, locale)}`,
+                }))}
+              />
               <p className="text-sm text-muted-foreground">{describePlan(selected, t)}</p>
             </div>
 
@@ -94,7 +92,7 @@ export function ChangePlanDialog({ tenant, plans, loading, onConfirm, trigger = 
                 {t('expiryHint')}
               </p>
             </div>
-          </div>
+          </DialogBody>
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setOpen(false)}>{t('cancel')}</Button>
@@ -103,7 +101,7 @@ export function ChangePlanDialog({ tenant, plans, loading, onConfirm, trigger = 
               {t('save')}
             </Button>
           </DialogFooter>
-        </form>
+        </DialogForm>
       </DialogContent>
     </Dialog>
   )

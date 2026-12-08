@@ -18,12 +18,15 @@ const ACCEPT_PATTERN = /^(oui|ok|daccord|d'accord|yes)$/i;
 const DECLINE_PATTERN = /^(non|pas besoin|no)$/i;
 const OFFER_MESSAGE = 'Je ne peux pas vous répondre avec certitude. Souhaitez-vous parler à un conseiller ?';
 
-async function findOrCreateConversation(tenant, payload, requestMetadata) {
+async function findOrCreateConversation(tenant, payload, requestMetadata, dashboardUser = null) {
   // Le jeton est vérifié à chaque message (erreur 401 s'il est faux), mais le
   // rôle d'une conversation est figé à sa création : un changement de personne
   // connectée (sub différent, déconnexion, connexion) ouvre une NOUVELLE
   // conversation plutôt que de réutiliser des droits ou un historique.
-  const tokenIdentity = await identityService.verifyToken(tenant.id, payload.identityToken);
+  // Le chat du dashboard agit avec le rôle `admin` de l'utilisateur connecté ; les visiteurs passent par le jeton signé.
+  const tokenIdentity = dashboardUser
+    ? { role: 'admin', sub: `dashboard:${dashboardUser.id}`, claims: {}, verified: true }
+    : await identityService.verifyToken(tenant.id, payload.identityToken);
   let sessionId = payload.sessionId || uuidv4();
   let conversation = await Conversation.findOne({
     where: { tenantId: tenant.id, sessionId },
@@ -89,6 +92,7 @@ async function replayResponse(tenant, conversation, sessionId, clientMessageId, 
     sessionId,
     response: assistant.content,
     ...(assistant.metadata?.charts?.length && { charts: assistant.metadata.charts }),
+    ...(assistant.metadata?.dataAccessRestricted && { dataAccessRestricted: true }),
     userMessageId: clientMessageId,
     assistantMessageId: assistant.id,
     sources: assistant.metadata?.sources || [],
@@ -145,6 +149,7 @@ function createAssistantMessage(aiResponse, suggestions, userMessage, hasAttachm
       provider: 'chatgpt-nano',
       suggestions,
       ...(aiResponse.charts?.length && { charts: aiResponse.charts }),
+      ...(aiResponse.dataAccessRestricted && { dataAccessRestricted: true }),
       inReplyTo: userMessage.id,
       ...(hasAttachments && { usedVision: Boolean(aiResponse.usedVision) }),
     },
@@ -183,7 +188,7 @@ async function persistExchange({
   conversationEvents.publish(tenant.id, conversation.sessionId, { type: 'message', message: messages.at(-1) });
 }
 
-async function processMessage({ tenant, payload, requestMetadata = {} }) {
+async function processMessage({ tenant, payload, requestMetadata = {}, dashboardUser = null }) {
   const attachmentIds = payload.attachmentIds || [];
   const messageText = String(payload.message || '').trim();
   if (!messageText && attachmentIds.length === 0) {
@@ -196,7 +201,8 @@ async function processMessage({ tenant, payload, requestMetadata = {} }) {
   const { conversation, sessionId, identity } = await findOrCreateConversation(
     tenant,
     payload,
-    requestMetadata
+    requestMetadata,
+    dashboardUser
   );
   const agent = await resolveAgent(tenant, payload, conversation);
   // Rôles autorisés : le rôle vient de l'identité VÉRIFIÉE de la conversation, jamais du corps de la requête.
@@ -335,6 +341,7 @@ async function processMessage({ tenant, payload, requestMetadata = {} }) {
     sessionId,
     response: aiResponse.response,
     ...(aiResponse.charts?.length && { charts: aiResponse.charts }),
+    ...(aiResponse.dataAccessRestricted && { dataAccessRestricted: true }),
     userMessageId: userMessage.id,
     assistantMessageId: assistantMessage.id,
     sources: aiResponse.sources,

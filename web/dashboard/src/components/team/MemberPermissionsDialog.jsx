@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl'
 import { ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
-  Dialog, DialogContent, DialogDescription, DialogFooter,
+  Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter,
   DialogHeader, DialogTitle, DialogTrigger,
 } from '@/components/ui/dialog'
 import { PermissionsMatrixFields } from '@/components/team/PermissionsMatrixFields'
@@ -50,12 +50,14 @@ export function MemberPermissionsDialog({ member, loading, onConfirm }) {
           </DialogDescription>
         </DialogHeader>
 
-        <PermissionsMatrixFields
-          role={member.role}
-          value={permissions}
-          onChange={setPermissions}
-          disabled={loading}
-        />
+        <DialogBody>
+          <PermissionsMatrixFields
+            role={member.role}
+            value={permissions}
+            onChange={setPermissions}
+            disabled={loading}
+          />
+        </DialogBody>
 
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)} disabled={loading}>

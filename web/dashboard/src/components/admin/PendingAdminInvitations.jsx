@@ -14,7 +14,7 @@ export function PendingAdminInvitations({ invitations, loading, canWrite, onRese
         const expired = new Date(invitation.expiresAt) <= new Date()
 
         return (
-          <div key={invitation.id} className="flex flex-col gap-3 rounded-lg border p-3 sm:flex-row sm:items-center">
+          <div key={invitation.id} className="flex flex-col gap-3 rounded-md border p-3 sm:flex-row sm:items-center">
             <div className="min-w-0 flex-1">
               <p className="truncate font-medium">{invitation.email}</p>
               <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">

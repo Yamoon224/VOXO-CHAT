@@ -31,7 +31,7 @@ export function WebsiteQuickStart() {
 
         {/* Piège récurrent, documenté dans widget/README.md : une page ouverte
             en file:// a une origine opaque et les appels à l'API échouent. */}
-        <p className="rounded-lg bg-amber-50 p-4 text-sm text-amber-950">
+        <p className="rounded-md bg-amber-50 p-4 text-sm text-amber-950">
           {t('quickStartHttpsWarning')}{' '}
           <code>file://</code>{t('quickStartHttpsWarningTail')}
         </p>

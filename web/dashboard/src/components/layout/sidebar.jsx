@@ -55,7 +55,7 @@ export function Sidebar({ tenant, sidebarOpen, setSidebarOpen, collapsed = false
 
       <aside
         aria-label={t('openNavigation')}
-        className={`fixed inset-y-0 left-0 z-50 w-64 transform border-r bg-white transition-[transform,width] duration-300 ease-out ${collapsed ? 'lg:w-[4.5rem]' : ''} lg:inset-y-3 lg:left-3 lg:translate-x-0 lg:rounded-2xl lg:border lg:border-border/80 lg:shadow-[0_1px_3px_rgba(16,24,40,0.06)] ${sidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'}`}
+        className={`fixed inset-y-0 left-0 z-50 w-64 transform border-r bg-white transition-[transform,width] duration-300 ease-out ${collapsed ? 'lg:w-[4.5rem]' : ''} lg:inset-y-3 lg:left-3 lg:translate-x-0 lg:rounded-md lg:border lg:border-border/80 lg:shadow-md ${sidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'}`}
       >
         {onToggleCollapsed && (
           <button
@@ -68,10 +68,10 @@ export function Sidebar({ tenant, sidebarOpen, setSidebarOpen, collapsed = false
             {collapsed ? <ChevronsRight className="h-3.5 w-3.5" /> : <ChevronsLeft className="h-3.5 w-3.5" />}
           </button>
         )}
-        <div className="flex h-full flex-col overflow-hidden lg:rounded-2xl">
+        <div className="flex h-full flex-col overflow-hidden lg:rounded-md">
           <div className={`flex h-16 flex-shrink-0 items-center justify-between gap-2 px-4 ${collapsed ? 'lg:justify-center lg:px-0' : ''}`}>
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-primary to-indigo-500 shadow-sm">
+              <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-md bg-gradient-to-br from-primary to-indigo-500 shadow-sm">
                 {tenant?.logoUrl ? <img src={tenant.logoUrl} alt="" className="h-full w-full object-cover" /> : <Building2 className="h-[18px] w-[18px] text-white" />}
               </div>
               <div className={`min-w-0 leading-tight ${hide}`}>
@@ -79,7 +79,7 @@ export function Sidebar({ tenant, sidebarOpen, setSidebarOpen, collapsed = false
                 <p className="text-[11px] uppercase tracking-wide text-muted-foreground">{quota?.planLabel || tenant?.subscriptionPlan || t('free')}</p>
               </div>
             </div>
-            <button className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted lg:hidden" onClick={() => setSidebarOpen(false)} aria-label={t('closeNavigation')}>
+            <button className="rounded-md p-1.5 text-muted-foreground hover:bg-muted lg:hidden" onClick={() => setSidebarOpen(false)} aria-label={t('closeNavigation')}>
               <X className="h-5 w-5" />
             </button>
           </div>
@@ -100,7 +100,7 @@ export function Sidebar({ tenant, sidebarOpen, setSidebarOpen, collapsed = false
                         aria-current={isActive ? 'page' : undefined}
                         aria-label={collapsed ? label : undefined}
                         onClick={() => setSidebarOpen(false)}
-                        className={`group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${collapsed ? 'lg:justify-center lg:px-0 lg:py-2.5' : ''} ${isActive ? 'bg-primary/10 font-semibold text-primary' : 'text-foreground/70 hover:bg-muted hover:text-foreground'}`}
+                        className={`group relative flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors ${collapsed ? 'lg:justify-center lg:px-0 lg:py-2.5' : ''} ${isActive ? 'bg-primary/10 font-semibold text-primary' : 'text-foreground/70 hover:bg-muted hover:text-foreground'}`}
                       >
                         {isActive && <span className="absolute inset-y-1.5 left-0 w-[3px] rounded-r-full bg-primary" />}
                         {Icon && <Icon className={`h-[18px] w-[18px] flex-shrink-0 transition-colors ${isActive ? 'text-primary' : 'text-muted-foreground group-hover:text-foreground'}`} />}
@@ -126,12 +126,12 @@ export function Sidebar({ tenant, sidebarOpen, setSidebarOpen, collapsed = false
           {/* Consommation du forfait : rappel discret, la carte détaillée vit sur la page d'accueil. */}
           <div className="flex-shrink-0 p-3">
             {collapsed && percent !== null && (
-              <div className="hidden flex-col items-center gap-1 rounded-xl border bg-muted/50 py-2 lg:flex" title={`${t('messagesThisMonth')}: ${percent}%`}>
+              <div className="hidden flex-col items-center gap-1 rounded-md border bg-muted/50 py-2 lg:flex" title={`${t('messagesThisMonth')}: ${percent}%`}>
                 <span className={`text-[11px] font-semibold tabular-nums ${percent >= 90 ? 'text-red-600' : 'text-primary'}`}>{percent}%</span>
                 <Progress value={percent} className={`h-1 w-8 ${percent >= 90 ? '[&>div]:bg-red-500' : ''}`} />
               </div>
             )}
-            <div className={`rounded-xl border bg-muted/50 p-3 ${hide}`}>
+            <div className={`rounded-md border bg-muted/50 p-3 ${hide}`}>
               <div className="flex items-baseline justify-between gap-2">
                 <p className="text-xs font-medium text-foreground">{t('messagesThisMonth')}</p>
                 <span className="text-xs tabular-nums text-muted-foreground">

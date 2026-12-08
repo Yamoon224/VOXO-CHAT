@@ -38,7 +38,7 @@ export default function AdminLoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
         <div className="text-center">
-          <div className="mx-auto h-12 w-12 bg-slate-900 rounded-xl flex items-center justify-center">
+          <div className="mx-auto h-12 w-12 bg-slate-900 rounded-md flex items-center justify-center">
             <ShieldCheck className="h-7 w-7 text-white" />
           </div>
           <h1 className="mt-4 text-2xl font-semibold text-gray-900">Voxo Admin</h1>

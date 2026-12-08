@@ -12,7 +12,7 @@ async function connect(connector, credentials) {
   const { host, port = 27017, database, ssl, authSource } = connector.config;
   await resolvePublicAddress(host); // refuse les hôtes internes avant toute connexion
   const client = new MongoClient(`mongodb://${encodeURIComponent(host)}:${Number(port)}`, {
-    auth: credentials.user ? { username: credentials.user, password: credentials.password } : undefined,
+    auth: credentials.user ? { username: credentials.user, password: credentials.password ?? '' } : undefined,
     authSource: authSource || database,
     directConnection: true,
     tls: ssl !== false,

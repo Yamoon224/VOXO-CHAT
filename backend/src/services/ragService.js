@@ -1,7 +1,7 @@
-const OpenAI = require('openai');
 const { Op, QueryTypes } = require('sequelize');
 const config = require('../config/config');
 const { sequelize, KnowledgeBase, KnowledgeChunk } = require('../models');
+const { createEmbeddingProvider } = require('./embeddingClient');
 const chunkingService = require('./ragChunkingService');
 const textUtils = require('../utils/textUtils');
 
@@ -10,8 +10,9 @@ class RagService {
     this.embeddingModel = config.openai.embeddingModel || 'text-embedding-3-small';
     this.minSimilarity = config.rag?.minSimilarity ?? 0.35;
     this.defaultTopK = config.rag?.topK ?? 5;
-    const apiKey = process.env.OPENAI_DIRECT_KEY;
-    this.embeddingClient = apiKey ? new OpenAI({ apiKey }) : null;
+    const provider = createEmbeddingProvider();
+    this.embeddingClient = provider.client;
+    this.embeddingRequestModel = provider.requestModel;
   }
 
   isEmbeddingAvailable() {
@@ -22,7 +23,7 @@ class RagService {
     if (!this.embeddingClient) return null;
 
     const response = await this.embeddingClient.embeddings.create({
-      model: this.embeddingModel,
+      model: this.embeddingRequestModel || this.embeddingModel,
       input: text,
       encoding_format: 'float',
     });

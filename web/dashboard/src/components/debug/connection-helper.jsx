@@ -87,7 +87,7 @@ export function ConnectionHelper({ onClose, error }) {
               <h3 className="font-semibold text-lg">État des Services</h3>
               
               <div className="grid gap-3">
-                <div className="flex items-center justify-between p-3 border rounded-lg">
+                <div className="flex items-center justify-between p-3 border rounded-md">
                   <div className="flex items-center space-x-2">
                     {getStatusIcon(diagnosis.backendAccessible)}
                     <span className="font-medium">Serveur Backend</span>
@@ -95,7 +95,7 @@ export function ConnectionHelper({ onClose, error }) {
                   {getStatusBadge(diagnosis.backendAccessible)}
                 </div>
 
-                <div className="flex items-center justify-between p-3 border rounded-lg">
+                <div className="flex items-center justify-between p-3 border rounded-md">
                   <div className="flex items-center space-x-2">
                     {getStatusIcon(diagnosis.authTokenPresent)}
                     <span className="font-medium">Token d'Authentification</span>
@@ -103,7 +103,7 @@ export function ConnectionHelper({ onClose, error }) {
                   {getStatusBadge(diagnosis.authTokenPresent)}
                 </div>
 
-                <div className="flex items-center justify-between p-3 border rounded-lg">
+                <div className="flex items-center justify-between p-3 border rounded-md">
                   <div className="flex items-center space-x-2">
                     {getStatusIcon(diagnosis.tenantIdPresent)}
                     <span className="font-medium">ID Tenant</span>
@@ -118,7 +118,7 @@ export function ConnectionHelper({ onClose, error }) {
           {diagnosis?.suggestions?.length > 0 && (
             <div className="space-y-3">
               <h3 className="font-semibold text-lg">Solutions Recommandées</h3>
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <div className="bg-blue-50 border border-blue-200 rounded-md p-4">
                 <ol className="list-decimal list-inside space-y-2 text-sm">
                   {diagnosis.suggestions.map((suggestion, index) => (
                     <li key={index} className="text-blue-800">
@@ -136,7 +136,7 @@ export function ConnectionHelper({ onClose, error }) {
               <Terminal className="h-4 w-4 mr-2" />
               Commandes de Démarrage
             </h3>
-            <div className="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+            <div className="bg-gray-900 text-green-400 p-4 rounded-md font-mono text-sm">
               <div className="space-y-2">
                 <div># Dans le dossier backend :</div>
                 <div className="text-white">cd backend && npm run dev</div>
@@ -149,7 +149,7 @@ export function ConnectionHelper({ onClose, error }) {
           {/* Informations de configuration */}
           <div className="space-y-3">
             <h3 className="font-semibold text-lg">Configuration Actuelle</h3>
-            <div className="bg-gray-50 p-4 rounded-lg font-mono text-xs space-y-1">
+            <div className="bg-gray-50 p-4 rounded-md font-mono text-xs space-y-1">
               <div><strong>API URL:</strong> {process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api'}</div>
               <div><strong>Frontend URL:</strong> {process.env.NEXT_PUBLIC_FRONTEND_URL || 'http://localhost:3001'}</div>
               <div><strong>Environment:</strong> {process.env.NODE_ENV || 'development'}</div>

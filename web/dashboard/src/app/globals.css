@@ -45,7 +45,7 @@ html {
     --border: 220 16% 90%;
     --input: 220 16% 88%;
     --ring: 226 71% 52%;
-    --radius: 0.75rem;
+    --radius: 0.5rem; /* lg = 8px, md = 6px, sm = 4px : angles sobres */
   }
 
   .dark {
@@ -122,7 +122,7 @@ html {
 
   /* Styles personnalisés pour le chatbot */
   .chat-bubble {
-    @apply rounded-2xl px-4 py-2 max-w-xs break-words shadow-sm;
+    @apply rounded-md px-4 py-2 max-w-xs break-words shadow-sm;
   }
 
   .chat-bubble-user {

@@ -5,8 +5,10 @@ import { useTranslations } from 'next-intl'
 import { useFormatters } from '@/hooks/use-format'
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle
 } from '@/components/ui/dialog'
@@ -27,7 +29,7 @@ export function ViewKnowledgeDialog({
   const { preview, error } = useKnowledgePreview(selectedItem, isOpen)
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-4xl">
         <DialogHeader>
           <DialogTitle>{selectedItem?.title}</DialogTitle>
           <DialogDescription>
@@ -35,58 +37,59 @@ export function ViewKnowledgeDialog({
           </DialogDescription>
         </DialogHeader>
 
-        {selectedItem && (
-          <div className="space-y-4">
-            <OriginalFilePreview preview={preview} error={error} />
-            <div className="p-4 bg-gray-50 rounded-lg">
-              <p className="text-sm text-gray-700 whitespace-pre-wrap">
-                {selectedItem.fullContent || selectedItem.content}
-              </p>
-            </div>
-
-            {selectedItem.sourceUrl && (
-              <div>
-                <Label>{t('viewSourceUrl')}</Label>
-                <p className="text-sm text-blue-600 break-all">
-                  <a href={selectedItem.sourceUrl} target="_blank" rel="noopener noreferrer">
-                    {selectedItem.sourceUrl}
-                  </a>
+        <DialogBody>
+          {selectedItem && (
+            <div className="space-y-4">
+              <OriginalFilePreview preview={preview} error={error} />
+              <div className="p-4 bg-gray-50 rounded-md">
+                <p className="text-sm text-gray-700 whitespace-pre-wrap">
+                  {selectedItem.fullContent || selectedItem.content}
                 </p>
               </div>
-            )}
 
-            {selectedItem.tags && selectedItem.tags.length > 0 && (
-              <div>
-                <Label>{t('viewTags')}</Label>
-                <div className="flex flex-wrap gap-2 mt-2">
-                  {selectedItem.tags.map((tag, index) => (
-                    <Badge key={index} variant="secondary">
-                      <Tag className="h-3 w-3 mr-1" />
-                      {tag}
-                    </Badge>
-                  ))}
+              {selectedItem.sourceUrl && (
+                <div>
+                  <Label>{t('viewSourceUrl')}</Label>
+                  <p className="text-sm text-blue-600 break-all">
+                    <a href={selectedItem.sourceUrl} target="_blank" rel="noopener noreferrer">
+                      {selectedItem.sourceUrl}
+                    </a>
+                  </p>
+                </div>
+              )}
+
+              {selectedItem.tags && selectedItem.tags.length > 0 && (
+                <div>
+                  <Label>{t('viewTags')}</Label>
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    {selectedItem.tags.map((tag, index) => (
+                      <Badge key={index} variant="secondary">
+                        <Tag className="h-3 w-3 mr-1" />
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div>
+                  <Label>{t('viewCreatedAt')}</Label>
+                  <p className="text-gray-600">
+                    {dateTime(selectedItem.createdAt)}
+                  </p>
+                </div>
+                <div>
+                  <Label>{t('viewUpdatedAt')}</Label>
+                  <p className="text-gray-600">
+                    {dateTime(selectedItem.updatedAt)}
+                  </p>
                 </div>
               </div>
-            )}
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-              <div>
-                <Label>{t('viewCreatedAt')}</Label>
-                <p className="text-gray-600">
-                  {dateTime(selectedItem.createdAt)}
-                </p>
-              </div>
-              <div>
-                <Label>{t('viewUpdatedAt')}</Label>
-                <p className="text-gray-600">
-                  {dateTime(selectedItem.updatedAt)}
-                </p>
-              </div>
             </div>
-          </div>
-        )}
-
-        <div className="flex justify-end space-x-2 pt-4 border-t">
+          )}
+        </DialogBody>
+        <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             {t('close')}
           </Button>
@@ -99,7 +102,7 @@ export function ViewKnowledgeDialog({
               {t('itemEdit')}
             </Button>
           )}
-        </div>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   )

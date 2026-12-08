@@ -35,8 +35,8 @@ export function ChatbotPreview({ settings, devicePreview, setDevicePreview }) {
         </div>
       </div>
 
-      <div className="rounded-lg border bg-gradient-to-br from-gray-50 to-gray-100 p-6">
-        <div className={`mx-auto flex h-[520px] flex-col overflow-hidden border border-slate-200 bg-white shadow-xl ${devicePreview === 'mobile' ? 'w-[280px] rounded-none' : 'w-full max-w-[380px] rounded-2xl'}`}>
+      <div className="rounded-md border bg-gradient-to-br from-gray-50 to-gray-100 p-6">
+        <div className={`mx-auto flex h-[520px] flex-col overflow-hidden border border-slate-200 bg-white shadow-xl ${devicePreview === 'mobile' ? 'w-[280px] rounded-none' : 'w-full max-w-[380px] rounded-md'}`}>
           <div className="flex h-14 shrink-0 items-center gap-2.5 border-b border-slate-200 px-3">
             <div className="relative grid h-9 w-9 place-items-center rounded-full text-xs font-bold" style={{ backgroundColor: accent.soft, color: accent.text }}>
               {avatar ? <img src={avatar} alt="" className="h-full w-full rounded-full object-cover" /> : <Bot className="h-4 w-4" />}
@@ -46,13 +46,13 @@ export function ChatbotPreview({ settings, devicePreview, setDevicePreview }) {
               <p className="truncate text-sm font-semibold text-slate-900">{settings.name}</p>
               <p className="text-[11px] text-slate-500">{t('aiAssistant')}</p>
             </div>
-            <button className="grid h-8 w-8 place-items-center rounded-lg text-slate-500" disabled><Minus className="h-4 w-4" /></button>
-            <button className="grid h-8 w-8 place-items-center rounded-lg text-slate-500" disabled><X className="h-4 w-4" /></button>
+            <button className="grid h-8 w-8 place-items-center rounded-md text-slate-500" disabled><Minus className="h-4 w-4" /></button>
+            <button className="grid h-8 w-8 place-items-center rounded-md text-slate-500" disabled><X className="h-4 w-4" /></button>
           </div>
           <div className="flex-1 space-y-3 overflow-hidden bg-slate-50 p-3">
             <div className="flex items-end gap-2">
               <div className="grid h-7 w-7 shrink-0 place-items-center overflow-hidden rounded-full text-[10px] font-bold" style={{ backgroundColor: accent.soft, color: accent.text }}>{avatar ? <img src={avatar} alt="" className="h-full w-full object-cover" /> : 'AI'}</div>
-              <div className="max-w-[82%] rounded-2xl rounded-bl-md border border-slate-200 bg-white p-3 text-xs text-slate-700 shadow-sm">
+              <div className="max-w-[82%] rounded-md rounded-bl-md border border-slate-200 bg-white p-3 text-xs text-slate-700 shadow-sm">
                 <div className="mb-1.5 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide" style={{ color: accent.text }}><Sparkles className="h-3 w-3" />{t('welcome')}</div>
                 {settings.welcomeMessage}
               </div>
@@ -61,14 +61,14 @@ export function ChatbotPreview({ settings, devicePreview, setDevicePreview }) {
               {[t('sampleServices'), t('samplePricing'), t('sampleContact')].map(label => <span key={label} className="whitespace-nowrap rounded-full border bg-white px-2.5 py-1.5 text-[10px] text-slate-600">{label}</span>)}
             </div>
             <div className="flex justify-end">
-              <div className="max-w-[75%] rounded-2xl rounded-br-md px-3 py-2 text-xs" style={{ backgroundColor: accent.solid, color: '#fff' }}>{t('sampleMessage')}</div>
+              <div className="max-w-[75%] rounded-md rounded-br-md px-3 py-2 text-xs" style={{ backgroundColor: accent.solid, color: '#fff' }}>{t('sampleMessage')}</div>
             </div>
           </div>
           <div className="shrink-0 bg-white p-2.5">
-            <div className="flex items-center gap-1.5 rounded-2xl border border-slate-200 p-1 shadow-sm">
-              <button className="grid h-9 w-9 place-items-center rounded-xl text-slate-500" disabled><MoreHorizontal className="h-4 w-4" /></button>
+            <div className="flex items-center gap-1.5 rounded-md border border-slate-200 p-1 shadow-sm">
+              <button className="grid h-9 w-9 place-items-center rounded-md text-slate-500" disabled><MoreHorizontal className="h-4 w-4" /></button>
               {settings.options?.features?.attachments && (
-                <button className="grid h-9 w-9 place-items-center rounded-xl text-slate-500" disabled aria-label={t('attachFile')}><Paperclip className="h-4 w-4" /></button>
+                <button className="grid h-9 w-9 place-items-center rounded-md text-slate-500" disabled aria-label={t('attachFile')}><Paperclip className="h-4 w-4" /></button>
               )}
               <span className="flex-1 px-1 text-xs text-slate-400">{t('writeMessage')}</span>
               <button className="grid h-9 w-9 place-items-center rounded-full" style={{ backgroundColor: accent.solid, color: '#fff' }} disabled><Send className="h-4 w-4" /></button>

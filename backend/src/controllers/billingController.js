@@ -4,7 +4,7 @@ const { successResponse } = require('../utils/responseUtils');
 
 const getPlans = async (req, res, next) => {
   try {
-    const currency = req.tenant?.settings?.billing?.currency || 'EUR';
+    const currency = req.tenant?.settings?.billing?.currency || 'XOF';
     successResponse(res, { plans: await planService.listPlans(), currency }, 'Forfaits récupérés avec succès');
   } catch (error) { next(error); }
 };

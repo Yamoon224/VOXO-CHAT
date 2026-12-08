@@ -23,10 +23,10 @@ export function ConnectorCard({ connector, busy, readOnly, onSavePolicy, onRefre
   const tableCount = Object.keys(connector.resources).length
   const refreshed = connector.schemaRefreshedAt && new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'fr-FR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(connector.schemaRefreshedAt))
 
-  return <div className={`rounded-xl border ${connector.isActive ? '' : 'opacity-70'}`}>
+  return <div className={`rounded-md border ${connector.isActive ? '' : 'opacity-70'}`}>
     <div className="flex flex-wrap items-center gap-3 p-4">
       <button type="button" className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-expanded={open} onClick={() => setOpen(value => !value)}>
-        <div className="rounded-lg bg-slate-100 p-2"><Icon className="h-5 w-5" /></div>
+        <div className="rounded-md bg-slate-100 p-2"><Icon className="h-5 w-5" /></div>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2"><strong className="truncate">{connector.name}</strong><Badge variant="outline">{meta.label}</Badge>
             {stats.tables === 0 ? <Badge variant="outline" className="border-amber-300 text-amber-800">{t('noAccessBadge')}</Badge> : <Badge variant="secondary">{t('accessBadge', { tables: stats.tables, roles: stats.roles.length })}</Badge>}</div>
@@ -47,7 +47,7 @@ export function ConnectorCard({ connector, busy, readOnly, onSavePolicy, onRefre
         : <>
           {stats.tables === 0 && !dirty && <Alert variant="warning">{t('denyByDefault')}</Alert>}
           <AccessPolicyEditor resources={connector.resources} policy={policy} onChange={setPolicy} readOnly={readOnly} onError={onError} />
-          {!readOnly && <div className={`sticky bottom-2 flex items-center justify-between gap-3 rounded-lg border bg-background/95 p-3 shadow-sm backdrop-blur ${dirty ? 'border-amber-300' : ''}`}>
+          {!readOnly && <div className={`sticky bottom-2 flex items-center justify-between gap-3 rounded-md border bg-background/95 p-3 shadow-sm backdrop-blur ${dirty ? 'border-amber-300' : ''}`}>
             <span className="text-xs text-muted-foreground">{dirty ? t('unsaved') : t('upToDate')}</span>
             <div className="flex gap-2">
               <Button size="sm" variant="ghost" disabled={!dirty || busy} onClick={() => setPolicy(connector.accessPolicy || { resources: {} })}><RotateCcw className="mr-1 h-3.5 w-3.5" />{t('discard')}</Button>

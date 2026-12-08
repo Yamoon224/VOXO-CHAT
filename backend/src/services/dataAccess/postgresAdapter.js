@@ -15,7 +15,7 @@ async function connect(connector, credentials) {
     port: Number(port),
     database,
     user: credentials.user,
-    password: credentials.password,
+    password: credentials.password ?? '',
     connectionTimeoutMillis: 5000,
     statement_timeout: STATEMENT_TIMEOUT_MS,
     query_timeout: STATEMENT_TIMEOUT_MS + 1000,

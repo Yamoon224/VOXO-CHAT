@@ -44,13 +44,13 @@ export function Header({ user, setSidebarOpen, handleLogout }) {
 
   return (
     <div className="sticky top-0 z-30 px-3 pt-3 lg:pl-0">
-      <div className="rounded-2xl border border-border/80 bg-white/85 shadow-[0_1px_3px_rgba(16,24,40,0.06)] backdrop-blur supports-[backdrop-filter]:bg-white/75">
+      <div className="rounded-md border border-border/80 bg-white/85 shadow-md backdrop-blur supports-[backdrop-filter]:bg-white/75">
       {/* `flex-wrap` + hauteur minimale : sur petit écran les contrôles passent
           à la ligne au lieu de déborder. */}
       <div className="flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2 px-4 sm:px-6 lg:px-8">
         {/* Mobile menu button */}
         <button
-          className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted lg:hidden"
+          className="rounded-md p-1.5 text-muted-foreground hover:bg-muted lg:hidden"
           onClick={() => setSidebarOpen(true)}
           aria-label={tp('openMenu')}
         >
@@ -64,13 +64,13 @@ export function Header({ user, setSidebarOpen, handleLogout }) {
         <button
           type="button"
           onClick={() => setPaletteOpen(true)}
-          className="hidden h-9 items-center gap-2 rounded-lg border bg-background px-3 text-sm text-muted-foreground shadow-sm transition-colors hover:border-primary/30 hover:text-foreground md:flex"
+          className="hidden h-9 items-center gap-2 rounded-md border bg-background px-3 text-sm text-muted-foreground shadow-sm transition-colors hover:border-primary/30 hover:text-foreground md:flex"
         >
           <Search className="h-4 w-4" />
           <span>{tp('trigger')}</span>
           <kbd className="ml-6 rounded border bg-muted px-1.5 py-0.5 text-[10px]">Ctrl K</kbd>
         </button>
-        <button type="button" onClick={() => setPaletteOpen(true)} className="rounded-lg p-2 text-muted-foreground hover:bg-muted md:hidden" aria-label={tp('trigger')}>
+        <button type="button" onClick={() => setPaletteOpen(true)} className="rounded-md p-2 text-muted-foreground hover:bg-muted md:hidden" aria-label={tp('trigger')}>
           <Search className="h-5 w-5" />
         </button>
         <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
@@ -83,7 +83,7 @@ export function Header({ user, setSidebarOpen, handleLogout }) {
           {/* User menu */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="flex h-auto items-center space-x-2 rounded-xl px-2 py-1.5 hover:bg-muted">
+              <Button variant="ghost" className="flex h-auto items-center space-x-2 rounded-md px-2 py-1.5 hover:bg-muted">
                 <Avatar className="h-8 w-8">
                   {user?.avatarUrl && <AvatarImage src={user.avatarUrl} alt="" />}
                   <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">

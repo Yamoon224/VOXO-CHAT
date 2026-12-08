@@ -17,12 +17,18 @@ export function AgentCard({ agent, connectors, actions, busy, readOnly, defaultO
   const [open, setOpen] = useState(defaultOpen)
   const [draft, setDraft] = useState(() => draftFromAgent(agent))
   const dirty = JSON.stringify(draft) !== JSON.stringify(draftFromAgent(agent))
-  const toggle = (key, id) => setDraft(current => ({ ...current, [key]: current[key].includes(id) ? current[key].filter(value => value !== id) : [...current[key], id] }))
+  const toggle = (key, id) => setDraft(current => {
+    const adding = !current[key].includes(id)
+    const next = { ...current, [key]: adding ? [...current[key], id] : current[key].filter(value => value !== id) }
+    // Une source ajoutée n'expose aucune table tant qu'on ne les coche pas.
+    if (key === 'connectorIds' && adding && !current.resources[id]) next.resources = { ...current.resources, [id]: [] }
+    return next
+  })
 
-  return <div className={`rounded-2xl border bg-card shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-shadow hover:shadow-md ${agent.isActive ? '' : 'opacity-70'}`}>
+  return <div className={`rounded-md border bg-card shadow-sm transition-shadow hover:shadow-md ${agent.isActive ? '' : 'opacity-70'}`}>
     <div className="flex flex-wrap items-center gap-3 p-4">
       <button type="button" className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-expanded={open} onClick={() => setOpen(value => !value)}>
-        <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-indigo-500 text-sm font-semibold text-white shadow-sm" aria-hidden="true">
+        <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-primary to-indigo-500 text-sm font-semibold text-white shadow-sm" aria-hidden="true">
           {agent.name.trim().slice(0, 2).toUpperCase()}
           <span className={`absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white ${agent.isActive ? 'bg-emerald-500' : 'bg-slate-300'}`} />
         </span>
@@ -61,7 +67,7 @@ export function AgentCard({ agent, connectors, actions, busy, readOnly, defaultO
 
       <AgentAccessSection draft={draft} setDraft={setDraft} connectors={connectors} readOnly={readOnly} />
 
-      <div className="rounded-xl border border-dashed bg-background p-3 text-xs text-muted-foreground">{t('usage', { slug: agent.slug })}</div>
+      <div className="rounded-md border border-dashed bg-background p-3 text-xs text-muted-foreground">{t('usage', { slug: agent.slug })}</div>
       {!readOnly && <div className="flex justify-end"><Button disabled={busy || !dirty || !draft.name.trim()} onClick={() => onSave(agent, payloadFromDraft(draft))}><Save className="mr-2 h-4 w-4" />{t('save')}</Button></div>}
     </div>}
   </div>

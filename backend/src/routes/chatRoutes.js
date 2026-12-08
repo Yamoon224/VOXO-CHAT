@@ -21,6 +21,7 @@ const {
   emailConversationPdf,
 } = require('../controllers/conversationExportController');
 const { authenticate, optionalAuth } = require('../middleware/authMiddleware');
+const dashboardChat = require('../controllers/dashboardChatController');
 const { computeTenantFeatures } = require('../services/tenantFeatureFlags');
 const { requirePermission } = require('../middleware/permissionMiddleware');
 const { validate } = require('../middleware/validationMiddleware');
@@ -129,6 +130,10 @@ router.get('/conversation/:sessionId',
   validate(chatValidators.getHistorySchema),
   getConversationHistory
 );
+
+// Historique du Chat du dashboard (conversations de l'utilisateur connecté) et archivage.
+router.get('/dashboard-sessions', canReadConversations, dashboardChat.list);
+router.patch('/dashboard-sessions/:sessionId/archive', canWriteConversations, dashboardChat.setArchived);
 
 // Lister toutes les conversations
 router.get('/conversations',
