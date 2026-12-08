@@ -15,6 +15,16 @@ export const TYPES = {
   google_sheets: { label: 'Google Sheets', icon: FileSpreadsheet, fields: [field('spreadsheetId', 'config', '1AbC…'), field('apiKey', 'credentials', 'AIza…', { secret: true })] },
 }
 
+// Couleur d'accent de l'icône de chaque type de source.
+export const TYPE_COLORS = {
+  postgres: 'text-sky-700',
+  mysql: 'text-orange-600',
+  mongodb: 'text-green-600',
+  airtable: 'text-amber-500',
+  notion: 'text-slate-900',
+  google_sheets: 'text-emerald-600'
+}
+
 export const TYPE_ORDER = Object.keys(TYPES)
 
 // Rôles proposés par défaut dans l'éditeur (saisie libre toujours possible).

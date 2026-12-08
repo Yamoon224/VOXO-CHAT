@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { Bot, BookOpen, Loader2, Plus, Save, Trash2 } from 'lucide-react'
+import { Activity, Bot, BookOpen, Database, Loader2, Plus, Save, Trash2, Webhook } from 'lucide-react'
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { tenantAPI } from '@/lib/api'
@@ -85,11 +85,11 @@ export function AgenticTab({ chatbotSettings, updateSetting, saving, readOnly })
     </CardContent></SurfaceCard>
 
     <Tabs defaultValue="agents" className="space-y-4">
-      <TabsList className="h-auto flex-wrap justify-start gap-1 rounded-md bg-muted/70 p-1">
-        <TabsTrigger value="agents" className="rounded-md px-4 py-2">{t('tabAgents')}</TabsTrigger>
-        <TabsTrigger value="sources" className="rounded-md px-4 py-2">{t('tabSources')}</TabsTrigger>
-        <TabsTrigger value="actions" className="rounded-md px-4 py-2">{t('tabActions')}</TabsTrigger>
-        <TabsTrigger value="usage" className="rounded-md px-4 py-2">{t('tabUsage')}</TabsTrigger>
+      <TabsList className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-4 rounded-md bg-muted/70 p-1">
+        <TabsTrigger value="agents" className="w-full rounded-md px-4 py-2"><Bot className="mr-2 h-4 w-4" />{t('tabAgents')}</TabsTrigger>
+        <TabsTrigger value="sources" className="w-full rounded-md px-4 py-2"><Database className="mr-2 h-4 w-4" />{t('tabSources')}</TabsTrigger>
+        <TabsTrigger value="actions" className="w-full rounded-md px-4 py-2"><Webhook className="mr-2 h-4 w-4" />{t('tabActions')}</TabsTrigger>
+        <TabsTrigger value="usage" className="w-full rounded-md px-4 py-2"><Activity className="mr-2 h-4 w-4" />{t('tabUsage')}</TabsTrigger>
       </TabsList>
       <TabsContent value="agents" className="mt-0 space-y-6">
     <AgentsPanel readOnly={readOnly} />
