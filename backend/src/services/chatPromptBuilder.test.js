@@ -78,11 +78,11 @@ describe('buildMessages', () => {
     expect(prompt).toContain("évite notamment « il est possible que »");
   });
 
-  test('répond brièvement aux demandes de catalogue et oriente vers un conseiller', () => {
+  test('répond brièvement aux demandes de catalogue et signale un besoin non listé', () => {
     const prompt = buildPrompt();
 
     expect(prompt).toContain("c'est le seul actuellement référencé");
-    expect(prompt).toContain('propose de passer commande ou de contacter un conseiller');
+    expect(prompt).toContain('propose de passer commande ; pour un besoin non listé, réponds avec le MESSAGE INFORMATION INDISPONIBLE');
     expect(prompt).toContain('1 à 3 phrases courtes et moins de 80 mots');
     expect(prompt).toContain('Réponds comme un conseiller humain');
   });
@@ -104,6 +104,14 @@ describe('buildMessages', () => {
   test('socialOnly force explicitement la branche 1', () => {
     expect(buildPrompt({ socialOnly: true })).toContain('applique la branche 1');
     expect(buildPrompt({ socialOnly: false })).not.toContain('applique la branche 1');
+  });
+
+  test('une information absente reçoit le message standard, sans renvoi vers un conseiller', () => {
+    const prompt = buildPrompt();
+    expect(prompt).toContain('Nous ne disposons pas encore de ces informations. Dès qu’elles seront disponibles, nous vous les enverrons par mail. Merci pour votre patience.');
+    expect(prompt).toContain('réponds avec le MESSAGE INFORMATION INDISPONIBLE');
+    expect(prompt).not.toMatch(/propose de contacter un conseiller/);
+    expect(prompt).not.toMatch(/ou de contacter un conseiller/);
   });
 
   test('une salutation reste générique : aucun sujet précis proposé', () => {
