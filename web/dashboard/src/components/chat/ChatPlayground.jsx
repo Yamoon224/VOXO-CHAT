@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowUp, Bot, Check, Copy, History, Pencil, RotateCcw, Sparkles, Trash2, User } from 'lucide-react'
+import { ArrowUp, Bot, Check, Copy, History, Pencil, RotateCcw, Sparkles, User } from 'lucide-react'
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { chatAPI, tenantAPI } from '@/lib/api'
@@ -98,24 +98,6 @@ export function ChatPlayground() {
   }
   // Modifier un message envoyé : le texte revient dans la zone de saisie pour être corrigé puis renvoyé.
   const editMessage = content => { setInput(content); inputRef.current?.focus() }
-  // Supprime un message : côté serveur (il quitte aussi le contexte de l'IA), puis à l'écran.
-  // Conversation pas encore enregistrée (404) : on retire simplement le message de l'écran.
-  const deleteMessage = async (index) => {
-    if (sending) return
-    const target = messages[index]
-    if (!target) return
-    try {
-      const occurrence = messages.slice(0, index).filter(item => item.role === target.role && item.content === target.content).length
-      await chatAPI.deleteDashboardMessage(sessionId, { role: target.role, content: target.content, occurrence })
-    } catch (error) {
-      // Le client API renvoie une Error enrichie (status, code), pas la réponse axios brute.
-      if (error?.code !== 'CONVERSATION_NOT_FOUND' && error?.code !== 'MESSAGE_NOT_FOUND') {
-        toast.error(error.message || t('deleteFailed'))
-        return
-      }
-    }
-    setMessages(list => list.filter((_, position) => position !== index))
-  }
   const reset = useCallback(() => { setMessages([]); setSessionId(newSessionId()); setInput('') }, [])
 
   // Rouvre une conversation de l'historique : mêmes messages, même sessionId (le fil continue côté serveur).
@@ -177,7 +159,6 @@ export function ChatPlayground() {
       onOpen={openSession}
       onNew={() => { reset(); setHistoryOpen(false) }}
       onArchived={archivedId => { if (archivedId === sessionId) reset() }}
-      onDeleted={deletedId => { if (deletedId === sessionId) reset() }}
     />
     <SurfaceCard className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b bg-muted/30 px-4 py-3">
@@ -243,9 +224,6 @@ export function ChatPlayground() {
                     <Pencil className="h-3.5 w-3.5" />{t('editMessage')}
                   </button>
                 )}
-                <button type="button" disabled={sending} onClick={() => deleteMessage(i)} className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs text-muted-foreground hover:bg-red-50 hover:text-red-600 disabled:opacity-50" aria-label={t('deleteMessage')} title={t('deleteMessage')}>
-                  <Trash2 className="h-3.5 w-3.5" />{t('deleteMessage')}
-                </button>
               </div>
               </div>
             </div>

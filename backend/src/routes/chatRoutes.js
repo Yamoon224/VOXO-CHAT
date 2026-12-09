@@ -134,8 +134,6 @@ router.get('/conversation/:sessionId',
 // Historique du Chat du dashboard (conversations de l'utilisateur connecté) et archivage.
 router.get('/dashboard-sessions', canReadConversations, dashboardChat.list);
 router.patch('/dashboard-sessions/:sessionId/archive', canWriteConversations, dashboardChat.setArchived);
-router.delete('/dashboard-sessions/:sessionId/messages', canWriteConversations, dashboardChat.removeMessage);
-router.delete('/dashboard-sessions/:sessionId', canWriteConversations, dashboardChat.removeSession);
 
 // Lister toutes les conversations
 router.get('/conversations',

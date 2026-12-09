@@ -1,24 +1,20 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Archive, ArchiveRestore, Loader2, MessageSquarePlus, Search, Trash2 } from 'lucide-react'
+import { Archive, ArchiveRestore, Loader2, MessageSquarePlus, Search } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { chatAPI } from '@/lib/api'
 import { useToast } from '@/hooks/use-toast'
 import { useTimeAgo } from '@/hooks/use-format'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import {
-  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
-  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
-} from '@/components/ui/alert-dialog'
 import { cn } from '@/lib/utils'
 
 /**
  * Historique des conversations du Chat : actives ou archivées, recherche, ouverture et archivage.
  * `refreshKey` change à chaque message envoyé pour relire la liste.
  */
-export function ChatHistory({ currentSessionId, refreshKey, onOpen, onNew, onArchived, onDeleted, className }) {
+export function ChatHistory({ currentSessionId, refreshKey, onOpen, onNew, onArchived, className }) {
   const t = useTranslations('ChatPage')
   const timeAgo = useTimeAgo()
   const { toast } = useToast()
@@ -26,8 +22,6 @@ export function ChatHistory({ currentSessionId, refreshKey, onOpen, onNew, onArc
   const [sessions, setSessions] = useState([])
   const [loading, setLoading] = useState(true)
   const [query, setQuery] = useState('')
-  const [toDelete, setToDelete] = useState(null)
-  const [deleting, setDeleting] = useState(false)
 
   const load = useCallback(async () => {
     try {
@@ -52,24 +46,6 @@ export function ChatHistory({ currentSessionId, refreshKey, onOpen, onNew, onArc
       if (!session.archived) onArchived?.(session.sessionId)
     } catch (error) {
       toast.error(error.message || t('archiveFailed'))
-    }
-  }
-
-  // Suppression définitive (irréversible), confirmée par une boîte de dialogue.
-  const confirmDelete = async event => {
-    event.preventDefault()
-    if (!toDelete || deleting) return
-    setDeleting(true)
-    try {
-      await chatAPI.deleteDashboardSession(toDelete.sessionId)
-      setSessions(list => list.filter(item => item.sessionId !== toDelete.sessionId))
-      toast.success(t('deletedDone'))
-      onDeleted?.(toDelete.sessionId)
-      setToDelete(null)
-    } catch (error) {
-      toast.error(error.message || t('deleteSessionFailed'))
-    } finally {
-      setDeleting(false)
     }
   }
 
@@ -119,29 +95,11 @@ export function ChatHistory({ currentSessionId, refreshKey, onOpen, onNew, onArc
                   className="shrink-0 rounded-sm p-1.5 text-muted-foreground opacity-0 transition-opacity hover:bg-background hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100">
                   {session.archived ? <ArchiveRestore className="h-4 w-4" /> : <Archive className="h-4 w-4" />}
                 </button>
-                <button type="button" onClick={event => { event.stopPropagation(); setToDelete(session) }} title={t('delete')} aria-label={t('delete')}
-                  className="shrink-0 rounded-sm p-1.5 text-muted-foreground opacity-0 transition-opacity hover:bg-background hover:text-red-600 focus-visible:opacity-100 group-hover:opacity-100">
-                  <Trash2 className="h-4 w-4" />
-                </button>
               </div>
             </li>
           ))}
         </ul>
       </div>
-      <AlertDialog open={Boolean(toDelete)} onOpenChange={open => { if (!open && !deleting) setToDelete(null) }}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('deleteTitle')}</AlertDialogTitle>
-            <AlertDialogDescription>{t('deleteDescription', { title: toDelete?.title || t('untitled') })}</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={deleting}>{t('cancel')}</AlertDialogCancel>
-            <AlertDialogAction onClick={confirmDelete} disabled={deleting} className="bg-red-600 text-white hover:bg-red-700">
-              {deleting ? t('deleting') : t('deleteConfirm')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
     </aside>
   )
 }
