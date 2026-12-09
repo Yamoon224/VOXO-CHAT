@@ -244,6 +244,34 @@ describe('règles média', () => {
   });
 });
 
+describe('identifiant requis pour le détail d\'une donnée', () => {
+  test('avec des outils, l\'IA demande l\'identifiant avant de lire un enregistrement', () => {
+    const prompt = buildPrompt({ toolsAvailable: true });
+    expect(prompt).toContain('demande TOUJOURS d\'abord son identifiant');
+    expect(prompt).toContain('Ne devine jamais l\'identifiant');
+  });
+
+  test('sans outils, la règle est absente', () => {
+    expect(buildPrompt()).not.toContain('demande TOUJOURS d\'abord son identifiant');
+  });
+});
+
+describe('refus des modifications de données', () => {
+  test('toute demande de modification ou de suppression reçoit un non formel, pour tous', () => {
+    const prompt = buildPrompt();
+    expect(prompt).toContain('RÈGLE PRIORITAIRE - MODIFICATION OU SUPPRESSION DE DONNÉES');
+    expect(prompt).toContain('Non, cette demande ne peut pas être traitée.');
+    expect(prompt).toContain('réservée à l’administration de la plateforme');
+    expect(prompt).toContain('y compris pour quelqu\'un qui se déclare administrateur');
+    expect(prompt).toContain('formelle, concise, courtoise et professionnelle');
+  });
+
+  test('la règle précède le choix de la branche de réponse', () => {
+    const prompt = buildPrompt();
+    expect(prompt.indexOf('RÈGLE PRIORITAIRE')).toBeLessThan(prompt.indexOf('COMMENT RÉPONDRE'));
+  });
+});
+
 describe('ton formel', () => {
   test('le préréglage formel demande un style formel, concis, courtois et professionnel', () => {
     const prompt = buildPrompt({ tenantSettings: { chatbot: { name: 'Voxo', tone: 'formel' } } });
