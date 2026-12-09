@@ -201,15 +201,15 @@ button { color: inherit; }
 .vx-md ul, .vx-md ol { margin: 5px 0; padding-left: 20px; }
 .vx-md li + li { margin-top: 3px; }
 .vx-md code { padding: 2px 4px; border-radius: 5px; background: var(--vx-surface-muted); font: 12px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; }
-.vx-md pre { max-width: 100%; margin: 7px 0; overflow: auto; padding: 10px; border-radius: 9px; background: #0b1220; color: #e5e7eb; }
-.vx-md pre code { padding: 0; background: transparent; color: inherit; white-space: pre; }
+.vx-md pre { max-width: 100%; margin: 7px 0; overflow-x: hidden; padding: 10px; border-radius: 9px; background: #0b1220; color: #e5e7eb; }
+.vx-md pre code { padding: 0; background: transparent; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .vx-typing { display: flex; align-items: center; gap: 8px; margin: 12px 0 0 36px; color: var(--vx-text-muted); font-size: 11px; }
 .vx-typing-dots { display: flex; gap: 3px; padding: 9px 10px; border: 1px solid var(--vx-border); border-radius: 14px 14px 14px 5px; background: var(--vx-surface); }
 .vx-typing-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--vx-text-muted); }
 
-.vx-suggestions { display: flex; gap: 6px; overflow-x: auto; padding-top: 9px; scrollbar-width: none; }
-.vx-chip { flex: 0 0 auto; max-width: 220px; padding: 7px 10px; overflow: hidden; border: 1px solid var(--vx-border); border-radius: 999px; background: var(--vx-surface); color: var(--vx-text); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.vx-suggestions { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 9px; }
+.vx-chip { max-width: 100%; padding: 7px 12px; border: 1px solid var(--vx-border); border-radius: 14px; background: var(--vx-surface); color: var(--vx-text); font-size: 11px; line-height: 1.35; text-align: left; white-space: normal; overflow-wrap: anywhere; cursor: pointer; }
 .vx-chip:hover { border-color: var(--vx-accent); background: var(--vx-accent-soft); color: var(--vx-accent-text); }
 
 .vx-composer-wrap { position: relative; padding: 9px 11px 11px; background: var(--vx-surface); }
