@@ -50,6 +50,9 @@ function sanitizeChannelStatus(settings = {}) {
     whatsapp: {
       provider: whatsapp.provider || 'meta',
       phoneNumberId: whatsapp.phoneNumberId || null,
+      baseUrl: whatsapp.provider === 'infobip' ? whatsapp.baseUrl || null : null,
+      sender: whatsapp.provider === 'infobip' ? whatsapp.sender || null : null,
+      apiKeyConfigured: Boolean(whatsapp.apiKey),
       displayPhoneNumber: whatsapp.displayPhoneNumber || null,
       verifiedName: whatsapp.verifiedName || null,
       qualityRating: whatsapp.qualityRating || null,

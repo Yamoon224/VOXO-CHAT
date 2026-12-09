@@ -146,10 +146,10 @@ export function useChannels(tenant) {
         const phoneNumber = response.data?.phoneNumber || response.data
         toast.success(t('toastMetaConnectionVerified'))
         setWhatsappStatus((prev) => mergeWhatsAppStatus(prev, {
-          provider: 'meta',
+          provider: settings.provider || 'meta',
           ...response.data?.channel,
-          phoneNumberId: settings.phoneNumberId,
-          displayPhoneNumber: phoneNumber.display_phone_number || null,
+          phoneNumberId: settings.phoneNumberId || '',
+          displayPhoneNumber: phoneNumber.display_phone_number || phoneNumber.sender || null,
           lastError: null,
         }))
         return { success: true, phoneNumber }
@@ -157,8 +157,8 @@ export function useChannels(tenant) {
     } catch (error) {
       toast.error(error.message || t('toastMetaVerificationFailed'))
       setWhatsappStatus((prev) => mergeWhatsAppStatus(prev, {
-        provider: 'meta',
-        phoneNumberId: settings.phoneNumberId,
+        provider: settings.provider || 'meta',
+        phoneNumberId: settings.phoneNumberId || '',
         lastError: error.message,
       }))
       return { success: false, error: error.message }
@@ -179,11 +179,11 @@ export function useChannels(tenant) {
         toast.success(t('toastWhatsappConfigSaved'))
         setWhatsappStatus((prev) => mergeWhatsAppStatus(prev, {
           ...channel,
-          provider: 'meta',
-          phoneNumberId: settings.phoneNumberId,
+          provider: settings.provider || 'meta',
+          phoneNumberId: settings.phoneNumberId || '',
           webhookActive: true,
-          webhookUrl: response.webhookUrl,
           verifyToken: response.verifyToken,
+          webhookUrl: response.webhookUrl,
           lastError: null,
         }))
         return { success: true, data: response.data }
@@ -191,8 +191,8 @@ export function useChannels(tenant) {
     } catch (error) {
       toast.error(error.message || t('toastWhatsappActivationFailed'))
       setWhatsappStatus((prev) => mergeWhatsAppStatus(prev, {
-        provider: 'meta',
-        phoneNumberId: settings.phoneNumberId,
+        provider: settings.provider || 'meta',
+        phoneNumberId: settings.phoneNumberId || '',
         webhookActive: false,
         lastError: error.message,
       }))

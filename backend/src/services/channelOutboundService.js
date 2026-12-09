@@ -1,4 +1,5 @@
 const whatsappService = require('./whatsappService');
+const infobipWhatsAppService = require('./infobipWhatsAppService');
 const telegramService = require('./telegramService');
 const messengerService = require('./messengerService');
 const { AppError } = require('../middleware/errorMiddleware');
@@ -16,8 +17,16 @@ async function sendTelegram(tenant, destination, content, attachment) {
   return attachment.category === 'image' ? telegramService.sendPhoto(token, destination, url, content) : telegramService.sendDocument(token, destination, url, attachment.originalName, content);
 }
 
+async function sendInfobipWhatsApp(tenant, settings, destination, content, attachment) {
+  if (!settings.apiKey || !settings.baseUrl || !settings.sender) throw new AppError('WhatsApp (Infobip) n’est pas configuré', 409, { code: 'CHANNEL_NOT_CONFIGURED' });
+  if (!attachment) return infobipWhatsAppService.sendMessage(settings, destination, content);
+  const url = await storageService.createSignedUrl(attachment.storageKey, tenant.id);
+  return attachment.category === 'image' ? infobipWhatsAppService.sendImage(settings, destination, url, content) : infobipWhatsAppService.sendDocument(settings, destination, url, attachment.originalName, content);
+}
+
 async function sendWhatsApp(tenant, destination, content, attachment) {
   const settings = tenant.settings?.channels?.whatsapp || {};
+  if (settings.provider === 'infobip') return sendInfobipWhatsApp(tenant, settings, destination, content, attachment);
   if (!settings.phoneNumberId || !settings.accessToken) throw new AppError('WhatsApp n’est pas configuré', 409, { code: 'CHANNEL_NOT_CONFIGURED' });
   if (!attachment) return whatsappService.sendMessage(settings.phoneNumberId, settings.accessToken, destination, content);
   const url = await storageService.createSignedUrl(attachment.storageKey, tenant.id);
