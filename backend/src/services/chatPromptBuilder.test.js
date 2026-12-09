@@ -114,6 +114,12 @@ describe('buildMessages', () => {
     expect(prompt).not.toMatch(/ou de contacter un conseiller/);
   });
 
+  test('interdit à l’IA de rétracter ses réponses précédentes de sa propre initiative', () => {
+    const prompt = buildPrompt();
+    expect(prompt).toContain('Ne rectifie, ne rétracte et ne conteste jamais tes réponses précédentes');
+    expect(prompt).toContain('information demandée dans le DERNIER message');
+  });
+
   test('une salutation reste générique : aucun sujet précis proposé', () => {
     const prompt = buildPrompt({ socialOnly: true });
     expect(prompt).toContain('Reste GÉNÉRIQUE');

@@ -195,6 +195,18 @@ describe('ClaudeService.generateSuggestions', () => {
     }));
   });
 
+  test('une relance courte reprend la question précédente pour la recherche', () => {
+    const service = new ClaudeService();
+    const history = [
+      { role: 'user', content: 'Quel est le tarif au Bénin ?' },
+      { role: 'assistant', content: 'Dès 13 FCFA.' },
+    ];
+    expect(service.buildRetrievalQuery('Oui pour le TOGO', {}, history)).toBe('Quel est le tarif au Bénin ?\nOui pour le TOGO');
+    expect(service.buildRetrievalQuery('Quels sont vos tarifs SMS pour le Togo et la Guinée en détail ?', {}, history))
+      .toBe('Quels sont vos tarifs SMS pour le Togo et la Guinée en détail ?');
+    expect(service.buildRetrievalQuery('Bonjour', {}, [])).toBe('Bonjour');
+  });
+
   test('does not call the model when no source was used', async () => {
     const service = new ClaudeService();
     await expect(service.generateSuggestions({ response: 'Bonjour !', sources: [] })).resolves.toEqual([]);

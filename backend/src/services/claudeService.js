@@ -14,6 +14,9 @@ const agentToolLoopService = require('./agentToolLoopService');
 const agentTurnBudgetService = require('./agentTurnBudgetService');
 const agentUsageService = require('./agentUsageService');
 
+// Longueur (en caractères) en dessous de laquelle un message est traité comme une relance.
+const SHORT_FOLLOW_UP_LENGTH = 40;
+
 class ClaudeService {
   constructor() {
     this.defaultModel = config.claude.model;
@@ -140,7 +143,7 @@ class ClaudeService {
         if (productResult) return productResult;
       }
       const intent = detectSocialIntent(userMessage);
-      const retrievalQuery = this.buildRetrievalQuery(userMessage, options);
+      const retrievalQuery = this.buildRetrievalQuery(userMessage, options, conversationHistory);
 
       // L'agent peut ne pas avoir la base de connaissances parmi ses sources (permissions.knowledge === false).
       const knowledgeEnabled = options.agent?.permissions?.knowledge !== false;
@@ -325,9 +328,15 @@ class ClaudeService {
     }
   }
 
-  buildRetrievalQuery(userMessage, options = {}) {
+  // Un message court (« Oui pour le Togo », « et le Bénin ? ») n'a de sens qu'avec la
+  // question précédente : on la joint à la recherche pour retrouver les bonnes sources.
+  buildRetrievalQuery(userMessage, options = {}, history = []) {
     const extracted = options.attachmentContext || options.supplementalContext || '';
-    return [userMessage, extracted].filter(Boolean).join('\n').slice(0, 2000);
+    const previousUser = String(userMessage || '').trim().length <= SHORT_FOLLOW_UP_LENGTH
+      ? history.filter(item => item?.role === 'user' && typeof item.content === 'string').slice(-2)
+        .map(item => item.content.slice(0, 200))
+      : [];
+    return [...previousUser, userMessage, extracted].filter(Boolean).join('\n').slice(0, 2000);
   }
 
   buildMediaContext(options = {}) {
