@@ -60,13 +60,16 @@ class RagService {
     };
   }
 
-  deduplicateByKnowledge(results, limit) {
-    const seen = new Set();
+  // Au plus 2 extraits par document : un long document peut répondre par deux de ses parties
+  // (ex. le mode d'emploi d'un jeton ET sa FAQ), le meilleur extrait seul ne suffit pas toujours.
+  deduplicateByKnowledge(results, limit, perDocument = 2) {
+    const counts = new Map();
     const deduped = [];
 
     for (const result of results) {
-      if (seen.has(result.knowledgeId)) continue;
-      seen.add(result.knowledgeId);
+      const count = counts.get(result.knowledgeId) || 0;
+      if (count >= perDocument) continue;
+      counts.set(result.knowledgeId, count + 1);
       deduped.push(result);
       if (deduped.length >= limit) break;
     }

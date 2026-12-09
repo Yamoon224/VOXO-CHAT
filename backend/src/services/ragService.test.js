@@ -153,16 +153,18 @@ describe('RagService', () => {
     });
   });
 
-  test('deduplicates vector results by parent knowledge document', () => {
+  test('keeps at most two chunks per parent knowledge document', () => {
     const service = new RagService();
     const results = service.deduplicateByKnowledge([
       { knowledgeId: 'doc-1', similarity: 0.9 },
       { knowledgeId: 'doc-1', similarity: 0.8 },
+      { knowledgeId: 'doc-1', similarity: 0.75 },
       { knowledgeId: 'doc-2', similarity: 0.7 },
     ], 5);
 
     expect(results).toEqual([
       { knowledgeId: 'doc-1', similarity: 0.9 },
+      { knowledgeId: 'doc-1', similarity: 0.8 },
       { knowledgeId: 'doc-2', similarity: 0.7 },
     ]);
   });
