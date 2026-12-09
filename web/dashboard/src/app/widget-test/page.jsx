@@ -2,7 +2,7 @@
 'use client'
 
 import { Suspense, useCallback, useEffect, useState } from 'react'
-import { notFound, useSearchParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -464,9 +464,6 @@ function WidgetTestContent() {
 }
 
 export default function WidgetTestPage() {
-  // Outil de développement interne : il ne fait pas partie des surfaces produit
-  // localisées et ne doit jamais être exposé dans un build de production.
-  if (process.env.NODE_ENV === 'production') notFound()
   return (
     <Suspense fallback={<div className="min-h-screen bg-gray-50" />}>
       <WidgetTestContent />
