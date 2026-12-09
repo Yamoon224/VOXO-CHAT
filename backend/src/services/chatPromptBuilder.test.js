@@ -244,6 +244,16 @@ describe('règles média', () => {
   });
 });
 
+describe('réponses naturelles', () => {
+  test('ton conversationnel, sans formules de robot, mais honnête sur sa nature', () => {
+    const prompt = buildPrompt();
+    expect(prompt).toContain('Écris comme on parle à un client en conversation');
+    expect(prompt).toContain('« En tant qu\'IA »');
+    expect(prompt).toContain('ne prétends jamais être un humain');
+    expect(prompt).toContain('réponds franchement et brièvement que tu es l\'assistant virtuel');
+  });
+});
+
 describe('identifiant requis pour le détail d\'une donnée', () => {
   test('avec des outils, l\'IA demande l\'identifiant avant de lire un enregistrement', () => {
     const prompt = buildPrompt({ toolsAvailable: true });
