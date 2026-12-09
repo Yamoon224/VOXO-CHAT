@@ -6,6 +6,9 @@ import { useToast } from './use-toast'
 export const useKnowledge = () => {
   const { toast } = useToast()
   
+  // Connaissance en cours d'actualisation depuis sa source
+  const [refreshingId, setRefreshingId] = useState(null)
+
   // États pour les données
   const [knowledge, setKnowledge] = useState([])
   const [stats, setStats] = useState({
@@ -233,6 +236,22 @@ export const useKnowledge = () => {
     }
   }, [toast, loadKnowledge, loadStats, currentPage])
 
+  // Actualiser une connaissance depuis sa source (re-scrape de la page)
+  const refreshKnowledge = useCallback(async (id) => {
+    setRefreshingId(id)
+    try {
+      await knowledgeAPI.reprocessKnowledge(id)
+      toast.success('Contenu actualisé depuis la source, ré-indexation lancée')
+      await Promise.all([loadKnowledge(currentPage), loadStats()])
+      return true
+    } catch (error) {
+      toast.error(error.message || "Impossible d'actualiser depuis la source")
+      return false
+    } finally {
+      setRefreshingId(null)
+    }
+  }, [toast, loadKnowledge, loadStats, currentPage])
+
   // Archiver/Désarchiver une connaissance
   const archiveKnowledge = useCallback(async (id, archive = true) => {
     try {
@@ -408,6 +427,8 @@ export const useKnowledge = () => {
     deleteKnowledge,
     duplicateKnowledge,
     archiveKnowledge,
+    refreshKnowledge,
+    refreshingId,
 
     // Actions de recherche et filtrage
     searchKnowledge,

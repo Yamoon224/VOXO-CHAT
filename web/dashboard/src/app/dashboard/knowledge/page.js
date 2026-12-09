@@ -74,7 +74,9 @@ export default function KnowledgePage() {
     changePage,
     regenerateEmbeddings,
     duplicateKnowledge,
-    archiveKnowledge
+    archiveKnowledge,
+    refreshKnowledge,
+    refreshingId
   } = useKnowledgeUI()
 
   if (loading) {
@@ -132,6 +134,8 @@ export default function KnowledgePage() {
             onEdit={handleEdit}
             onDuplicate={(item) => duplicateKnowledge(item.id)}
             onArchive={(item, archive) => archiveKnowledge(item.id, archive)}
+            onRefresh={(item) => refreshKnowledge(item.id)}
+            refreshing={refreshingId === item.id}
             onDelete={() => setKnowledgeToDelete(item)}
             canWrite={canWriteKnowledge}
           />

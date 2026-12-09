@@ -265,6 +265,18 @@ export const knowledgeAPI = {
     }
   },
 
+  // Actualiser une connaissance depuis sa source (re-scrape de l'URL, ou relecture du fichier)
+  reprocessKnowledge: async (id) => {
+    try {
+      return await apiClient.post(`/knowledge/${id}/reprocess`, {}, {
+        timeout: 60000 // le re-scraping d'une page peut être long
+      })
+    } catch (error) {
+      logKnowledgeError(`Error refreshing knowledge ${id}:`, error)
+      throw error
+    }
+  },
+
   // Archiver/Désarchiver une connaissance
   archiveKnowledge: async (id, archive = true, reason = '') => {
     try {

@@ -10,6 +10,7 @@ import {
   Edit,
   Copy,
   Archive,
+  RefreshCw,
   Trash2,
   Tag,
   CheckCircle,
@@ -39,6 +40,8 @@ export function KnowledgeItem({
   onDuplicate,
   onArchive,
   onDelete,
+  onRefresh,
+  refreshing = false,
   canWrite = true,
 }) {
   const t = useTranslations('Knowledge')
@@ -92,6 +95,12 @@ export function KnowledgeItem({
                 <Edit className="h-4 w-4 mr-2" />
                 {t('itemEdit')}
               </DropdownMenuItem>
+              {item.sourceType === 'url' && item.sourceUrl && (
+                <DropdownMenuItem onClick={() => onRefresh?.(item)} disabled={!canWrite || refreshing}>
+                  <RefreshCw className={`h-4 w-4 mr-2 ${refreshing ? 'animate-spin' : ''}`} />
+                  {refreshing ? t('itemRefreshing') : t('itemRefresh')}
+                </DropdownMenuItem>
+              )}
               <DropdownMenuItem onClick={() => onDuplicate(item)} disabled={!canWrite}>
                 <Copy className="h-4 w-4 mr-2" />
                 {t('itemDuplicate')}
@@ -139,7 +148,11 @@ export function KnowledgeItem({
         )}
 
         <div className="flex items-center justify-between text-xs text-gray-500">
-          <span>{dateShort(item.updatedAt)}</span>
+          <span>
+            {item.sourceType === 'url' && item.metadata?.reprocessedAt
+              ? t('itemRefreshedOn', { date: dateShort(item.metadata.reprocessedAt) })
+              : dateShort(item.updatedAt)}
+          </span>
           <div className="flex items-center gap-1">
             {item.hasEmbedding ? (
               <CheckCircle className="h-3 w-3 text-green-600" />
