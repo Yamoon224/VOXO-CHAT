@@ -47,7 +47,7 @@ export function Header({ user, setSidebarOpen, handleLogout }) {
       <div className="rounded-md border border-border/80 bg-white/85 shadow-md backdrop-blur supports-[backdrop-filter]:bg-white/75">
       {/* `flex-wrap` + hauteur minimale : sur petit écran les contrôles passent
           à la ligne au lieu de déborder. */}
-      <div className="flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2 px-4 sm:px-6 lg:px-8">
+      <div className="flex min-h-16 flex-nowrap items-center justify-between gap-x-2 py-2 px-2 sm:flex-wrap sm:gap-x-4 sm:gap-y-2 sm:px-6 lg:px-8">
         {/* Mobile menu button */}
         <button
           className="rounded-md p-1.5 text-muted-foreground hover:bg-muted lg:hidden"
@@ -59,7 +59,7 @@ export function Header({ user, setSidebarOpen, handleLogout }) {
 
         {/* Emplacement d'actions. Remplace un champ de recherche qui n'avait ni
             état ni gestionnaire : il ne cherchait rien. */}
-        <div ref={setContainer} className="flex min-w-0 flex-1 items-center gap-2" />
+        <div ref={setContainer} className="flex min-w-0 flex-1 items-center gap-2 [&>*]:min-w-0 [&>*]:max-w-full" />
 
         <button
           type="button"
@@ -76,7 +76,7 @@ export function Header({ user, setSidebarOpen, handleLogout }) {
         <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
 
         {/* Right side */}
-        <div className="flex flex-shrink-0 items-center space-x-4">
+        <div className="flex flex-shrink-0 items-center space-x-1 sm:space-x-4">
           <LanguageSwitcher />
           <NotificationBell />
 
