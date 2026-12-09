@@ -542,3 +542,22 @@ test('inserts an emoji at the caret and closes the picker on Escape', async () =
   widget.destroy();
   dom.window.close();
 });
+
+test('keeps the language switcher hidden after a conversation starts, unless explicitly enabled', async () => {
+  const dom = installDom();
+  const widget = await createWidget({ locale: 'fr' });
+  assert.equal(widget.localeSelect.hidden, true);
+  widget.inputField.value = 'Bjr';
+  await widget.handleSendMessage();
+  assert.equal(widget.localeSelect.hidden, true);
+  widget.setLocale('en');
+  assert.equal(widget.localeSelect.hidden, true);
+  widget.destroy();
+  dom.window.close();
+
+  const dom2 = installDom();
+  const shown = await createWidget({ locale: 'fr', showLanguageSwitcher: true });
+  assert.equal(shown.localeSelect.hidden, false);
+  shown.destroy();
+  dom2.window.close();
+});
