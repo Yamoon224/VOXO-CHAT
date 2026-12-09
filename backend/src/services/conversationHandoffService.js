@@ -15,7 +15,13 @@ const REQUEST_PATTERN = /\b(conseiller|conseillere|humain|humaine|service client
 const ORDER_PATTERN = /\b(commander|commande|acheter|achat|passer.{0,12}commande|devis)\b/i;
 const WAITING_MESSAGE = 'Votre demande a bien été transmise à notre équipe. Un conseiller vous répondra ici dès que possible.';
 
+// Demande de coordonnées ("donne-moi le contact du conseiller") : l'IA répond
+// depuis les sources de l'entreprise au lieu d'ouvrir une reprise humaine.
+const CONTACT_INFO_PATTERN = /\b(contact|coordonn[ée]es?|num[ée]ro|t[ée]l[ée]phone|e-?mail|mail|adresse|whatsapp)\b/i;
+const HANDOFF_VERB_PATTERN = /\b(contacter|parler|discuter|joindre|rappeler|recontacter)\b/i;
+
 function detectExplicitReason(message) {
+  if (CONTACT_INFO_PATTERN.test(message) && !HANDOFF_VERB_PATTERN.test(message)) return null;
   if (REQUEST_PATTERN.test(message)) return 'conseiller';
   return null;
 }
