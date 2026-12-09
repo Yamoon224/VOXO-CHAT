@@ -243,3 +243,13 @@ describe('règles média', () => {
     expect(prompt).toContain("l'observation visuelle prime");
   });
 });
+
+describe('ton formel', () => {
+  test('le préréglage formel demande un style formel, concis, courtois et professionnel', () => {
+    const prompt = buildPrompt({ tenantSettings: { chatbot: { name: 'Voxo', tone: 'formel' } } });
+    expect(chatPromptBuilder.TONE_VALUES).toContain('formel');
+    expect(prompt).toContain('formel, concis, courtois et professionnel');
+    expect(prompt).toContain('vouvoiement systématique');
+    expect(prompt).toContain('aucun emoji');
+  });
+});

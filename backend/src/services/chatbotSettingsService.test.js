@@ -23,7 +23,7 @@ describe('chatbotSettingsService.update', () => {
   });
 
   describe('ton', () => {
-    test.each(['chaleureux', 'professionnel', 'direct', 'enthousiaste'])(
+    test.each(['chaleureux', 'formel', 'professionnel', 'direct', 'enthousiaste'])(
       'accepte le ton %s',
       async (tone) => {
         const tenant = makeTenant({ name: 'Voxo' });

@@ -5,6 +5,7 @@ const ragService = require('./ragService');
 const DEFAULT_TONE = 'chaleureux';
 const TONE_PRESETS = Object.freeze({
   chaleureux: 'chaleureux, convivial et accessible',
+  formel: 'formel, concis, courtois et professionnel : vouvoiement systématique, phrases courtes et sobres, aucune familiarité, aucun emoji ni point d’exclamation superflu',
   professionnel: 'professionnel, courtois et précis',
   direct: 'direct, concis et factuel',
   enthousiaste: 'enthousiaste, dynamique et positif',

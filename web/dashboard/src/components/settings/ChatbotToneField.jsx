@@ -18,6 +18,11 @@ const TONE_OPTIONS = [
     hint: 'Convivial et accessible. Recommandé pour un premier contact.'
   },
   {
+    value: 'formel',
+    label: 'Formel',
+    hint: 'Formel, concis, courtois et professionnel : vouvoiement, phrases courtes, sans emoji.'
+  },
+  {
     value: 'professionnel',
     label: 'Professionnel',
     hint: 'Courtois et précis, registre soutenu.'
