@@ -8,6 +8,7 @@ import { translate } from './i18n.js';
 
 // Littéraux obligatoires : le build compacte les noms de classes, une classe
 // assemblée à l'exécution échapperait au renommage appliqué au CSS.
+const EMOJIS = ['😀', '😁', '😂', '🤣', '😊', '😍', '😘', '😎', '🙂', '😉', '😅', '🤔', '😢', '😭', '😡', '😴', '🤯', '🥳', '🤗', '😬', '👍', '👎', '👏', '🙌', '🙏', '💪', '👋', '🤝', '👌', '✅', '❌', '❓', '❗', '❤️', '🔥', '🎉', '⭐', '💡', '📞', '✉️', '📍', '🛒', '📦', '🚚', '💳', '🕐', '📎', '😇'];
 const ROLE_CLASSES = { user: 'vx-user', bot: 'vx-bot', agent: 'vx-agent' };
 
 function element(tag, className, text) {
@@ -129,16 +130,21 @@ export class UIBuilder {
     menuButton.setAttribute('aria-controls', menu.id);
     menuButton.setAttribute('aria-expanded', 'false');
     menuButton.setAttribute('aria-haspopup', 'menu');
+    const emojiButton = actionButton('vx-composer-action vx-emoji', this.t('emoji'), 'smile', 18);
+    emojiButton.setAttribute('aria-haspopup', 'dialog');
+    emojiButton.setAttribute('aria-expanded', 'false');
+    emojiButton.setAttribute('aria-controls', 'vx-emoji-panel');
+    const emojiPanel = this.createEmojiPanel();
     const input = element('textarea', 'vx-input');
     input.rows = 1;
     input.maxLength = 2000;
     input.placeholder = this.t('placeholder');
     input.setAttribute('aria-label', this.t('messageLabel'));
     const sendButton = actionButton('vx-composer-action vx-send', this.t('send'), 'send', 18);
-    composerOptions.append(menuButton, attachButton);
+    composerOptions.append(menuButton, emojiButton, attachButton);
     composerToolbar.append(composerOptions, sendButton);
     composer.append(input, composerToolbar);
-    composerWrap.append(menu, attachments, composer, fileInput);
+    composerWrap.append(menu, emojiPanel, attachments, composer, fileInput);
     chatView.append(messages, composerWrap);
 
     const prechatView = this.createPreChatForm();
@@ -171,6 +177,8 @@ export class UIBuilder {
       sendButton,
       menu,
       menuButton,
+      emojiButton,
+      emojiPanel,
       attachButton,
       attachments,
       fileInput,
@@ -253,7 +261,7 @@ export class UIBuilder {
     if (message.sender === 'user' && this.widget.config.options.features.showDeliveryStatus) {
       footer.appendChild(this.createDeliveryStatus(message));
     }
-    if (message.sender !== 'user' && !message.metadata?.isWelcome) {
+    if (!message.metadata?.isWelcome) {
       footer.appendChild(this.createMessageActions(message));
     }
     content.append(bubble, footer);
@@ -289,10 +297,10 @@ export class UIBuilder {
 
   createMessageActions(message) {
     const actions = element('span', 'vx-message-actions');
-    const copy = actionButton('vx-message-action', this.t('copyResponse'), 'copy', 14);
+    const copy = actionButton('vx-message-action', this.t(message.sender === 'user' ? 'copyMessage' : 'copyResponse'), 'copy', 14);
     copy.addEventListener('click', () => this.widget.copyMessage(message));
     actions.appendChild(copy);
-    if (message.serverId && this.widget.config.options.features.messageFeedback) {
+    if (message.sender === 'bot' && message.serverId && this.widget.config.options.features.messageFeedback) {
       const up = actionButton('vx-message-action', this.t('useful'), 'thumbUp', 14);
       const down = actionButton('vx-message-action', this.t('notUseful'), 'thumbDown', 14);
       up.setAttribute('aria-pressed', String(message.feedback === 'up'));
@@ -302,6 +310,21 @@ export class UIBuilder {
       actions.append(up, down);
     }
     return actions;
+  }
+
+  createEmojiPanel() {
+    const panel = element('div', 'vx-emoji-panel');
+    panel.id = 'vx-emoji-panel';
+    panel.hidden = true;
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', this.t('emoji'));
+    for (const emoji of EMOJIS) {
+      const button = element('button', 'vx-emoji-option', emoji);
+      button.type = 'button';
+      button.addEventListener('click', () => this.widget.insertEmoji(emoji));
+      panel.appendChild(button);
+    }
+    return panel;
   }
 
   createDateSeparator(label) {

@@ -15,22 +15,29 @@ export function createAvatar(widget, className, sender = 'bot') {
   const avatar = element('span', className);
   const isAgent = sender === 'agent';
   const isResponder = sender === 'bot' || isAgent;
+  // Réponse de l'IA : étoile scintillante ; réponse humaine : silhouette. Une
+  // image d'avatar configurée (avatar du bot, photo du conseiller) reste prioritaire.
   const imageUrl = isAgent
     ? widget.getAgentAvatarUrl?.(widget.currentMessageAgentId)
-    : widget.getBotAvatarUrl?.() || widget.config.options.ui.avatarUrl || widget.defaultChatIconUrl;
+    : sender === 'bot' ? widget.getBotAvatarUrl?.() || widget.config.options.ui.avatarUrl : null;
+  const fallback = () => {
+    if (isResponder) {
+      avatar.classList.add(isAgent ? 'vx-avatar-human' : 'vx-avatar-ai');
+      avatar.replaceChildren(icon(isAgent ? 'user' : 'sparkle', 17));
+      avatar.title = widget.t?.(isAgent ? 'humanReply' : 'aiReply') || '';
+    } else {
+      avatar.textContent = initials(widget.userInfo?.name || 'Vous');
+    }
+  };
   if (!imageUrl) {
-    avatar.textContent = initials(isResponder ? widget.config.name : widget.userInfo?.name || 'Vous');
+    fallback();
     return avatar;
   }
   const image = element('img', 'vx-avatar-image');
   image.src = imageUrl;
   image.alt = '';
   image.referrerPolicy = 'no-referrer';
-  image.addEventListener('error', () => {
-    avatar.replaceChildren(document.createTextNode(initials(
-      isResponder ? widget.config.name : widget.userInfo?.name || 'Vous'
-    )));
-  }, { once: true });
+  image.addEventListener('error', fallback, { once: true });
   avatar.appendChild(image);
   return avatar;
 }

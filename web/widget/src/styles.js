@@ -156,6 +156,8 @@ button { color: inherit; }
 .vx-message[data-grouped="true"] { margin-top: 4px; }
 .vx-message-avatar { width: 30px; height: 30px; padding: 2px; background: var(--vx-surface); font-size: 10px; }
 .vx-avatar-hidden { display: none; }
+.vx-avatar-ai { background: linear-gradient(135deg, var(--vx-accent-solid), var(--vx-accent-text)); color: #fff; }
+.vx-avatar-human { background: #15803d; color: #fff; }
 .vx-message[data-grouped="true"] .vx-message-avatar { visibility: hidden; }
 .vx-message-content { min-width: 0; max-width: 78%; }
 .vx-user .vx-message-content { margin-left: auto; }
@@ -226,6 +228,10 @@ button { color: inherit; }
 .vx-send:not(:disabled):active { transform: scale(.92); }
 .vx-send:disabled { background: #c7cdd6; color: #fff; box-shadow: none; cursor: not-allowed; opacity: 1; }
 .vx-menu { position: absolute; z-index: 2; left: 10px; bottom: 112px; min-width: 210px; padding: 5px; border: 1px solid var(--vx-border); border-radius: 12px; background: var(--vx-surface-raised); box-shadow: 0 12px 30px rgba(15, 23, 42, .14); }
+.vx-emoji-panel { position: absolute; z-index: 2; left: 11px; right: 11px; bottom: 100%; margin-bottom: 4px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; max-height: 172px; overflow-y: auto; padding: 6px; border: 1px solid var(--vx-border); border-radius: 12px; background: var(--vx-surface-raised); box-shadow: 0 12px 30px rgba(15, 23, 42, .14); }
+.vx-emoji-panel[hidden] { display: none; }
+.vx-emoji-option { aspect-ratio: 1; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: transparent; font-size: 18px; line-height: 1; cursor: pointer; }
+.vx-emoji-option:hover, .vx-emoji-option:focus-visible { background: var(--vx-accent-soft); }
 .vx-menu-item { width: 100%; display: flex; align-items: center; gap: 9px; padding: 9px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--vx-danger); text-align: left; cursor: pointer; }
 .vx-menu-item:hover { background: var(--vx-danger-soft); }
 .vx-menu-item:first-child { color: var(--vx-text); }

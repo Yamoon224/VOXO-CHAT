@@ -146,6 +146,8 @@ export class ChatBotWidget {
     this.sendButton = elements.sendButton;
     this.menu = elements.menu;
     this.menuButton = elements.menuButton;
+    this.emojiButton = elements.emojiButton;
+    this.emojiPanel = elements.emojiPanel;
     this.attachButton = elements.attachButton;
     this.attachmentsRow = elements.attachments;
     this.fileInput = elements.fileInput;
@@ -877,6 +879,7 @@ export class ChatBotWidget {
     this.inputField.addEventListener('keydown', this.handleKeyDown);
     this.inputField.addEventListener('input', this.handleInput);
     this.menuButton.addEventListener('click', () => this.toggleMenu());
+    this.emojiButton.addEventListener('click', () => this.toggleEmojiPanel());
     this.clearButton.addEventListener('click', () => this.clearMessages());
     this.historyButton.addEventListener('click', () => this.showHistory());
     this.endButton.addEventListener('click', () => this.startRating());
@@ -915,7 +918,7 @@ export class ChatBotWidget {
 
   handleRootKeyDown(event) {
     if (event.key === 'Escape') {
-      if (!this.menu.hidden) this.closeMenu();
+      if (!this.menu.hidden || !this.emojiPanel.hidden) this.closeMenu();
       else this.close();
       return;
     }
@@ -947,9 +950,32 @@ export class ChatBotWidget {
   }
 
   handleDocumentPointerDown(event) {
-    if (this.menu?.hidden) return;
+    if (this.menu?.hidden && this.emojiPanel?.hidden) return;
     const path = event.composedPath();
-    if (!path.includes(this.menu) && !path.includes(this.menuButton)) this.closeMenu();
+    const inside = [this.menu, this.menuButton, this.emojiPanel, this.emojiButton].some(node => path.includes(node));
+    if (!inside) this.closeMenu();
+  }
+
+  toggleEmojiPanel() {
+    const willOpen = this.emojiPanel.hidden;
+    this.closeMenu();
+    this.emojiPanel.hidden = !willOpen;
+    this.emojiButton.setAttribute('aria-expanded', String(willOpen));
+    if (willOpen) this.emojiPanel.querySelector('.vx-emoji-option')?.focus();
+  }
+
+  // Insère l'emoji à la position du curseur, en respectant la limite du champ.
+  insertEmoji(emoji) {
+    const input = this.inputField;
+    const start = input.selectionStart ?? input.value.length;
+    const end = input.selectionEnd ?? start;
+    const next = input.value.slice(0, start) + emoji + input.value.slice(end);
+    if (input.maxLength > 0 && next.length > input.maxLength) return;
+    input.value = next;
+    const caret = start + emoji.length;
+    input.setSelectionRange(caret, caret);
+    input.focus();
+    this.handleInput();
   }
 
   toggleMenu() {
@@ -963,6 +989,8 @@ export class ChatBotWidget {
     if (!this.menu) return;
     this.menu.hidden = true;
     this.menuButton?.setAttribute('aria-expanded', 'false');
+    if (this.emojiPanel) this.emojiPanel.hidden = true;
+    this.emojiButton?.setAttribute('aria-expanded', 'false');
   }
 
   autoResizeTextarea() {

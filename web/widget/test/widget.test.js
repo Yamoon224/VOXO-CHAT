@@ -353,12 +353,12 @@ test('renders the premium header and restores a configurable launcher icon', asy
   brandImages[0].dispatchEvent(new window.Event('error'));
   assert.ok(widget.root.querySelector('.vx-brand-avatar svg'));
   assert.equal(widget.root.textContent.includes('Temps d’attente'), false);
-  assert.equal([...widget.root.querySelectorAll('button')].some(button => /voix|emoji/i.test(button.getAttribute('aria-label') || '')), false);
+  assert.equal([...widget.root.querySelectorAll('button')].some(button => /voix/i.test(button.getAttribute('aria-label') || '')), false);
   const composer = widget.root.querySelector('.vx-composer');
   assert.deepEqual([...composer.children].map(node => node.className), ['vx-input', 'vx-composer-toolbar']);
   assert.deepEqual(
     [...composer.querySelector('.vx-composer-options').children].map(node => node.getAttribute('aria-label')),
-    ['Plus d’actions', 'Joindre un fichier']
+    ['Plus d’actions', 'Ajouter un emoji', 'Joindre un fichier (10 Mo max.)']
   );
   assert.equal(composer.querySelector('.vx-composer-toolbar > .vx-send'), widget.sendButton);
 
@@ -504,5 +504,41 @@ test('linkifies safe text without interpreting HTML and ignores duplicate bootst
   assert.equal(first.root.querySelector('a[href="https://voxo.fr"]')?.rel, 'noopener noreferrer nofollow');
 
   first.destroy();
+  dom.window.close();
+});
+
+test('tells AI replies (sparkle) from human replies (user icon) and lets every message be copied', async () => {
+  const dom = installDom();
+  const widget = await createWidget({ locale: 'fr' });
+  widget.messages = [
+    { id: 'client', sender: 'user', text: 'Question', timestamp: '2026-08-15T10:00:00Z', metadata: {} },
+    { id: 'assistant', sender: 'bot', text: 'Réponse', timestamp: '2026-08-15T11:00:00Z', metadata: {} },
+    { id: 'agent', sender: 'agent', text: 'Conseiller', timestamp: '2026-08-15T13:00:00Z', metadata: {} },
+  ];
+  widget.renderMessages();
+  const ai = widget.root.querySelector('.vx-bot .vx-message-avatar');
+  const human = widget.root.querySelector('.vx-agent .vx-message-avatar');
+  assert.ok(ai.classList.contains('vx-avatar-ai'));
+  assert.ok(human.classList.contains('vx-avatar-human'));
+  assert.notEqual(ai.querySelector('svg').innerHTML, human.querySelector('svg').innerHTML);
+  assert.equal(widget.root.querySelectorAll('.vx-message-action[aria-label="Copier le message"]').length, 1);
+  assert.equal(widget.root.querySelectorAll('.vx-message-action[aria-label="Copier la réponse"]').length, 2);
+  widget.destroy();
+  dom.window.close();
+});
+
+test('inserts an emoji at the caret and closes the picker on Escape', async () => {
+  const dom = installDom();
+  const widget = await createWidget();
+  assert.equal(widget.emojiPanel.hidden, true);
+  widget.toggleEmojiPanel();
+  assert.equal(widget.emojiPanel.hidden, false);
+  widget.inputField.value = 'Bonjour !';
+  widget.inputField.setSelectionRange(7, 7);
+  widget.emojiPanel.querySelector('.vx-emoji-option').click();
+  assert.equal(widget.inputField.value, 'Bonjour😀 !');
+  widget.handleRootKeyDown({ key: 'Escape' });
+  assert.equal(widget.emojiPanel.hidden, true);
+  widget.destroy();
   dom.window.close();
 });
