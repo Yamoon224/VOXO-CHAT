@@ -177,6 +177,7 @@ export function ChatPlayground() {
       onOpen={openSession}
       onNew={() => { reset(); setHistoryOpen(false) }}
       onArchived={archivedId => { if (archivedId === sessionId) reset() }}
+      onDeleted={deletedId => { if (deletedId === sessionId) reset() }}
     />
     <SurfaceCard className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b bg-muted/30 px-4 py-3">
