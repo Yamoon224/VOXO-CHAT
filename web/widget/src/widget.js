@@ -648,7 +648,7 @@ export class ChatBotWidget {
     const defaultConfig = {
       name: 'Assistant',
       welcomeMessage: 'Bonjour ! Comment puis-je vous aider ?',
-      showLanguageSwitcher: true,
+      showLanguageSwitcher: false,
       theme: { primaryColor: '#3b82f6', textColor: '#333333', position: 'bottom-right' },
       apiUrl: getDefaultApiUrl(),
       frontendUrl: getDefaultFrontendUrl(),

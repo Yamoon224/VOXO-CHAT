@@ -335,7 +335,7 @@ return this.kt=1,this.ze(),this.qt(this.t("ratingThanks")),this.announce(this.t(
 if(!e.success)throw Error(e.error||this.t("endFailed"))
 return this.kt=1,this.ze(),e}async endConversationForInactivity(){const t=await this.api.endConversationForInactivity(this.sessionId,{sessionDuration:this.ut?Date.now()-this.ut:null,vt:this.vt})
 if(!t.success)throw Error(t.error||this.t("closeFailed"))
-return this.kt=1,this.Me(this.sessionId,this.messages),this.ze(),t}qt(t){this.toast&&(clearTimeout(this.It),this.toast.textContent=t,this.toast.hidden=0,this.It=setTimeout(()=>{this.toast&&(this.toast.hidden=1)},3200))}lt(t){const e={name:"Assistant",welcomeMessage:"Bonjour ! Comment puis-je vous aider ?",showLanguageSwitcher:1,theme:{primaryColor:"#3b82f6",textColor:"#333333",position:"bottom-right"},apiUrl:nt(),frontendUrl:at(),options:{autoOpen:0,showPoweredBy:1,enableSounds:0,enableTyping:1,enableMarkdown:1,maxMessages:100,debugMode:0,rateLimiting:{messagesPerMinute:15,enabled:1},ui:{borderRadius:"16px",shadows:1,animations:1,mobileFullScreen:1,colorScheme:"light",avatarUrl:null,launcherIconUrl:null,showUserAvatar:0},a11y:{trapFocus:"auto",announceMessages:1},features:{messageFeedback:1,conversationRating:1,showTimestamps:1,showDeliveryStatus:1,dateSeparators:1,connectivityStatus:1,attachments:1}}}
+return this.kt=1,this.Me(this.sessionId,this.messages),this.ze(),t}qt(t){this.toast&&(clearTimeout(this.It),this.toast.textContent=t,this.toast.hidden=0,this.It=setTimeout(()=>{this.toast&&(this.toast.hidden=1)},3200))}lt(t){const e={name:"Assistant",welcomeMessage:"Bonjour ! Comment puis-je vous aider ?",showLanguageSwitcher:0,theme:{primaryColor:"#3b82f6",textColor:"#333333",position:"bottom-right"},apiUrl:nt(),frontendUrl:at(),options:{autoOpen:0,showPoweredBy:1,enableSounds:0,enableTyping:1,enableMarkdown:1,maxMessages:100,debugMode:0,rateLimiting:{messagesPerMinute:15,enabled:1},ui:{borderRadius:"16px",shadows:1,animations:1,mobileFullScreen:1,colorScheme:"light",avatarUrl:null,launcherIconUrl:null,showUserAvatar:0},a11y:{trapFocus:"auto",announceMessages:1},features:{messageFeedback:1,conversationRating:1,showTimestamps:1,showDeliveryStatus:1,dateSeparators:1,connectivityStatus:1,attachments:1}}}
 if(!(null==t?void 0:t.tenantId))return null
 const i=this.deepMerge(e,t)
 return i.apiUrl?i:(console.error("VOXO api"),null)}deepMerge(t,e){const i={...t}
@@ -446,7 +446,7 @@ e.connect(i),i.connect(t.destination),e.frequency.setValueAtTime(800,t.currentTi
 let t=this.ft
 if(!this.gt){this.gt=1
 try{const e=await this.api.getQuickReplies("greeting")
-e.success&&(t=e.data.suggestions||[],this.ft=t)}catch{}}this.isDestroyed||this.addMessage("bot",this.config.welcomeMessage,t,{isWelcome:1})}}const ct={name:"Assistant",welcomeMessage:"Bonjour ! Comment puis-je vous aider ?",showLanguageSwitcher:1,theme:{primaryColor:"#3b82f6",textColor:"#333333",position:"bottom-right"},apiUrl:nt(),frontendUrl:at()}
+e.success&&(t=e.data.suggestions||[],this.ft=t)}catch{}}this.isDestroyed||this.addMessage("bot",this.config.welcomeMessage,t,{isWelcome:1})}}const ct={name:"Assistant",welcomeMessage:"Bonjour ! Comment puis-je vous aider ?",showLanguageSwitcher:0,theme:{primaryColor:"#3b82f6",textColor:"#333333",position:"bottom-right"},apiUrl:nt(),frontendUrl:at()}
 function dt(){if("loading"===document.readyState)return document.addEventListener("DOMContentLoaded",dt,{once:1}),null
 const t=document.getElementById("voxo-chat")
 if(window.ChatBotWidget&&!window.ChatBotWidget.isDestroyed&&t)return window.ChatBotWidget

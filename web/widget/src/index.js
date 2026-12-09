@@ -6,7 +6,7 @@ import { getDefaultApiUrl, getDefaultFrontendUrl, getScriptConfig } from './runt
 const defaultConfig = {
   name: 'Assistant',
   welcomeMessage: 'Bonjour ! Comment puis-je vous aider ?',
-  showLanguageSwitcher: true,
+  showLanguageSwitcher: false,
   theme: {
     primaryColor: '#3b82f6',
     textColor: '#333333',
