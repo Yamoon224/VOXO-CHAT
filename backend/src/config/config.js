@@ -76,9 +76,9 @@ module.exports = {
     apiKey: process.env.ANTHROPIC_API_KEY,
     // Passerelle compatible Anthropic (ex. https://openrouter.ai/api) : la clé est alors envoyée en Bearer.
     baseURL: process.env.ANTHROPIC_BASE_URL || null,
-    model: process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5',
+    model: process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5',
     maxTokens: parseInt(process.env.ANTHROPIC_MAX_TOKENS) || 1000,
-    visionModel: process.env.ANTHROPIC_VISION_MODEL || process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5',
+    visionModel: process.env.ANTHROPIC_VISION_MODEL || process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5',
     catalogVisionModel: process.env.ANTHROPIC_CATALOG_VISION_MODEL || 'claude-haiku-5-5',
     catalogVisionFallbackModel: process.env.ANTHROPIC_CATALOG_VISION_FALLBACK_MODEL || 'claude-sonnet-5-5'
   },
