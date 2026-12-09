@@ -106,6 +106,13 @@ describe('buildMessages', () => {
     expect(buildPrompt({ socialOnly: false })).not.toContain('applique la branche 1');
   });
 
+  test('une salutation reste générique : aucun sujet précis proposé', () => {
+    const prompt = buildPrompt({ socialOnly: true });
+    expect(prompt).toContain('Reste GÉNÉRIQUE');
+    expect(prompt).toContain('ne propose aucun des sujets ci-dessus');
+    expect(prompt).toContain('aucun sujet, produit ni tarif précis');
+  });
+
   test('injecte le ton du tenant', () => {
     const prompt = buildPrompt({
       tenantSettings: { chatbot: { name: 'Voxo', tone: 'direct' } },
