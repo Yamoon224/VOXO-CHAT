@@ -254,6 +254,16 @@ describe('réponses naturelles', () => {
   });
 });
 
+describe('fin de réponse', () => {
+  test('à partir de la deuxième réponse, termine par une question d\'ouverture orientée pistes concrètes', () => {
+    const prompt = buildPrompt();
+    expect(prompt).toContain('FIN DE RÉPONSE');
+    expect(prompt).toContain('à partir de ta deuxième réponse, termine toujours par une courte question d\'ouverture');
+    expect(prompt).toContain('pistes concrètes et réelles');
+    expect(prompt).toContain('N\'invente aucune piste');
+  });
+});
+
 describe('identifiant requis pour le détail d\'une donnée', () => {
   test('avec des outils, l\'IA demande l\'identifiant avant de lire un enregistrement', () => {
     const prompt = buildPrompt({ toolsAvailable: true });
@@ -263,6 +273,14 @@ describe('identifiant requis pour le détail d\'une donnée', () => {
 
   test('sans outils, la règle est absente', () => {
     expect(buildPrompt()).not.toContain('demande TOUJOURS d\'abord son identifiant');
+  });
+
+  test('suivi d\'un cas personnel : demande l\'identifiant puis lit l\'état réel au lieu de la procédure générale', () => {
+    const prompt = buildPrompt({ toolsAvailable: true });
+    expect(prompt).toContain('SUIVI D\'UN CAS PERSONNEL');
+    expect(prompt).toContain('nom d\'expéditeur');
+    expect(prompt).toContain('donne l\'état réel de la ligne trouvée');
+    expect(buildPrompt()).not.toContain('SUIVI D\'UN CAS PERSONNEL');
   });
 });
 
