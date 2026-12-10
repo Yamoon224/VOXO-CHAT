@@ -270,6 +270,8 @@ describe('fin de réponse', () => {
     expect(prompt).toContain('à partir de ta deuxième réponse, termine toujours par une courte question d\'ouverture');
     expect(prompt).toContain('pistes concrètes et réelles');
     expect(prompt).toContain('N\'invente aucune piste');
+    expect(prompt).toContain('Ne propose JAMAIS une piste');
+    expect(prompt).toContain('n\'ajoute aucune question');
   });
 });
 
