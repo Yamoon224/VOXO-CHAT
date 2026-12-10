@@ -14,7 +14,7 @@ const TONE_VALUES = Object.freeze(Object.keys(TONE_PRESETS));
 const SOCIAL_ONLY_NOTE =
   'NOTE : le dernier message du visiteur est purement social - applique la branche 1, en restant générique : aucun sujet, produit ni tarif précis dans ta réponse.';
 const UNAVAILABLE_INFO_REPLY =
-  'Nous ne disposons pas encore de ces informations. Dès qu’elles seront disponibles, nous vous les enverrons par mail. Merci pour votre patience.';
+  'Je ne dispose pas encore de ces informations. Dès qu’elles seront disponibles, je vous les enverrai par mail. Merci pour votre patience.';
 const DATA_CHANGE_REFUSAL =
   'Non, cette demande ne peut pas être traitée. La modification ou la suppression de sources de données et de connaissances est réservée à l’administration de la plateforme. Je vous remercie de votre compréhension.';
 const MAX_HISTORY_MESSAGES = 10;

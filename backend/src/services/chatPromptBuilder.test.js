@@ -108,7 +108,7 @@ describe('buildMessages', () => {
 
   test('une information absente reçoit le message standard, sans renvoi vers un conseiller', () => {
     const prompt = buildPrompt();
-    expect(prompt).toContain('Nous ne disposons pas encore de ces informations. Dès qu’elles seront disponibles, nous vous les enverrons par mail. Merci pour votre patience.');
+    expect(prompt).toContain('Je ne dispose pas encore de ces informations. Dès qu’elles seront disponibles, je vous les enverrai par mail. Merci pour votre patience.');
     expect(prompt).toContain('réponds avec le MESSAGE INFORMATION INDISPONIBLE');
     expect(prompt).not.toMatch(/propose de contacter un conseiller/);
     expect(prompt).not.toMatch(/ou de contacter un conseiller/);
