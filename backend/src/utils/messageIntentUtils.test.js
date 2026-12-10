@@ -62,3 +62,23 @@ describe('detectSocialIntent', () => {
     });
   });
 });
+
+describe('isReplyToAssistantQuestion', () => {
+  const { isReplyToAssistantQuestion } = require('./messageIntentUtils');
+  const asked = [{ role: 'user', content: 'Où en est ma demande ?' }, { role: 'assistant', content: 'Souhaitez-vous que je vous explique les actions à mener ?' }];
+  const stated = [{ role: 'assistant', content: 'Votre demande est en attente.' }];
+
+  test.each(['Oui', 'ok', "d'accord", 'Oui merci', 'non'])('« %s » confirme la question suggérée', (message) => {
+    expect(isReplyToAssistantQuestion(message, asked)).toBe(true);
+  });
+
+  test('sans question de l\'assistant juste avant, ce n\'est pas une confirmation', () => {
+    expect(isReplyToAssistantQuestion('Oui', stated)).toBe(false);
+    expect(isReplyToAssistantQuestion('Oui', [])).toBe(false);
+  });
+
+  test('un remerciement ou un message plus long n\'est pas une confirmation', () => {
+    expect(isReplyToAssistantQuestion('Merci', asked)).toBe(false);
+    expect(isReplyToAssistantQuestion('Oui pour le Togo et le Bénin', asked)).toBe(false);
+  });
+});

@@ -6,7 +6,7 @@ const ragService = require('./ragService');
 const { createEmbeddingProvider } = require('./embeddingClient');
 const chatPromptBuilder = require('./chatPromptBuilder');
 const visionService = require('./visionService');
-const { detectSocialIntent } = require('../utils/messageIntentUtils');
+const { detectSocialIntent, isReplyToAssistantQuestion, lastAssistantMessage } = require('../utils/messageIntentUtils');
 const { AppError } = require('../middleware/errorMiddleware');
 const mediaResponsePolicyService = require('./mediaResponsePolicyService');
 const productImageSearchService = require('./productImageSearchService');
@@ -142,7 +142,9 @@ class ClaudeService {
         });
         if (productResult) return productResult;
       }
-      const intent = detectSocialIntent(userMessage);
+      // « Oui » après une question suggérée n'est pas un message social : on y donne suite.
+      const confirmsSuggestion = isReplyToAssistantQuestion(userMessage, conversationHistory);
+      const intent = confirmsSuggestion ? { type: null, isPureSocial: false } : detectSocialIntent(userMessage);
       const retrievalQuery = this.buildRetrievalQuery(userMessage, options, conversationHistory);
 
       // L'agent peut ne pas avoir la base de connaissances parmi ses sources (permissions.knowledge === false).
@@ -336,7 +338,9 @@ class ClaudeService {
       ? history.filter(item => item?.role === 'user' && typeof item.content === 'string').slice(-2)
         .map(item => item.content.slice(0, 200))
       : [];
-    return [...previousUser, userMessage, extracted].filter(Boolean).join('\n').slice(0, 2000);
+    // Une confirmation (« oui ») porte sur la question que l'assistant vient de suggérer.
+    const suggested = isReplyToAssistantQuestion(userMessage, history) ? [lastAssistantMessage(history).slice(-300)] : [];
+    return [...suggested, ...previousUser, userMessage, extracted].filter(Boolean).join('\n').slice(0, 2000);
   }
 
   buildMediaContext(options = {}) {

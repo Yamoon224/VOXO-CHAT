@@ -254,6 +254,15 @@ describe('réponses naturelles', () => {
   });
 });
 
+describe('repli sur les sources de données', () => {
+  test('sans réponse dans les sources, l\'IA interroge les sources de données avant de dire que l\'information manque', () => {
+    const prompt = buildPrompt({ toolsAvailable: true });
+    expect(prompt).toContain('RECHERCHE DANS LES SOURCES DE DONNÉES');
+    expect(prompt).toContain('Cherche d\'abord dans les sources de données');
+    expect(buildPrompt()).not.toContain('RECHERCHE DANS LES SOURCES DE DONNÉES');
+  });
+});
+
 describe('fin de réponse', () => {
   test('à partir de la deuxième réponse, termine par une question d\'ouverture orientée pistes concrètes', () => {
     const prompt = buildPrompt();

@@ -105,8 +105,31 @@ function detectSocialIntent(message) {
   return { type: resolveType(categories), isPureSocial: true };
 }
 
+const REPLY_WORDS = new Set([
+  'oui', 'ok', 'accord', 'yes', 'non', 'volontiers', 'svp', 'plait', 'sil', 'bien', 'sur', 'carrement',
+]);
+
+function lastAssistantMessage(history = []) {
+  const last = [...history].reverse().find(item => item?.role === 'assistant' && typeof item.content === 'string');
+  return last ? last.content : '';
+}
+
+/**
+ * Vrai si le message est une réponse courte (« oui », « d'accord », « non ») à une question
+ * que l'assistant vient de poser. Il ne s'agit alors pas d'un message social : il faut
+ * donner suite à la question suggérée.
+ */
+function isReplyToAssistantQuestion(message, history = []) {
+  if (!/\?\s*["»”)]*\s*$/.test(lastAssistantMessage(history).trim())) return false;
+  const tokens = tokenize(normalizeText(String(message || '')));
+  return tokens.length > 0 && tokens.length <= 4 && tokens.some(token => REPLY_WORDS.has(token))
+    && tokens.every(token => REPLY_WORDS.has(token) || FILLER_WORDS.has(token) || token === 'merci');
+}
+
 module.exports = {
   detectSocialIntent,
+  isReplyToAssistantQuestion,
+  lastAssistantMessage,
   MAX_SOCIAL_LENGTH,
   MAX_SOCIAL_TOKENS,
 };
