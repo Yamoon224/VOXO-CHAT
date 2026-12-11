@@ -22,10 +22,13 @@ function roleAllowed(action, identity) {
 // `identity` : rôle vérifié de la conversation (anonymous par défaut). Il filtre
 // les actions API (allowedRoles) et les données accessibles.
 async function loadTools(tenantId, tenantSettings, identity = identityService.ANONYMOUS, agent = null) {
-  if (tenantSettings?.chatbot?.options?.features?.agentActions !== true) {
+  // Le mode agentique n'active que les actions API : une source de données explicitement liée à l'agent reste lisible même s'il est désactivé.
+  const agentic = tenantSettings?.chatbot?.options?.features?.agentActions === true;
+  const hasLinkedData = Array.isArray(agent?.connectorIds) && agent.connectorIds.length > 0;
+  if (!agentic && !hasLinkedData) {
     return { tools: undefined, actionsByName: new Map() };
   }
-  const actions = (await agentActionService.listActiveByTenant(tenantId))
+  const actions = (!agentic ? [] : await agentActionService.listActiveByTenant(tenantId))
     .filter(action => !dataToolService.isDataTool(action.name) && roleAllowed(action, identity))
     .filter(action => !agent || (agent.permissions?.apiActions !== false && (agent.actionIds || []).includes(action.id)));
   const connectorIds = agent ? (agent.connectorIds || []) : undefined;

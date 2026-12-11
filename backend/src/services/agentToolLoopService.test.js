@@ -62,7 +62,7 @@ describe('agentToolLoopService', () => {
     expect(agentToolExecutorService.execute).not.toHaveBeenCalled();
   });
 
-  test('does not load tools when the tenant has not enabled the feature', async () => {
+  test('does not load tools when the tenant has not enabled the feature and no data source is linked', async () => {
     const result = await loadTools('tenant-1', { chatbot: { options: { features: { agentActions: false } } } });
     expect(result.tools).toBeUndefined();
     expect(agentActionService.listActiveByTenant).not.toHaveBeenCalled();
