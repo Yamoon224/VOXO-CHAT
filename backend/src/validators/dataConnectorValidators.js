@@ -10,6 +10,7 @@ const roleRule = Joi.object({
 });
 
 const accessPolicy = Joi.object({
+  default: Joi.string().valid('open', 'closed'),
   resources: Joi.object().pattern(Joi.string().max(128), Joi.object({
     roles: Joi.object().pattern(Joi.string().pattern(ROLE), roleRule).max(20).required(),
   })).max(100).required(),

@@ -5,7 +5,10 @@
 //   rowFilter: { column, claim }        // filtre de ligne forcé (ex. customer_id = sub)
 // } } } } }
 //
-// Rien n'est autorisé tant qu'un couple (ressource, rôle) n'est pas listé.
+// Mode ouvert (défaut) : une politique sans règle (ou avec default:'open') laisse tout rôle lire
+// toutes les tables et colonnes du schéma, hors colonnes sensibles (mots de passe, jetons...).
+// Les restrictions s'ajoutent ensuite : une ressource listée suit ses règles (rôle absent = refusé).
+// default:'closed' rétablit le refus par défaut : rien n'est lisible hors des couples listés.
 // Toute colonne doit en plus exister dans le schéma introspecté.
 
 const OPERATORS = ['eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'contains', 'in'];
@@ -22,6 +25,14 @@ function schemaColumns(schema, resource) {
   return (schema?.resources?.[resource]?.columns || []).map(column => column.name);
 }
 
+const SENSITIVE_COLUMN = /(^|_)(password|passwd|pwd|secret|token|api_?key|private_?key|salt|otp|remember_token|credentials?)(_|$)/i;
+
+/** Politique ouverte par défaut : explicite, ou aucune ressource configurée. */
+function isOpen(policy) {
+  if (policy?.default === 'closed') return false;
+  return policy?.default === 'open' || Object.keys(policy?.resources || {}).length === 0;
+}
+
 function claimValue(identity, claim) {
   const value = claim === 'sub' ? identity.sub : identity.claims?.[claim];
   return (typeof value === 'string' || typeof value === 'number') && value !== '' ? value : null;
@@ -29,9 +40,19 @@ function claimValue(identity, claim) {
 
 /** Droits effectifs pour (ressource, identité) ; null si accès refusé. */
 function resolveAccess(policy, schema, resource, identity) {
-  const entry = policy?.resources?.[resource]?.roles?.[identity.role];
   const real = schemaColumns(schema, resource);
-  if (!entry || !real.length) return null;
+  if (!real.length) return null;
+  // Périmètre d'un agent (restrictConnector) : prioritaire, y compris en mode ouvert.
+  const scope = policy?._agent;
+  if (scope?.resources && !scope.resources.includes(resource)) return null;
+  const def = policy?.resources?.[resource];
+  if (!def) {
+    if (!isOpen(policy)) return null;
+    const columns = real.filter(column => !SENSITIVE_COLUMN.test(column) && !scope?.hidden?.includes(column));
+    return columns.length ? { columns, forcedFilters: [] } : null;
+  }
+  const entry = def.roles?.[identity.role];
+  if (!entry) return null;
 
   const columns = entry.columns === '*' ? real : (Array.isArray(entry.columns) ? entry.columns.filter(c => real.includes(c)) : []);
   if (!columns.length) return null;
@@ -50,7 +71,10 @@ function resolveAccess(policy, schema, resource, identity) {
 /** Catalogue visible par ce rôle : { resource: [columns] } pour un connecteur. */
 function accessibleCatalog(connector, identity) {
   const catalog = {};
-  for (const resource of Object.keys(connector.accessPolicy?.resources || {})) {
+  const names = isOpen(connector.accessPolicy)
+    ? [...new Set([...Object.keys(connector.schemaCache?.resources || {}), ...Object.keys(connector.accessPolicy?.resources || {})])]
+    : Object.keys(connector.accessPolicy?.resources || {});
+  for (const resource of names) {
     const access = resolveAccess(connector.accessPolicy, connector.schemaCache, resource, identity);
     if (access) catalog[resource] = access.columns;
   }
@@ -162,6 +186,7 @@ function buildAggregate(connector, identity, request = {}) {
 /** Validation d'une politique saisie par le propriétaire (dashboard/API). */
 function validatePolicy(policy, schema) {
   if (!policy || typeof policy !== 'object' || typeof policy.resources !== 'object') throw new AccessError('invalid_policy');
+  if (policy.default !== undefined && !['open', 'closed'].includes(policy.default)) throw new AccessError('invalid_policy');
   const rolePattern = /^[a-z][a-z0-9_-]{0,31}$/;
   for (const [resource, def] of Object.entries(policy.resources)) {
     const real = schemaColumns(schema, resource);
@@ -199,7 +224,8 @@ function restrictConnector(connector, restrictions = {}) {
     }
     resources[resource] = { ...def, roles };
   }
-  return Object.create(connector, { accessPolicy: { value: { ...connector.accessPolicy, resources }, enumerable: true } });
+  const scope = { resources: Array.isArray(allowedResources) ? allowedResources : null, hidden: [...hidden] };
+  return Object.create(connector, { accessPolicy: { value: { ...connector.accessPolicy, resources, _agent: scope }, enumerable: true } });
 }
 
-module.exports = { AccessError, restrictConnector, buildAggregate, MAX_GROUPS, METRIC_FUNCTIONS, BUCKETS, OPERATORS, MAX_LIMIT, resolveAccess, accessibleCatalog, buildQuery, validatePolicy };
+module.exports = { isOpen, AccessError, restrictConnector, buildAggregate, MAX_GROUPS, METRIC_FUNCTIONS, BUCKETS, OPERATORS, MAX_LIMIT, resolveAccess, accessibleCatalog, buildQuery, validatePolicy };

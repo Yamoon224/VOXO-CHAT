@@ -63,7 +63,7 @@ export function AgentAccessSection({ draft, setDraft, connectors, readOnly }) {
               <button type="button" className="text-xs font-medium text-primary underline" onClick={() => setAll(connector, false)}>{t('clearTables')}</button>
             </>}
           </div>
-          {policyStats(connector.accessPolicy).tables === 0 && <p className="rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-800">{t('sourcePolicyEmpty', { name: connector.name })}</p>}
+          {connector.accessPolicy?.default === 'closed' && policyStats(connector.accessPolicy).tables === 0 && <p className="rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-800">{t('sourcePolicyEmpty', { name: connector.name })}</p>}
           {allowed.length === 0 && all.length > 0 && <p className="text-xs text-amber-700">{t('noTableHint')}</p>}
           <div className="flex flex-wrap gap-2">{all.map(resource => <label key={resource} className={`flex cursor-pointer items-center gap-2 rounded-md border px-2.5 py-1 text-xs ${allowed.includes(resource) ? 'border-primary bg-primary/5' : 'opacity-60'}`}>
             <input type="checkbox" checked={allowed.includes(resource)} disabled={readOnly} onChange={() => toggleResource(connector, resource)} />{resource}

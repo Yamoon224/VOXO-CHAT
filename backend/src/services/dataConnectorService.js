@@ -110,8 +110,8 @@ async function create(tenantId, payload) {
   const connector = DataConnector.build({
     tenantId, name: payload.name, type: payload.type, description: payload.description || '', config,
     credentialsEncrypted: Object.keys(credentials).length ? cryptoUtils.encrypt(JSON.stringify(credentials)) : null,
-    // Politique vide : aucune donnée n'est exposée tant que le propriétaire n'a pas attribué de droits.
-    accessPolicy: { resources: {} }, isActive: payload.isActive !== false,
+    // Ouvert par défaut : tout est lisible (hors colonnes sensibles) ; le propriétaire ajoute des restrictions ensuite.
+    accessPolicy: { default: 'open', resources: {} }, isActive: payload.isActive !== false,
   });
   await introspect(connector); // valide connexion + identifiants avant d'enregistrer
   if (payload.accessPolicy) connector.accessPolicy = checkPolicy(payload.accessPolicy, connector.schemaCache);

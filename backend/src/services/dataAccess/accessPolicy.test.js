@@ -127,3 +127,32 @@ describe('adaptateurs : aucune injection', () => {
     expect(out).toEqual([{ id: '3', n: '7' }, { id: '1', n: '5' }]);
   });
 });
+
+describe('open-by-default policy', () => {
+  const { accessibleCatalog, buildQuery, restrictConnector } = require('./accessPolicy');
+  const col = name => ({ name, type: 'text' });
+  const connector = {
+    id: 'c', type: 'mysql',
+    schemaCache: { resources: { sender_names: { columns: [col('id'), col('name'), col('status')] }, users: { columns: [col('id'), col('email'), col('password')] } } },
+    accessPolicy: { resources: {} },
+  };
+  const anon = { role: 'anonymous', sub: null, claims: {}, verified: false };
+
+  test('an empty policy exposes every table to any role, except sensitive columns', () => {
+    expect(accessibleCatalog(connector, anon)).toEqual({ sender_names: ['id', 'name', 'status'], users: ['id', 'email'] });
+    expect(buildQuery(connector, anon, { resource: 'sender_names', filters: [{ column: 'name', op: 'eq', value: 'X' }] }).select).toEqual(['id', 'name', 'status']);
+    expect(() => buildQuery(connector, anon, { resource: 'users', select: ['password'] })).toThrow('column_not_available');
+  });
+
+  test('a restricted table follows its rules while the others stay open', () => {
+    const c = { ...connector, accessPolicy: { default: 'open', resources: { users: { roles: { admin: { columns: '*' } } } } } };
+    expect(Object.keys(accessibleCatalog(c, anon))).toEqual(['sender_names']);
+    expect(Object.keys(accessibleCatalog(c, { ...anon, role: 'admin' }))).toEqual(['sender_names', 'users']);
+  });
+
+  test("default:'closed' keeps deny-by-default and agent scope narrows an open policy", () => {
+    expect(accessibleCatalog({ ...connector, accessPolicy: { default: 'closed', resources: {} } }, anon)).toEqual({});
+    const scoped = restrictConnector({ ...connector, accessPolicy: { default: 'open', resources: {} } }, { resources: { c: ['users'] }, hiddenColumns: ['email'] });
+    expect(accessibleCatalog(scoped, anon)).toEqual({ users: ['id'] });
+  });
+});

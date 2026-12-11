@@ -86,7 +86,7 @@ export function AccessPolicyEditor({ resources, policy, onChange, readOnly, onEr
   const setRoles = (resource, roles) => {
     const next = { ...policy.resources }
     if (Object.keys(roles).length) next[resource] = { roles }; else delete next[resource]
-    onChange({ resources: next })
+    onChange({ ...policy, default: policy.default || 'open', resources: next })
   }
   const patchRole = (resource, role, patch) => setRoles(resource, { ...rolesOf(resource), [role]: { ...rolesOf(resource)[role], ...patch } })
   const removeRole = (resource, role) => { const roles = { ...rolesOf(resource) }; delete roles[role]; setRoles(resource, roles) }
@@ -106,7 +106,7 @@ export function AccessPolicyEditor({ resources, policy, onChange, readOnly, onEr
       if (!safe.length || existing[bulkRole]) continue
       next[resource] = { roles: { ...existing, [bulkRole]: { columns: safe } } }
     }
-    onChange({ resources: next })
+    onChange({ ...policy, default: policy.default || 'open', resources: next })
   }
   const renameRole = (resource, from, to) => {
     const roles = rolesOf(resource)
