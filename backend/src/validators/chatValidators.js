@@ -69,6 +69,10 @@ const getConversationsSchema = Joi.object({
   userId: Joi.string()
     .optional(),
 
+  channel: Joi.string()
+    .valid('web', 'telegram', 'whatsapp', 'messenger')
+    .optional(),
+
   priority: Joi.string()
     .valid('normal', 'important', 'urgent', 'critical')
     .optional(),

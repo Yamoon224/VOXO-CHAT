@@ -30,6 +30,8 @@ export default function ConversationsPage() {
     setSearchTerm,
     statusFilter,
     setStatusFilter,
+    channelFilter,
+    setChannelFilter,
     priorityFilter,
     setPriorityFilter,
     labelFilter,
@@ -84,6 +86,8 @@ export default function ConversationsPage() {
         setSearchTerm={setSearchTerm}
         statusFilter={statusFilter}
         setStatusFilter={setStatusFilter}
+        channelFilter={channelFilter}
+        setChannelFilter={setChannelFilter}
         priorityFilter={priorityFilter}
         setPriorityFilter={setPriorityFilter}
         labelFilter={labelFilter}
@@ -110,7 +114,7 @@ export default function ConversationsPage() {
         />
 
         {filteredConversations.length === 0 ? (
-          <EmptyState searchTerm={searchTerm} statusFilter={statusFilter} />
+          <EmptyState searchTerm={searchTerm} statusFilter={statusFilter} channelFilter={channelFilter} />
         ) : (
           <ConversationsPagination 
             pagination={pagination}

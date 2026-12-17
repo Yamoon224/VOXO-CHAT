@@ -3,7 +3,7 @@
 import { MessageSquare } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
-export function EmptyState({ searchTerm, statusFilter }) {
+export function EmptyState({ searchTerm, statusFilter, channelFilter = 'all' }) {
   const t = useTranslations('Conversations')
   return (
     <div className="text-center py-12">
@@ -12,7 +12,7 @@ export function EmptyState({ searchTerm, statusFilter }) {
         {t('emptyTitle')}
       </h3>
       <p className="text-gray-600">
-        {searchTerm || statusFilter !== 'all' ? t('emptyFiltered') : t('emptyDefault')}
+        {searchTerm || statusFilter !== 'all' || channelFilter !== 'all' ? t('emptyFiltered') : t('emptyDefault')}
       </p>
     </div>
   )

@@ -33,6 +33,8 @@ function ConversationDetailsContent() {
         sendAgentMessage,
         replaceConversation,
         markConversationRead,
+        channelFilter,
+        setChannelFilter,
         listLoading,
         historyLoading,
     } = useConversationsUI()
@@ -83,6 +85,8 @@ function ConversationDetailsContent() {
                     onSendAgentMessage={sendAgentMessage}
                     onMarkRead={markConversationRead}
                     organization={organization}
+                    channelFilter={channelFilter}
+                    onChannelFilterChange={setChannelFilter}
                     listLoading={listLoading}
                     historyLoading={historyLoading}
                 />

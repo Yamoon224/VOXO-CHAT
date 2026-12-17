@@ -6,10 +6,7 @@ import {
   Clock,
   Eye,
   Download,
-  Star,
-  Globe,
-  MessageCircle,
-  Send
+  Star
 } from 'lucide-react'
 import {
   Table,
@@ -26,6 +23,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useTimeAgo } from '@/hooks/use-format'
 import { formatDuration } from '@/lib/client-metadata.mjs'
 import { LabelBadges, PriorityBadge } from './ConversationOrganizationBadges'
+import { ChannelBadge } from './ChannelBadge'
 
 export function ConversationsTable({
   filteredConversations,
@@ -61,39 +59,6 @@ export function ConversationsTable({
         <span className="text-sm text-gray-600 ml-1">{t('ratingOutOf', { rating })}</span>
       </div>
     )
-  }
-
-  const getChannelIcon = (channel) => {
-    switch (channel) {
-      case 'telegram':
-        return (
-          <div className="flex items-center space-x-1 text-[#0088cc]">
-            <Send className="h-4 w-4" />
-            <span className="text-xs font-medium">Telegram</span>
-          </div>
-        )
-      case 'whatsapp':
-        return (
-          <div className="flex items-center space-x-1 text-green-600">
-            <MessageSquare className="h-4 w-4" />
-            <span className="text-xs font-medium">WhatsApp</span>
-          </div>
-        )
-      case 'messenger':
-        return (
-          <div className="flex items-center space-x-1 text-[#0084ff]">
-            <MessageCircle className="h-4 w-4" />
-            <span className="text-xs font-medium">Messenger</span>
-          </div>
-        )
-      default:
-        return (
-          <div className="flex items-center space-x-1 text-gray-500">
-            <Globe className="h-4 w-4" />
-            <span className="text-xs font-medium">{t('channelWeb')}</span>
-          </div>
-        )
-    }
   }
 
   return (
@@ -148,7 +113,7 @@ export function ConversationsTable({
             </TableCell>
 
             <TableCell>
-              {getChannelIcon(conversation.channel)}
+              <ChannelBadge channel={conversation.channel} />
             </TableCell>
 
             <TableCell>

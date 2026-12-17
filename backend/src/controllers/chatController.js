@@ -300,7 +300,7 @@ class ChatController {
   async getConversations(req, res, next) {
     try {
       const {
-        page = 1, limit = 20, status, userId, priority, labelId,
+        page = 1, limit = 20, status, userId, priority, labelId, channel,
         sortBy = 'updatedAt', sortOrder = 'desc',
       } = req.query;
       const tenant = req.tenant;
@@ -319,6 +319,10 @@ class ChatController {
 
       if (priority) {
         whereClause.priority = priority;
+      }
+
+      if (channel) {
+        whereClause.channel = channel;
       }
 
       const offset = (Number(page) - 1) * Number(limit);

@@ -25,7 +25,7 @@ function NoSelection() {
   </div>
 }
 
-export function ConversationInbox({ conversations, selectedConversation, onSelectConversation, fetchHistory, onExportPDF, onEmailExport, onUpdateTitle, onTakeConversation, onReturnToAi, onSendAgentMessage, onMarkRead, organization, listLoading = false, historyLoading = false }) {
+export function ConversationInbox({ conversations, selectedConversation, onSelectConversation, fetchHistory, onExportPDF, onEmailExport, onUpdateTitle, onTakeConversation, onReturnToAi, onSendAgentMessage, onMarkRead, organization, channelFilter, onChannelFilterChange, listLoading = false, historyLoading = false }) {
   const { user } = useAuth()
   useConversationFetch(selectedConversation, fetchHistory)
   const [query, setQuery] = useState('')
@@ -90,7 +90,7 @@ export function ConversationInbox({ conversations, selectedConversation, onSelec
   if (listLoading && conversations.length === 0) return <ConversationInboxSkeleton />
   return <div className="relative flex h-full min-h-0 bg-white overflow-hidden">
     <div className={`${mobileListOpen ? 'absolute inset-y-0 left-0 z-20 shadow-xl' : 'hidden'} md:static md:flex`}>
-      {listLoading && !conversations.length ? <ConversationListSkeleton /> : <ConversationListSidebar conversations={visibleConversations} selectedId={selectedConversation?.sessionId} onSelect={selectConversation} query={query} onQueryChange={setQuery} onClose={() => setMobileListOpen(false)} />}
+      {listLoading && !conversations.length ? <ConversationListSkeleton /> : <ConversationListSidebar conversations={visibleConversations} selectedId={selectedConversation?.sessionId} onSelect={selectConversation} query={query} onQueryChange={setQuery} channelFilter={channelFilter} onChannelFilterChange={onChannelFilterChange} onClose={() => setMobileListOpen(false)} />}
     </div>
     <div className="flex-1 flex flex-row overflow-hidden min-w-0">
       {selectedConversation ? <>

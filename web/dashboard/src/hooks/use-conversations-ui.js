@@ -21,6 +21,7 @@ export function useConversationsUI() {
   const [priorityFilter, setPriorityFilter] = useState('all')
   const [labelFilter, setLabelFilter] = useState([])
   const [unreadFilter, setUnreadFilter] = useState(false)
+  const [channelFilter, setChannelFilterValue] = useState('all')
   const [selectedConversation, setSelectedConversation] = useState(null)
   const [isDetailOpen, setIsDetailOpen] = useState(false)
   const [sortBy, setSortBy] = useState('updatedAt')
@@ -49,6 +50,7 @@ export function useConversationsUI() {
       if (statusFilter !== 'all') {
         params.status = statusFilter
       }
+      if (channelFilter !== 'all') params.channel = channelFilter
       if (priorityFilter !== 'all') params.priority = priorityFilter
       if (labelFilter.length) params.labelId = labelFilter.join(',')
       params.sortBy = sortBy === 'priority' ? 'priority' : 'updatedAt'
@@ -84,7 +86,7 @@ export function useConversationsUI() {
     } finally {
       setLoading(false)
     }
-  }, [statusFilter, priorityFilter, labelFilter, sortBy, sortOrder, pagination.page, t, toast])
+  }, [statusFilter, channelFilter, priorityFilter, labelFilter, sortBy, sortOrder, pagination.page, t, toast])
 
   const fetchConversationHistory = useCallback(async (sessionId) => {
     try {
@@ -126,6 +128,12 @@ export function useConversationsUI() {
       refreshTimer.current = setTimeout(fetchConversations, 350)
     },
   })
+
+  // Changer de canal revient à la première page, sinon la liste peut paraître vide.
+  const setChannelFilter = useCallback(channel => {
+    setChannelFilterValue(channel)
+    setPagination(current => ({ ...current, page: 1 }))
+  }, [])
 
   // Filtrage et tri des conversations (côté client pour la recherche instantanée)
   useEffect(() => {
@@ -336,6 +344,8 @@ export function useConversationsUI() {
     setSearchTerm,
     statusFilter,
     setStatusFilter,
+    channelFilter,
+    setChannelFilter,
     priorityFilter,
     setPriorityFilter,
     labelFilter,

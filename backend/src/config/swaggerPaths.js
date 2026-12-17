@@ -845,6 +845,7 @@ add('/api/chat/conversations', 'get', operation({
   parameters: [
     parameter('PageQuery'), parameter('LimitQuery'),
     { in: 'query', name: 'priority', schema: { type: 'string', enum: ['normal', 'important', 'urgent', 'critical'] } },
+    { in: 'query', name: 'channel', schema: { type: 'string', enum: ['web', 'telegram', 'whatsapp', 'messenger'] } },
     { in: 'query', name: 'labelId', schema: { type: 'string', format: 'uuid' } },
     { in: 'query', name: 'sortBy', schema: { type: 'string', enum: ['updatedAt', 'priority'], default: 'updatedAt' } },
     { in: 'query', name: 'sortOrder', schema: { type: 'string', enum: ['asc', 'desc'], default: 'desc' } },
