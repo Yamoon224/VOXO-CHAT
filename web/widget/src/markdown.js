@@ -39,7 +39,11 @@ function splitTrailingPunctuation(value) {
 
 function appendInline(container, value) {
   let cursor = 0;
-  String(value).replace(INLINE_PATTERN, (token, _capture, offset) => {
+  // Une vraie boucle, pas `replace` utilisé pour ses effets de bord : la minification
+  // supprime un appel dont le résultat est ignoré, et toute la mise en forme avec.
+  for (const match of String(value).matchAll(INLINE_PATTERN)) {
+    const token = match[0];
+    const offset = match.index;
     container.appendChild(document.createTextNode(value.slice(cursor, offset)));
     cursor = offset + token.length;
 
@@ -64,8 +68,7 @@ function appendInline(container, value) {
       appendLink(container, url, url);
       if (trailing) container.appendChild(document.createTextNode(trailing));
     }
-    return token;
-  });
+  }
   container.appendChild(document.createTextNode(value.slice(cursor)));
 }
 

@@ -319,7 +319,8 @@ export class ChatBotWidget {
       sender,
       text: String(text ?? ''),
       timestamp: new Date(),
-      suggestions: suggestions || [],
+      suggestions: [],
+      // suggestions: suggestions || [],
       deliveryStatus: metadata.deliveryStatus,
       feedback: metadata.feedback ?? null,
       messageIndex: metadata.messageIndex,
@@ -815,7 +816,11 @@ export class ChatBotWidget {
       return;
     }
     this.sessionId = data.sessionId || this.sessionId;
-    this.messages = data.messages || [];
+    this.messages = (data.messages || []).map(message => ({
+      ...message,
+      suggestions: []
+    }));
+    // this.messages = data.messages || [];
     this.conversationStartTime = data.conversationStartTime;
     this.messageCount = data.messageCount || 0;
     this.inactivityReminderCount = data.inactivityReminderCount || 0;
